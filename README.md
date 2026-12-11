@@ -45,3 +45,9 @@ Run `python digit_cubes.py` to reproduce the [finite check](digit_cubes.py). It 
 Suppose a trajectory reaches 1 and all its normalized values from step one through that hit are below 10^200. Work backward from 1 using fact 1. The normalized first value must belong to BASIN. Fact 2 and F(R(x)) = F(x) then give an actual hit by step ten. This also works when the normalized first value is 1 but the actual value is a higher power of ten, since the next actual step gives 1.
 
 The two families follow the split in [reduction R1 by @baenregod](https://lefttosolve.com/p/oeis-a351876). No claim of priority is made for the bound.
+
+## Which composite numbers can start long progressions?
+
+[The research note on A113459](PrimeSignature.md) proves a restriction on progressions with a fixed multiset of prime exponents. If the length exceeds half the composite starting value, that value must be a product of two distinct primes. The note also derives a prime-interval criterion under Dickson’s conjecture. The original problem remains open.
+
+Run `lean PrimeSignature.lean` to check the arithmetic lemmas and `python prime_signature.py` for finite tests of the construction.
