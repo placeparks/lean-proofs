@@ -2,7 +2,7 @@
 
 **[@placeparks](https://github.com/placeparks) with OpenAI Codex assistance · 12 December 2026 · Research preprint, version 2**
 
-**Status.** This is a written argument awaiting independent review. Lean proves the [single-window lemma](Window.lean) with a stronger constant and checks the [digit alphabet, ordering lemma and numerical bounds](Diagonal.lean). The full argument has not been formalized. The last step uses a separate counting theorem from Rahil Banthia's [pinned Lean development](https://github.com/anotb/collatz-density-local/tree/0f1a66dc3d2ceb5f80d608447a8b6fc637759502).
+**Status.** This is a written argument awaiting independent review. [Lean proofs](Verification.md) now cover the signed-digit count, concatenation with carries, and the one-step growth inequality under its stated hypothesis. The full argument has not been formalized. The last step uses a separate counting theorem from Rahil Banthia's [pinned Lean development](https://github.com/anotb/collatz-density-local/tree/0f1a66dc3d2ceb5f80d608447a8b6fc637759502).
 
 ## Claim and scope
 
@@ -122,6 +122,8 @@ Let $x$ be uniform in $[0,2^M)\cap\mathbb Z$. First represent $Qx$ in $D$ succes
 
 Conditioning on the low $iB$ bits of $x$ fixes all earlier decisions and carries. Given success so far, the new residue is an affine function of the next $B$ bits with odd coefficient $Q$, hence uniform. The chance of any failure is at most $D\cdot32769/t$.
 
+[Pack.lean](Pack.lean) proves the count directly with the improved single-window estimate. Splitting each input as $i+2^B j$ leaves $Qj+c$ for an integer carry $c$ fixed by the first window. Induction with arbitrary initial carry gives at most $11211D/t$ failures as a fraction of the binary inputs, hence at most $2^{-57}$ here.
+
 We must use the same 64 positions in every physical block. Form bundles $a=1,\ldots,D+63$, each containing $w+1$ pairs of blocks. In row $l$ and column $j$ use window $i=a-j$. For the two blocks define the respective exponents $b_j$ by
 
 $$
@@ -170,6 +172,8 @@ f(A\pm T)\le(1-1/(2k))f(A)
 $$
 
 Here the same argument applies to $-T$. The last inequality uses $2k\cdot66\alpha=704k\le n$ and $(1+u)^{-\alpha}\ge1-\alpha u$. The shift by $\delta$ is made once, so it does not accumulate.
+
+[Growth.lean](Growth.lean) proves this weighted inequality for both signs assuming (1). Its general form needs only $100P\le101|kT-kT|$, since $\log(101/100)\le\delta$.
 
 Let $q_B=3984360917365285336676777750216164893$ be Banthia's Row B precision and $q=q_B+1$. Fix any target unit modulo $3^q$. For $n=q+66i$ call a unit good if it reaches that target by $i$ successive inverse blocks with totals $4(n-66),4(n-132),\ldots,4q$ and unit endpoints. All other units are bad. Write $G_n(y),B_n(y)$ for the coordinates of good and bad classes in digit $y$ at that precision.
 
@@ -228,10 +232,9 @@ They give the stated count with the original interval and both time bounds. This
 
 ## Checks and open review
 
-Run the following from this directory with the specified Lean toolchains and Python 3. Both Lean files use only Std.
+See [verification instructions](Verification.md) for the signed-window, carry and growth proofs. The original checks below use only Std and Python 3.
 
 ```sh
-lean +leanprover/lean4:v4.35.0-rc2 Window.lean
 lean +leanprover/lean4:v4.19.0 Diagonal.lean
 python diagonal.py
 ```
@@ -239,6 +242,7 @@ python diagonal.py
 * [Diagonal.lean](Diagonal.lean) checks the alphabet, slot ordering, carry identity, concentration arithmetic, growth margins and seed and counting budgets. It imports only Std.
 * [diagonal.py](diagonal.py) checks every one of 65,536 targets in a four-step model with complete integer translations and carry repair. At 66 steps it tests eight reduced-width examples, checking the low-bit congruences and 6,094 distinct completions modulo $3^{67}$.
 * [Window.lean](Window.lean) proves the single-window estimate with exact list lengths for all $t\ge64$. Its axiom check reports only `propext`, `Classical.choice` and `Quot.sound`.
-* The assembly of the windows into actual translations, passage to additive growth, iteration on the fibers and connection to the upstream theorem remain written mathematics. These are the main points for independent review.
+* [Pack.lean](Pack.lean) proves the estimate across all windows. [Growth.lean](Growth.lean) proves the one-step growth implication.
+* Converting the packed windows into a difference set of actual translations, iterating on the fibers and connecting to the upstream counting theorem remain written mathematics.
 
 This note adapts notation and parts of the proof structure from Rahil Banthia's [*Additive routing in the Collatz inverse tree*](https://github.com/anotb/collatz-density/tree/3b571f66439592ad18f09e9ebcc9cbd110e895d0), licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The changes are the near-cover argument, signed coefficient expansion, diagonal assignment and parameters. No endorsement is implied.
