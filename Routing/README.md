@@ -1,5 +1,7 @@
 # An almost-cover for additive routing in the Collatz inverse tree
 
+> **Update.** [Version 2](Diagonal.md) proposes an exponent of 360 using a signed digit expansion and a diagonal assignment of the block positions. This page preserves the first argument for 870.
+
 **Research preprint by [@placeparks](https://github.com/placeparks), with OpenAI Codex assistance · 12 December 2026**
 
 This is a proposed extension of Rahil Banthia's [*Additive routing in the Collatz inverse tree*](https://github.com/anotb/collatz-density/blob/3b571f66439592ad18f09e9ebcc9cbd110e895d0/additive-routing/collatz-routing.tex) and his [Lean package](https://github.com/anotb/collatz-density-local/tree/0f1a66dc3d2ceb5f80d608447a8b6fc637759502). The block construction, two directions of growth, carry correction and final counting theorem are his. The proposed change is to allow a small exceptional fraction in the **difference set** and use typical signed binary weights to shorten its sums. The final routing conclusion still has to hold for **every** class.
