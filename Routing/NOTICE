@@ -1,0 +1,16 @@
+The Lean sources in this directory extend Rahil Banthia's additive routing
+argument in anotb/collatz-density-local, version
+0f1a66dc3d2ceb5f80d608447a8b6fc637759502.
+
+Copyright 2026 Rahil Banthia. See LICENSE-APACHE-2.0 and NOTICE-upstream.
+The upstream code builds on work by Kenny Lau and Axiom Math.
+The pinned upstream dependency includes Axiom Math's Collatz definitions
+and its attribution files. Its license text matches LICENSE-APACHE-2.0.
+
+Adaptations and new proofs by @placeparks with OpenAI Codex assistance.
+Changes include signed-power counting, diagonal assignment, a near-cover
+estimate, a clipped deficit, 66-step blocks, an elementary lifting proof
+and revised growth, iteration, height and clock estimates.
+
+The research note separately credits the mathematical exposition it adapts.
+No endorsement by the original authors is implied.

@@ -2,7 +2,7 @@
 
 **[@placeparks](https://github.com/placeparks) with OpenAI Codex assistance · 12 December 2026 · Research preprint, version 2**
 
-**Status.** This is a written argument awaiting independent review. [Lean proofs](Verification.md) cover the signed-digit count, concatenation, diagonal placement, reduction modulo an odd number and the one-step growth inequality under its stated hypothesis. The full argument has not been formalized. The last step uses a separate counting theorem from Rahil Banthia's [pinned Lean development](https://github.com/anotb/collatz-density-local/tree/0f1a66dc3d2ceb5f80d608447a8b6fc637759502).
+**Status.** The [end-to-end Lean build](Verification.md) is in progress. Its target is [Check360.statement](Check360.lean). The last step uses a separate counting theorem from Rahil Banthia's [pinned Lean development](https://github.com/anotb/collatz-density-local/tree/0f1a66dc3d2ceb5f80d608447a8b6fc637759502). Independent review remains outstanding.
 
 ## Claim and scope
 
@@ -251,6 +251,6 @@ python diagonal.py
 * [diagonal.py](diagonal.py) checks every one of 65,536 targets in a four-step model with complete integer translations and carry repair. At 66 steps it tests eight reduced-width examples, checking the low-bit congruences and 6,094 distinct completions modulo $3^{67}$.
 * [Window.lean](Window.lean) proves the single-window estimate with exact list lengths for all $t\ge64$. Its axiom check reports only `propext`, `Classical.choice` and `Quot.sound`.
 * [Pack.lean](Pack.lean), [Weave.lean](Weave.lean) and [Project.lean](Project.lean) give the count for ordered arrays through reduction modulo $P$. [Growth.lean](Growth.lean) proves the one-step growth implication.
-* Completing the arrays to legal blocks, correcting the carry, iterating on the fibers and connecting to the upstream counting theorem remain written mathematics.
+* [Repair360](Repair360.lean), [Rows360](Rows360.lean) and [Cover360](Cover360.lean) complete the arrays and correct the carry. [Iterate360](Iterate360.lean) and [Bridge360](Bridge360.lean) transfer growth to actual paths. [Density360](Density360.lean) applies the counting theorem to the resulting seed.
 
 This note adapts notation and parts of the proof structure from Rahil Banthia's [*Additive routing in the Collatz inverse tree*](https://github.com/anotb/collatz-density/tree/3b571f66439592ad18f09e9ebcc9cbd110e895d0), licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The changes are the near-cover argument, signed coefficient expansion, diagonal assignment and parameters. No endorsement is implied.

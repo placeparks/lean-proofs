@@ -1,4 +1,36 @@
-# Checking the routing lemmas
+# Verifying the localized Collatz result
+
+**Build status.** The end-to-end check is in progress. Treat the exponent of 360 as a proposed result until both the exact statement and the axiom audit pass.
+
+The formal target is [Check360.statement](Check360.lean). It writes out the ordinary and accelerated maps and the two bounded existential quantifiers. It requires both time bounds for each counted odd start. Its only input is a natural number $N$. The theorem gives no conclusion about an individual start outside this counted set.
+
+## Reproduce the check
+
+Use Git, Python 3.10 or newer, and Lean with Lake at `leanprover/lean4:v4.35.0-rc2` on the executable path. The main repository's older toolchain is for other notes. The [Linux workflow](../.github/workflows/verify-360.yml) installs the pinned Lean release in a clean environment. From the repository root, with a fresh scratch path outside the checkout, run
+
+```sh
+python3 Routing/verify360.py /tmp/lean-density360
+```
+
+The [driver](verify360.py) checks out [Banthia’s pinned source](https://github.com/anotb/collatz-density-local/tree/0f1a66dc3d2ceb5f80d608447a8b6fc637759502), gets the Mathlib cache for the imports, builds the upstream counting theorem and Row B certificate, then compiles the local proof modules in order. The full build includes more than a thousand upstream source files. The optional flag `--no-cache` skips fetching the Mathlib cache. The shorter `--seed-only` build stops at `Route360.all_seeds` and does not verify density.
+
+The driver requires axiom reports for `Route360.all_seeds`, `Route360.density` and `Check360.statement` in the full build. It rejects any reported axiom outside `propext`, `Classical.choice` and `Quot.sound`, including `sorryAx`. It then runs Lean’s kernel replay tool on the three final modules. Kernel replay uses Lean itself. It does not check priority or replace independent review of the statement and its interpretation.
+
+## How the proof fits together
+
+| Component | Mathematical role |
+|---|---|
+| [Core360](Core360.lean) | Parameters, legal blocks, translation sets, target paths and precision bounds |
+| [Window](Window.lean), [Pack](Pack.lean), [Weave](Weave.lean), [Project](Project.lean) | Count signed expansions, place them diagonally and project the count to an odd modulus |
+| [Repair360](Repair360.lean) | Lift the leading power modulo $3^{67}$ and correct the high binary carry |
+| [Rows360](Rows360.lean), [Cover360](Cover360.lean) | Combine legal pairs and prove the difference-set size bound |
+| [Growth](Growth.lean), [Iterate360](Iterate360.lean) | Bound the decrease of the logarithmic deficit and exclude missing routes |
+| [Bridge360](Bridge360.lean), [Seed360](Seed360.lean) | Lift residue paths to actual odd integers using [the upstream map](https://github.com/anotb/collatz-density-local/blob/0f1a66dc3d2ceb5f80d608447a8b6fc637759502/CollatzPosDens/Definitions.lean) and prove a bounded seed in every required class |
+| [Density360](Density360.lean), [Check360](Check360.lean) | Supply the seed to the localized counting theorem, then check the statement with the maps written out |
+
+See the [upstream attribution](NOTICE), [original notice](NOTICE-upstream) and [license for the adapted sources](LICENSE-APACHE-2.0). The [research note](Diagonal.md) explains the argument.
+
+## Checking individual routing lemmas
 
 The five files below use Lean 4.35.0-rc2. The first four need only Std. [Growth.lean](Growth.lean) uses the Mathlib revision pinned in [Banthia’s project](https://github.com/anotb/collatz-density-local/tree/0f1a66dc3d2ceb5f80d608447a8b6fc637759502). None depends on a compiled Collatz theorem. These instructions use Bash, Git and elan.
 
@@ -23,7 +55,7 @@ done
 * [Window.diagonal_count](Weave.lean) proves the same bound for pairs of exponent arrays. `Ordered` requires strict descent, positivity and the upper bound on every middle exponent. `weave_packed` proves the integer identity for the sum after diagonal placement.
 * [Window.projected](Project.lean) bounds the missing fraction by $2^{-56}$ modulo every odd $p\le2^M$. Each represented class has a witness $0\le x<2^M$ with the ordered arrays above and $2^{64}x$ in that class.
 
-**What remains between the two parts** is to construct the leading exponents, prove that the blocks are legal, and repair the binary carry with the allowed number of extra pairs. This would turn the witnesses of `Window.projected` into members of the difference set needed for growth. The iteration on fibers and the final connection to the counting theorem also remain open in this formalization.
+The connection to the difference set uses `Repair360`, `Rows360` and `Cover360` in the main build above.
 
 ## Growth
 
