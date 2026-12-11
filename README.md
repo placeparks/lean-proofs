@@ -2,6 +2,10 @@
 
 By [@placeparks](https://github.com/placeparks) with assistance from OpenAI Codex.
 
+## How many multiples cover every digit?
+
+[A proposed answer to MathOverflow 510456](DigitCover.md) gives a single formula for every base and positive multiplier. It uses a fixed number of operations on large integers. The [Python implementation](digit_cover.py) and [independent checks](test_digit_cover.py) accompany the written proof. The general formula has not been formalized in Lean.
+
 ## How long does a Collatz orbit stay odd?
 
 [Collatz.lean](Collatz.lean) independently formalizes the known result [A004767 on Left to Solve](https://lefttosolve.com/p/oeis-a004767) using only Lean’s standard library.
