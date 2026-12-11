@@ -2,6 +2,10 @@
 
 By [@placeparks](https://github.com/placeparks) with assistance from OpenAI Codex.
 
+## When can a Collatz trajectory meet a smaller one?
+
+[Smaller Collatz sources during a long odd run](Climb/README.md) narrows two probabilities from [rStation paper 100](https://rstation.ai/problems/collatz/papers/100). It also counts actual integer and prime starts whose initial rise is missed by every smaller orbit, even when those orbits have unlimited time. Two independent integer calculations check the numerical bounds. Lean verifies that allowing meetings at any time on both sides gives an equivalent formulation of the full conjecture.
+
 ## Can we prescribe the odd steps of a Collatz trajectory?
 
 [Prescribing odd steps in inverse Collatz paths](SlowCollatz/README.md) constructs families of positive integers that first reach 1 at a chosen time. On every interval before a fixed eight-step ending, their odd counts stay within 24 of a prescribed profile. The note also proves sharp observation thresholds of 18 and 19 base-three digits for two rates in a worst-case backward search.
