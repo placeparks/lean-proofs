@@ -1,6 +1,6 @@
 # An almost-cover for additive routing in the Collatz inverse tree
 
-> **Update.** [Version 2](Diagonal.md) proposes an exponent of 360 using a signed digit expansion and a diagonal assignment of the block positions. This page preserves the first argument for 870.
+> **Update.** [Version 2](Diagonal.md) proves the stronger exponent 360 using a signed digit expansion and diagonal placement. Its [Lean verification](https://github.com/placeparks/lean-proofs/actions/runs/48899139280) passed. This page preserves the earlier written argument for 870.
 
 **Research preprint by [@placeparks](https://github.com/placeparks), with OpenAI Codex assistance · 12 December 2026**
 

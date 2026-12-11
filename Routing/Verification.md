@@ -1,6 +1,6 @@
 # Verifying the localized Collatz result
 
-**Build status.** The end-to-end check is in progress. Treat the exponent of 360 as a proposed result until both the exact statement and the axiom audit pass.
+**Passed on 12 December 2026 (UTC+5).** [GitHub Actions run 48899139280](https://github.com/placeparks/lean-proofs/actions/runs/48899139280) checked [commit `309627d`](https://github.com/placeparks/lean-proofs/tree/309627d58a47ebb898aa228a8f8cc8146973b37f/Routing) from a clean Linux checkout. The build compiled the seed, applied the localized counting theorem and checked the result against a separate statement with both maps written out. Kernel replay passed for the three final modules.
 
 The formal target is [Check360.statement](Check360.lean). It writes out the ordinary and accelerated maps and the two bounded existential quantifiers. It requires both time bounds for each counted odd start. Its only input is a natural number $N$. The theorem gives no conclusion about an individual start outside this counted set.
 
@@ -14,7 +14,40 @@ python3 Routing/verify360.py /tmp/lean-density360
 
 The [driver](verify360.py) checks out [Banthia’s pinned source](https://github.com/anotb/collatz-density-local/tree/0f1a66dc3d2ceb5f80d608447a8b6fc637759502), gets the Mathlib cache for the imports, builds the upstream counting theorem and Row B certificate, then compiles the local proof modules in order. The full build includes more than a thousand upstream source files. The optional flag `--no-cache` skips fetching the Mathlib cache. The shorter `--seed-only` build stops at `Route360.all_seeds` and does not verify density.
 
-The driver requires axiom reports for `Route360.all_seeds`, `Route360.density` and `Check360.statement` in the full build. It rejects any reported axiom outside `propext`, `Classical.choice` and `Quot.sound`, including `sorryAx`. It then runs Lean’s kernel replay tool on the three final modules. Kernel replay uses Lean itself. It does not check priority or replace independent review of the statement and its interpretation.
+The driver requires axiom reports for `Route360.all_seeds`, `Route360.density` and `Check360.statement` in the full build. It rejects any reported axiom outside `propext`, `Classical.choice` and `Quot.sound`, including `sorryAx`. It then runs Lean’s kernel replay tool on the three final modules. The [job log](https://github.com/placeparks/lean-proofs/actions/runs/48899139280/job/150385337051) contains warnings about large powers in the bridge. Lean left those expressions symbolic and checked the proofs. Kernel replay uses Lean itself. Independent review and priority assessment are separate questions.
+
+<details>
+<summary>Selected lines from the successful build, with timestamps omitted</summary>
+
+```text
+Lean (version 4.35.0-rc2, x86_64-unknown-linux-gnu, commit 11acb17ec6b07a8f9e9173e6845197929540936b, Release)
+Build completed successfully (4440 jobs).
+'Window.window' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Window.all_windows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Window.weave_packed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Window.diagonal_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Window.projected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DiagonalGrowth.growth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DiagonalGrowth.both' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Route360.lead_word' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Route360.correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Route360.carry_mod' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Route360.cover_from_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Route360.covers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Route360.all_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Route360.block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Route360.route_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Route360.seed_of_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Route360.all_seeds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Route360.density' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Check360.statement' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Seed360
+replaying Density360
+replaying Check360
+Verified Check360
+```
+
+</details>
 
 ## How the proof fits together
 

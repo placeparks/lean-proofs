@@ -1,10 +1,10 @@
-# A proposed exponent of 360 for localized Collatz density
+# An exponent of 360 for localized Collatz density
 
 **[@placeparks](https://github.com/placeparks) with OpenAI Codex assistance · 12 December 2026 · Research preprint, version 2**
 
-**Status.** The [end-to-end Lean build](Verification.md) is in progress. Its target is [Check360.statement](Check360.lean). The last step uses a separate counting theorem from Rahil Banthia's [pinned Lean development](https://github.com/anotb/collatz-density-local/tree/0f1a66dc3d2ceb5f80d608447a8b6fc637759502). Independent review remains outstanding.
+**Verified in Lean 4.35.0-rc2.** The [clean build](https://github.com/placeparks/lean-proofs/actions/runs/48899139280) passed for [Check360.statement](https://github.com/placeparks/lean-proofs/blob/309627d58a47ebb898aa228a8f8cc8146973b37f/Routing/Check360.lean). The last step uses the counting theorem from Rahil Banthia’s [pinned Lean development](https://github.com/anotb/collatz-density-local/tree/0f1a66dc3d2ceb5f80d608447a8b6fc637759502). See the [verification record](Verification.md) for the axiom reports and reproduction steps. Independent mathematical review and priority assessment remain outstanding.
 
-## Claim and scope
+## Theorem and scope
 
 For every natural number $N$, at least
 
@@ -18,7 +18,7 @@ odd integers $s$ with $N/5<s<N$ reach 1 within **both** $\lfloor10.42818\ln s\rf
 |---|---:|---:|
 | [Banthia, additive routing](https://github.com/anotb/collatz-density/blob/3b571f66439592ad18f09e9ebcc9cbd110e895d0/additive-routing/collatz-routing.tex) | 2560 | 12 |
 | [Our first version](https://github.com/placeparks/lean-proofs/tree/f2e0f06f64415e0030b8dc343d56d5fa4368db1f/Routing) | 870 | 10 |
-| This proposal | **360** | **9** |
+| [This theorem](https://github.com/placeparks/lean-proofs/blob/309627d58a47ebb898aa228a8f8cc8146973b37f/Routing/Check360.lean) | **360** | **9** |
 
 Smaller exponents yield larger lower bounds. The floor is still zero below $2^{2^{360}}$. This does not prove the Collatz conjecture.
 
@@ -240,7 +240,7 @@ They give the stated count with the original interval and both time bounds. This
 
 ## Checks and open review
 
-See [verification instructions](Verification.md) for the signed-window, carry and growth proofs. The original checks below use only Std and Python 3.
+See [verification instructions](Verification.md) for the full Lean proof. The original supplementary checks below use only Std and Python 3.
 
 ```sh
 lean +leanprover/lean4:v4.19.0 Diagonal.lean

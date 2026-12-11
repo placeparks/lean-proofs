@@ -2,11 +2,11 @@
 
 By [@placeparks](https://github.com/placeparks) with assistance from OpenAI Codex.
 
-## A proposed improvement to the explicit Collatz density bound
+## A Lean-verified improvement to the explicit Collatz density bound
 
-[Version 2, diagonal routing](Routing/Diagonal.md) proposes replacing 2560 by **360** in [Rahil Banthia's localized bound](https://github.com/anotb/collatz-density-local/tree/0f1a66dc3d2ceb5f80d608447a8b6fc637759502) of the form $\lfloor N/2^{2^e}\rfloor$. Smaller $e$ gives a larger guaranteed count. The interval and both time bounds stay the same. [Version 1](Routing/README.md) gives the intermediate exponent 870.
+[Diagonal routing](Routing/Diagonal.md) reduces the exponent $e$ in [Rahil Banthia’s localized bound](https://github.com/anotb/collatz-density-local/tree/0f1a66dc3d2ceb5f80d608447a8b6fc637759502) from **2560 to 360**. For every natural number $N$, at least $\lfloor N/2^{2^{360}}\rfloor$ odd integers $s$ in $N/5<s<N$ reach 1 within both $\lfloor10.42818\ln s\rfloor$ ordinary steps and $\lfloor3.47606\ln s\rfloor$ Syracuse steps.
 
-This preprint awaits independent review. [Lean proofs](Routing/Verification.md) establish the signed-digit count across all 65,536 windows, the diagonal construction and its coverage estimate for ordered exponent arrays. Lean also verifies the additive growth implication. The overall density argument remains a written proof and the Collatz conjecture remains open.
+The [full Lean build and kernel replay](https://github.com/placeparks/lean-proofs/actions/runs/48899139280) passed on 12 December 2026. Read the [exact checked statement](https://github.com/placeparks/lean-proofs/blob/309627d58a47ebb898aa228a8f8cc8146973b37f/Routing/Check360.lean), [density proof](Routing/Density360.lean) or [reproduction instructions](Routing/Verification.md). The bound is zero below $2^{2^{360}}$. The Collatz conjecture remains open. Independent review and priority assessment are outstanding.
 
 ## When can a Collatz trajectory meet a smaller one?
 
