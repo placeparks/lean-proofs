@@ -2,6 +2,12 @@
 
 By [@placeparks](https://github.com/placeparks) with assistance from OpenAI Codex.
 
+## Can we prescribe the odd steps of a Collatz trajectory?
+
+[Prescribing odd steps in inverse Collatz paths](SlowCollatz/README.md) constructs families of positive integers that first reach 1 at a chosen time. On every interval before a fixed eight-step ending, their odd counts stay within 24 of a prescribed profile. The note also proves sharp observation thresholds of 18 and 19 base-three digits for two rates in a worst-case backward search.
+
+The proof combines exhaustive integer checks with a written argument. Lean checks the inverse arithmetic and the passage from local inequalities to path bounds. The full Collatz conjecture remains open.
+
 ## How many multiples cover every digit?
 
 [A proposed answer to MathOverflow 510456](DigitCover.md) gives a single formula for every base and positive multiplier. It uses a fixed number of operations on large integers. The [Python implementation](digit_cover.py) and [independent checks](test_digit_cover.py) accompany the written proof. The general formula has not been formalized in Lean.
