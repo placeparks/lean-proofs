@@ -11,9 +11,14 @@ namespace Route360
 set_option exponentiation.threshold 512
 set_option maxRecDepth 4096
 
+-- Compare the definitions with a variable modulus. At the concrete
+-- conductor, unfolding the residue type would try to evaluate 3^q.
+private theorem asForm (q H R : ℕ) (h : Seed q H R) : FormAq q H R := h
+
 theorem rowB_seed : FormAq rowB.q (268 * 2^350) (2^182) := by
-  rw [rowB_q]
-  exact all_seeds
+  have same : rowB.q = conductor := rowB_q
+  rw [same]
+  exact asForm conductor (268 * 2^350) (2^182) all_seeds
 
 /-- Both time bounds hold for the same odd starts in the open band N/5 < n < N. -/
 theorem density (N : ℕ) :
