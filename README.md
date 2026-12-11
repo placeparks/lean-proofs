@@ -21,3 +21,27 @@ With Lean 4.19.0 or Elan installed, run the following in the repository director
     lean Collatz.lean
 
 The file prints the axioms used by both theorems. No Mathlib download is needed.
+
+## How late can a digit cube first reach 1?
+
+[Left to Solve A351876](https://lefttosolve.com/p/oeis-a351876) asks whether every positive start that reaches 1 within 30 steps already reaches it within 10. The [OEIS definition](https://oeis.org/A351876) takes the product of all nonzero decimal digits and cubes it at each step. Call this map F.
+
+**Sharpness, checked in Lean.** Run `lean DigitCubes.lean` to check [the proof](DigitCubes.lean) that 55 first reaches 1 at step 10. The 48-digit calculation used there is proved equal to the unrestricted recursion for this orbit.
+
+    55 → 15625 → 27000000 → 2744 → 11239424 → 5159780352
+       → 54010152000000000 → 8000000 → 512 → 1000 → 1
+
+**Partial result, checked by exhaustive computation in Python.** Any trajectory that first reaches 1 after more than 10 steps must have a value **after the start and before that hit** with at least 201 digits even after deleting trailing zeros. This leaves the full conjecture open. The bound concerns intermediate values. A small starting value alone does not guarantee it.
+
+### Why the finite check works
+
+Write R(x) for x stripped of trailing decimal zeros. For positive x we have F(R(x)) = F(x). Every R(F(x)) is a cube whose root has no prime factors outside 2, 3, 5 and 7, because each digit factors over those primes. Removing tens from the cube removes triples of factors of ten. The remaining root cannot contain both 2 and 5.
+
+Run `python digit_cubes.py` to reproduce the [finite check](digit_cubes.py). It enumerates all 599,536 such positive cubes below 10^200, using roots of the form 2^a 3^b 7^c or 5^a 3^b 7^c (a positive in the second family). It checks the following two facts about the 14 numbers in BASIN, a set containing 1.
+
+1. Every enumerated x with R(F(x)) in BASIN is itself in BASIN.
+2. Every member of BASIN reaches **literal** 1 within nine applications of F, without stripping zeros.
+
+Suppose a trajectory reaches 1 and all its normalized values from step one through that hit are below 10^200. Work backward from 1 using fact 1. The normalized first value must belong to BASIN. Fact 2 and F(R(x)) = F(x) then give an actual hit by step ten. This also works when the normalized first value is 1 but the actual value is a higher power of ten, since the next actual step gives 1.
+
+The two families follow the split in [reduction R1 by @baenregod](https://lefttosolve.com/p/oeis-a351876). No claim of priority is made for the bound.
