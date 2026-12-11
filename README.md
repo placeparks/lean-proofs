@@ -6,7 +6,7 @@ By [@placeparks](https://github.com/placeparks) with assistance from OpenAI Code
 
 [Version 2, diagonal routing](Routing/Diagonal.md) proposes replacing 2560 by **360** in [Rahil Banthia's localized bound](https://github.com/anotb/collatz-density-local/tree/0f1a66dc3d2ceb5f80d608447a8b6fc637759502) of the form $\lfloor N/2^{2^e}\rfloor$. Smaller $e$ gives a larger guaranteed count. The interval and both time bounds stay the same. [Version 1](Routing/README.md) gives the intermediate exponent 870.
 
-This preprint awaits independent review. [Lean proofs](Routing/Verification.md) establish the signed-digit window lemma, the failure estimate across all 65,536 windows and the additive growth implication. The overall density argument remains a written proof and the Collatz conjecture remains open.
+This preprint awaits independent review. [Lean proofs](Routing/Verification.md) establish the signed-digit count across all 65,536 windows, the diagonal construction and its coverage estimate for ordered exponent arrays. Lean also verifies the additive growth implication. The overall density argument remains a written proof and the Collatz conjecture remains open.
 
 ## When can a Collatz trajectory meet a smaller one?
 

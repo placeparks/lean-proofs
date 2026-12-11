@@ -2,7 +2,7 @@
 
 **[@placeparks](https://github.com/placeparks) with OpenAI Codex assistance · 12 December 2026 · Research preprint, version 2**
 
-**Status.** This is a written argument awaiting independent review. [Lean proofs](Verification.md) now cover the signed-digit count, concatenation with carries, and the one-step growth inequality under its stated hypothesis. The full argument has not been formalized. The last step uses a separate counting theorem from Rahil Banthia's [pinned Lean development](https://github.com/anotb/collatz-density-local/tree/0f1a66dc3d2ceb5f80d608447a8b6fc637759502).
+**Status.** This is a written argument awaiting independent review. [Lean proofs](Verification.md) cover the signed-digit count, concatenation, diagonal placement, reduction modulo an odd number and the one-step growth inequality under its stated hypothesis. The full argument has not been formalized. The last step uses a separate counting theorem from Rahil Banthia's [pinned Lean development](https://github.com/anotb/collatz-density-local/tree/0f1a66dc3d2ceb5f80d608447a8b6fc637759502).
 
 ## Claim and scope
 
@@ -136,6 +136,14 @@ $$
 
 The outer cases are equal in both blocks and cancel. Every real window-column pair appears precisely once, at $a=i+j$. As $j$ increases, $i$ decreases by one, so all exponents strictly decrease, independently of the choices within the windows. The smallest possible exponent is 1 and the largest at most $M+126$. This is the ordering checked in `next_slot`. Thus the difference of the middle terms summed over the block pairs is $2^{64}Qx\bmod 2^{M+64}$.
 
+[Weave.lean](Weave.lean) proves the ordering and the sum identity together. Its indices begin at zero. For all but at most a fraction $2^{-57}$ of binary inputs, it gives two arrays $u,v$ with the stated dimensions and an integer $c$ satisfying
+
+$$
+2^{64}Qx=\sum_{a,l}\sum_{j=1}^{64}3^j(2^{u_{a,l,j}}-2^{v_{a,l,j}})+2^{M+64}c.
+$$
+
+[Project.lean](Project.lean) then proves that at most a fraction $2^{-56}$ of classes modulo any odd $P\le2^M$ lack a representative $2^{64}x$ with such arrays and $0\le x<2^M$. This uses the complete periods of length $P$ inside the input range. It does not yet supply the leading exponents or repair the carry.
+
 ### 2.2 Completion and carry
 
 Choose $b_0$ independently in each block in $(M+128,M+128+L]$ to make $\tau$ integral. Its required power of 2 is a unit modulo $Q$ and 2 generates the units with period $L$, by $\nu_3(4^{3^r}-1)=r+1$. These leading terms vanish modulo $2^{M+64}$. Since the constant terms cancel, taking the differences of integral translations in the reverse order and cancelling the odd $Q$ gives the integer
@@ -242,7 +250,7 @@ python diagonal.py
 * [Diagonal.lean](Diagonal.lean) checks the alphabet, slot ordering, carry identity, concentration arithmetic, growth margins and seed and counting budgets. It imports only Std.
 * [diagonal.py](diagonal.py) checks every one of 65,536 targets in a four-step model with complete integer translations and carry repair. At 66 steps it tests eight reduced-width examples, checking the low-bit congruences and 6,094 distinct completions modulo $3^{67}$.
 * [Window.lean](Window.lean) proves the single-window estimate with exact list lengths for all $t\ge64$. Its axiom check reports only `propext`, `Classical.choice` and `Quot.sound`.
-* [Pack.lean](Pack.lean) proves the estimate across all windows. [Growth.lean](Growth.lean) proves the one-step growth implication.
-* Converting the packed windows into a difference set of actual translations, iterating on the fibers and connecting to the upstream counting theorem remain written mathematics.
+* [Pack.lean](Pack.lean), [Weave.lean](Weave.lean) and [Project.lean](Project.lean) give the count for ordered arrays through reduction modulo $P$. [Growth.lean](Growth.lean) proves the one-step growth implication.
+* Completing the arrays to legal blocks, correcting the carry, iterating on the fibers and connecting to the upstream counting theorem remain written mathematics.
 
 This note adapts notation and parts of the proof structure from Rahil Banthia's [*Additive routing in the Collatz inverse tree*](https://github.com/anotb/collatz-density/tree/3b571f66439592ad18f09e9ebcc9cbd110e895d0), licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The changes are the near-cover argument, signed coefficient expansion, diagonal assignment and parameters. No endorsement is implied.
