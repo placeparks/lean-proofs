@@ -2,7 +2,7 @@
 
 **[@placeparks](https://github.com/placeparks) with OpenAI Codex assistance · 12 December 2026 · Research preprint, version 2**
 
-**Status.** This is a written argument awaiting independent review. [Lean](Diagonal.lean) verifies the digit alphabet, ordering lemma and numerical bounds. The full argument has not been formalized. The last step uses a separate counting theorem from Rahil Banthia's [pinned Lean development](https://github.com/anotb/collatz-density-local/tree/0f1a66dc3d2ceb5f80d608447a8b6fc637759502).
+**Status.** This is a written argument awaiting independent review. Lean proves the [single-window lemma](Window.lean) with a stronger constant and checks the [digit alphabet, ordering lemma and numerical bounds](Diagonal.lean). The full argument has not been formalized. The last step uses a separate counting theorem from Rahil Banthia's [pinned Lean development](https://github.com/anotb/collatz-density-local/tree/0f1a66dc3d2ceb5f80d608447a8b6fc637759502).
 
 ## Claim and scope
 
@@ -49,6 +49,32 @@ The result is uniform modulo $2^B$. For any remaining width $b>0$, the zero bran
 Consider the first $65536t$ symbols of the infinite stream, even if the expansion stops early. Their total advance has mean $294912t=B+1024t$ and variance $65536t\cdot49/4$. By Chebyshev the probability of advancing less than $B$ is at most $1/t$. Each particular signed coefficient has count of mean $256t$ and variance at most $256t$, hence probability at most $256/t$ of exceeding $w$. The union bound gives $(1+128\cdot256)/t$. Any residue having no suitable expansion must arise only from failures, so uniformity gives the claimed bound even if multiple symbol streams encode the same residue.
 
 For each $j$, add the same term $2^{B-1}$ to the two lists. On each side split this added power as often as necessary, replacing $2^a$ by two copies of $2^{a-1}$. At most $w\le B-1$ splits are required. The lists now have exactly $w+1$ terms each.
+
+### Formal proof of the window lemma
+
+[Window.lean](Window.lean) proves a stronger version by counting residues directly. For every integer $t\ge64$ the missing fraction is at most $11211/t$. The smaller constant improves the estimate in this lemma. We retain the original exponent 360 in the density claim.
+
+Here is the argument checked by Lean. Number the 128 signed coefficients by their odd residues $2i+1\bmod256$ for $0\le i<128$. If $b$ bits remain after using coefficient $i$ a total of $m_i$ times, keep the integer
+
+$$
+z_i=1152m_i-(B-b),\qquad E(z)=\sum_i z_i^2.
+$$
+
+Write $F(b,z)$ for the number of residues without a representation by lists of further powers of lengths $l_i$ satisfying $z_i+1152l_i\le b+2176t$. All exponents in these lists lie in $[0,b)$. At the root $b=B$ and $z=0$, so the constraint reads $l_i\le257t$.
+
+For $b\ge8$, even residues use one bit and replace $z$ by $u=z-\mathbf{1}$. Odd residues with low byte $2j+1$ use eight bits and replace it by $v_j=z-8\mathbf{1}+1152e_j$, where $e_j$ is a coordinate vector. Subtracting the actual signed coefficient before division just translates the quotient residues. Therefore
+
+$$
+F(b,z)\le F(b-1,u)+\sum_j F(b-8,v_j).
+$$
+
+The linear terms in the following energy comparison cancel.
+
+$$
+128E(u)+\sum_j E(v_j)\le256E(z)+1152\cdot160000.
+$$
+
+Induction gives $(2048t)^2F(b,z)\le2^b(E(z)+160000b)$. For $b<8$, if the energy is below $(2048t)^2$, the slack permits using an odd coefficient up to seven times, one bit at a time. Otherwise the trivial bound $F\le2^b$ suffices. At the root, $160000\cdot293888/2048^2=11210.9375$. Reorder the lists by coefficient and pad both signs to length $257t+1$ as above. The final theorem is `Window.window` and includes the reordering and padding.
 
 ## 2. Building a large difference set
 
@@ -202,15 +228,17 @@ They give the stated count with the original interval and both time bounds. This
 
 ## Checks and open review
 
-Run the following from this directory with Lean 4.19 and Python 3.
+Run the following from this directory with the specified Lean toolchains and Python 3. Both Lean files use only Std.
 
 ```sh
-lean Diagonal.lean
+lean +leanprover/lean4:v4.35.0-rc2 Window.lean
+lean +leanprover/lean4:v4.19.0 Diagonal.lean
 python diagonal.py
 ```
 
 * [Diagonal.lean](Diagonal.lean) checks the alphabet, slot ordering, carry identity, concentration arithmetic, growth margins and seed and counting budgets. It imports only Std.
 * [diagonal.py](diagonal.py) checks every one of 65,536 targets in a four-step model with complete integer translations and carry repair. At 66 steps it tests eight reduced-width examples, checking the low-bit congruences and 6,094 distinct completions modulo $3^{67}$.
-* Neither program checks the full argument. In particular the probabilistic covering lemma, passage to additive growth, iteration on the fibers and connection to the upstream theorem remain written mathematics. These are the main points for independent review.
+* [Window.lean](Window.lean) proves the single-window estimate with exact list lengths for all $t\ge64$. Its axiom check reports only `propext`, `Classical.choice` and `Quot.sound`.
+* The assembly of the windows into actual translations, passage to additive growth, iteration on the fibers and connection to the upstream theorem remain written mathematics. These are the main points for independent review.
 
 This note adapts notation and parts of the proof structure from Rahil Banthia's [*Additive routing in the Collatz inverse tree*](https://github.com/anotb/collatz-density/tree/3b571f66439592ad18f09e9ebcc9cbd110e895d0), licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The changes are the near-cover argument, signed coefficient expansion, diagonal assignment and parameters. No endorsement is implied.
