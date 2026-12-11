@@ -2,6 +2,12 @@
 
 By [@placeparks](https://github.com/placeparks) with assistance from OpenAI Codex.
 
+## A proposed improvement to the explicit Collatz density bound
+
+[An almost-cover for additive routing](Routing/README.md) proposes replacing 2560 by 870 in [Rahil Banthia's localized bound](https://github.com/anotb/collatz-density-local/tree/0f1a66dc3d2ceb5f80d608447a8b6fc637759502) of the form $\lfloor N/2^{2^e}\rfloor$. Smaller $e$ gives a larger guaranteed count. The interval and both time bounds stay the same.
+
+This preprint awaits independent review. Lean checks the parameter inequalities. The main proof is written mathematics. The Collatz conjecture remains open.
+
 ## When can a Collatz trajectory meet a smaller one?
 
 [Smaller Collatz sources during a long odd run](Climb/README.md) narrows two probabilities from [rStation paper 100](https://rstation.ai/problems/collatz/papers/100). It also counts actual integer and prime starts whose initial rise is missed by every smaller orbit, even when those orbits have unlimited time. Two independent integer calculations check the numerical bounds. Lean verifies that allowing meetings at any time on both sides gives an equivalent formulation of the full conjecture.
