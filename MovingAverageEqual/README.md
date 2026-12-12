@@ -2,7 +2,7 @@
 
 **[Hannan Shoukat](https://orcid.org/0009-0007-8885-691X) · 13 December 2026 · Unrefereed preprint · Release 1**
 
-[Read the paper](EqualWeights.pdf) · [Research page](https://placeparks.github.io/lean-proofs/equal-weights.html) · [Download the complete package](https://github.com/placeparks/lean-proofs/releases/download/arl-equal-v1/EqualWeights-v1.zip) · [BibTeX](EqualWeights.bib) · [Evidence and limits](Priority.md)
+[Read the paper](EqualWeights.pdf) · [Research page](https://placeparks.github.io/lean-proofs/equal-weights.html) · [Original release package](https://github.com/placeparks/lean-proofs/releases/download/arl-equal-v1/EqualWeights-v1.zip) · [BibTeX](EqualWeights.bib) · [Evidence and limits](Priority.md)
 
 Public editions of the same preprint appear on [alphaXiv AI Track](https://www.alphaxiv.org/abs/2612.equal-weight-control-chart-counterexamples), [Diderot](https://projectdiderot.com/papers/1636b4e4-68aa-4886-8adc-649d13b66fd3) and [aiXiv](https://aixiv.science/abs/aixiv.261212.000009).
 
@@ -12,34 +12,107 @@ For a chart using the ordinary average of the last k independent, identically di
 
 Our [literature screen](Priority.md) found no earlier proof of the exact equal-weight boundary for both conjectures. We welcome earlier sources and independent human review.
 
-## Check the smallest counterexample
+## What Lean proves
 
-Use a fair 20-sided die for each reading. One face gives 0, nine faces give 1 and ten faces give 4. Signal if the sum of three consecutive readings exceeds 4.5. If p(n) is the probability that the first n windows all pass, then
+**For every integer span $k\ge3$, the same discrete example violates both equations at that span.** Draw independently from twenty equally likely faces. One reads 0, nine read 1 and ten read $k+1$. Signal on a sum greater than $k+3/2$. Start counting at the first complete window. Set $m=k-1$ and let $p_n$ be the probability of passing all of the first $n$ windows, with $p_0=1$.
 
-- p(4)/p(3) = 5114/10251 is greater than p(3)/p(2) = 3417/6880.
-- The sum from p(0) to p(10) is 2574330917873/2048000000000. This already exceeds the conjectured upper bound 3482097/2770400.
-- The exact mean 2008943/1597890 exceeds the bound by 156771187/442679445600.
+[Conclusion.lean](Conclusion.lean) contains `EqualProcess.equal_weight_counterexamples`. Its only hypothesis on the span is $3\le k$. Two quantitative conclusions extend the checks in the original PDF.
 
-Run from the folder containing this file with Python 3.10+ and Lean 4.19.0. The checks need no external packages. Compare with [the recorded output](checks.txt).
+1. For every $n\ge k$ the ratio $p_{n+1}/p_n$ exceeds $p_{m+1}/p_m$ by more than $0.185D$, where $D=\binom m2 10^{2-2m}$. The paper used $0.17D$ for this discrete step.
+2. A **finite** sum already exceeds the proposed bound. The theorem `finite_witness` proves
+
+$$
+\sum_{n=0}^{8k-14}p_n >
+\sum_{n=0}^{m-1}p_n+\frac{p_m^2}{p_m-p_{m+1}}.
+$$
+
+The cutoff is sufficient at every span. At span three, `preceding_fails` checks that stopping one term earlier fails. Larger spans can cross earlier. These sample first crossings come from exact forward counts in [verify.py](verify.py).
+
+| Span | First index with a strict excess | Guaranteed index |
+|---|---:|---:|
+| 3 | 10 | 10 |
+| 4 | 16 | 18 |
+| 5 | 22 | 26 |
+| 10 | 58 | 66 |
+| 102 | 754 | 802 |
+
+The formal model counts finite face strings and encodes limits using rational inequalities. `MeanExceeds` checks that the first-alarm probabilities sum to one, the first-moment partial sums are nondecreasing and Cauchy, and all sufficiently late partial sums strictly exceed the proposed bound. A single such partial sum gives a positive lower bound on the excess thereafter.
+
+**Scope.** [Pairs.lean](Pairs.lean) proves the conditional ceiling and every finite survival-sum ceiling at span two for an arbitrary nonempty list of natural-number faces sampled uniformly with replacement. Repeated readings are allowed. The span-two proof for arbitrary real laws, the real weight and noise comparison, and the Gaussian conditioning argument remain written mathematics. The Lean model uses integer counts directly and has no dependency on a measure-theory library. No claim of independent human review or historical priority follows from these checks.
+
+## Reproduce the checks
+
+Use Python 3.10+ and the Lean 4.19.0 executable from the [pinned toolchain](../lean-toolchain). From this directory run
 
 ```sh
+python -B check_lean.py
 python -B triples.py
 python -B verify.py
-lean -j2 -DwarningAsError=true Equal.lean
-lean -j2 -DwarningAsError=true Margins.lean
 ```
 
-[Equal.lean](Equal.lean) proves the nine-state table agrees with the recursive face count and checks the two finite inequalities by integer arithmetic. [Margins.lean](Margins.lean) proves the denominator-cleared weight and noise margins for every span from three onward. Both files use Lean's kernel without native evaluation. The probabilistic interpretation, tail-sum identity and general argument are written mathematics. [triples.py](triples.py) counts forward and verifies a rational solution to all nine first-step equations. Uniqueness follows because each successive disjoint block of three new readings has positive probability of an alarm, independently of the past.
+The [driver](check_lean.py) compiles the sources in dependency order into a fresh temporary directory with warnings treated as errors. It checks the reported axioms against `propext`, `Classical.choice` and `Quot.sound`. It accepts `--lean /path/to/lean`. The [recorded output](checks.txt) includes the Python tests and the full Lean log. The [archived release](https://github.com/placeparks/lean-proofs/tree/arl-equal-v1/MovingAverageEqual) retains the original, narrower checks described in the PDF.
 
-[verify.py](verify.py) directly enumerates small strings using the sum threshold, compares them with a separate recurrence and checks the injection on finite cases. It tests 11,700 ratios and 10,400 possible initial states for the final segment of the history across spans 3 through 102. These are exact arithmetic tests of the label process used in the proof on pages 2–6.
+### Proof guide
+
+| Question | Source and statement |
+|---|---|
+| Is the sum test literal? | [Windows](Windows.lean) proves the equivalence with pair exclusion. [Words](Words.lean) proves `literal_eq` for complete windows. [Survival](Survival.lean) checks $p_0$ separately. |
+| Do the ratios reverse at every index? | [Process](Process.lean) defines the state counts. [Early](Early.lean) proves the reference formula. [Loss](Loss.lean) proves the delayed recurrence, gap and suffix bounds. [Chart](Chart.lean) restores the original indices. |
+| Can the mean be checked finitely? | [Tail](Tail.lean) bounds two-step survival. [ShortTail](ShortTail.lean) telescopes the first strict excess. [Conclusion](Conclusion.lean) proves the cutoff and the first-moment comparison. |
+| Are the alarm probabilities correct? | [FirstAlarm](FirstAlarm.lean) equates `alarm` with passing every earlier window and exceeding the limit on the last. [Convergence](Convergence.lean) proves normalization, the tail-sum identity and explicit Cauchy bounds. |
+| Which parts of the paper's other proof are checked? | [Injection](Injection.lean) proves the gap map has a left inverse and preserves the count of forced zeros. [Margins](Margins.lean) checks the two algebraic margins after clearing denominators. |
+| What happens at the two smallest spans? | [Pairs](Pairs.lean) covers finite face lists at two. [Equal](Equal.lean) and [Mean](Mean.lean) verify the three-reading example and exact infinite first moment with a nine-state calculation. |
+
+### Why a recurrence works
+
+Let $N_L$ count strings of length $L$ satisfying the pair restriction, with face multiplicities. Write $H=k+1$. Every label within distance $m$ of an $H$ must be zero. At $L\ge k$, any such pair occurs together in a full window, so $p_n=N_{m+n}/20^{m+n}$ for $n\ge1$. At shorter lengths use the pair restriction only inside the recurrence. In particular $N_m/20^m$ need not equal $p_0$.
+
+A high label at the start forces the next $m$ labels to zero. Let $h_i$ count the remaining strings of length $i$ with this restriction, so $h_i=1$ for $i\le m$ and $h_i=N_{i-m}$ otherwise. Compare the count after one more draw with the ten ordinary faces by putting $X_L=10N_L-N_{L+1}$. The theorem `delay` gives
+
+$$
+X_{m+i+1}=X_{m+i}+10X_i-90h_i.
+$$
+
+The initial count identities give $X_{2m}=900\binom m2-100m-10$. An induction bounds $X_{m+i}$ above by $100m\,10^i$. With $m\le2\binom m2$, the next induction bounds $X_{2m+i}$ by $290\binom m2 10^i$ for $i\ge1$. Because $N_L\ge10^L$, the later ratios are at least $(1-0.29D)/2$. The reference ratio is strictly below $(1-0.66D)/2$. Subtraction gives the stated $0.185D$ margin.
+
+To check the cutoff, set $A=N_{2m}$ and $B=N_{2m+1}$. The first discrepancy $A N_{2m+2}-B^2$ exceeds $11100 A$ when $m\ge3$. This follows from the gap above, $\binom m2\ge3$ and $B\ge10^{2m+1}$. Each step of `weighted_slack` multiplies the accumulated excess by at least twenty. The residual is controlled by $N_L\le(6/5)(10.1)^L$ for $L\ge2$, using $N_{L+3}\le10N_{L+2}+10N_L$. At the claimed cutoff the residual is smaller than the accumulated excess. Span three is checked directly.
+
+## Check the smallest counterexample
+
+At $k=3$ the high label is 4. Signal when three readings sum to more than 4.5.
+
+- $p_4/p_3=5114/10251 > 3417/6880=p_3/p_2$.
+- The sum through $p_{10}$ is $2574330917873/2048000000000$, above the ceiling $3482097/2770400$.
+- The exact mean is $2008943/1597890$, an excess of $156771187/442679445600$.
+
+[triples.py](triples.py) counts forward and verifies a rational solution to all nine first-step equations. [verify.py](verify.py) compares literal sums with the recurrence, checks 88 gap-injection cases, tests 11,700 survival ratios and 10,400 suffix states, and checks the stronger margin in 35,450 comparisons across spans 3 through 102.
+
+## Additional details for reviewers
+
+The [automated aiXiv review](https://aixiv.science/abs/aixiv.261212.000009) asked for the derivations below. The recurrence above proves the discrete result without relying on the paper's omitted-weight estimates.
+
+**Page 2.** Each high label and each unrestricted ordinary label has total probability $s=1/2$. A forced zero has probability $st$ with $t=1/10$. Dividing by $s^L$ leaves $t^z$ for a placement with $z$ forced zeros. The no-high placement contributes one. At lengths $2m$ and $2m+1$, the common term in the paper counts the empty placement and all single highs within the first or last $m$ positions. The shorter length adds the two-high term $D$. The longer adds a central single high and its own two-high term.
+
+**Page 3.** For a nonempty placement, scan the gaps in order. Use cap $m$ at each end and $2m$ internally. Extend the first gap at least as large as its cap. It becomes the first gap strictly larger than its cap, since all earlier gaps were strictly below theirs. Shortening that gap recovers the source. The minimum of the selected gap and its cap is unchanged, and so is every other summand in $z$. This is an injection onto its image. The empty placement maps separately to the empty placement. The first high never moves earlier.
+
+For two highs the upper estimate $U_L=\binom{L-m}2 t^{L-2}$ has successive ratio $t(L-m+1)/(L-m-1)\le0.2$ for $L\ge2m+1$. At the first length $U_{2m+1}/D=t(m+1)/(m-1)\le0.30$. For $j\ge3$ highs, first allocate $m$ required zeros to each of $j-1$ internal gaps. Give each of the $j+1$ gaps an arbitrary nonnegative number of extra zeros. Every omitted placement appears with its correct weight, since all its ordinary positions are forced. Summing over all lengths and then over $j$ bounds their weight by
+
+$$
+\frac{t^{2m}}{(1-t)^4(1-t^m/(1-t))}
+\le \frac{1000}{64881}D < 0.016D.
+$$
+
+**Page 5.** The suffix needs $m$ readings to set its state and $3m+1$ new readings. An initial high can consume up to $m$ of these, leaving at least $2m+1$ fresh positions for the free bound. Thus $R=4m+1$. The good-reading tolerance $1/(4k)$ gives bad probability $\epsilon\le16k^2\sigma^2$ by Chebyshev. The first restriction $\epsilon\le1/(4k)$ keeps the probability of all-good readings among at most $2k-1$ positions above one half. Together with no high labels and association, this bounds the conditional bad probability of one past reading by $2^{2k}\epsilon$. The fresh draw costs only $\epsilon$. The second restriction makes the total loss $(1+R2^{2k})\epsilon$ at most $\delta/4$ per ratio, leaving more than $\delta/2$ after comparing two ratios. The posterior weights must condition on both survival and goodness.
+
+**Interpretation.** A universal ceiling must hold even for this deliberately chosen input law. The example shows why that ceiling alone cannot certify an alarm rate. We have no evidence here that the formula was used for a specific industrial decision. The [literature screen](Priority.md) compares the exact window convention and tail factor with other bounds and approximations. Historical priority remains unconfirmed.
 
 The optional [PDF builder](build_note.py) uses ReportLab and Windows Cambria and Segoe UI fonts. It writes `EqualWeights.pdf` next to the source.
 
 ## Questions for a reviewer
 
 1. Do the pass-event definitions and the index n ≥ k implement equations (24) and (25) with the same convention for the alarm window?
-2. In the proof on page 3, can two distinct high-label placements have the same image after lengthening the first qualifying gap?
-3. Does the geometric estimate cover all placements that the injection leaves out?
+2. Does the formal count of first exceedances match the waiting-time convention, including at the very first window?
+3. Can you reproduce the recurrence, the stronger ratio margin and the finite cutoff directly from the twenty-face model?
 4. Does the conditioning argument on page 5 handle arbitrarily long histories uniformly?
 5. Is there an earlier published answer for equal weights that addresses the upper bound in equation (25)?
 

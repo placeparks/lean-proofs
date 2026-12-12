@@ -5,11 +5,85 @@ Gap 156771187/442679445600
 88 placement tests passed, including injectivity and discarded weight.
 100 spans from 3 through 102, 11700 strict ratio checks passed.
 10400 suffix-state inequalities passed.
+35450 quantitative ratio checks passed.
+100 finite mean witnesses through index 8k-14 passed.
+Span 3 first crossover 10 guaranteed by 10
+Span 4 first crossover 16 guaranteed by 18
+Span 5 first crossover 22 guaranteed by 26
+Span 10 first crossover 58 guaranteed by 66
+Span 102 first crossover 754 guaranteed by 802
 Lean (version 4.19.0, x86_64-w64-windows-gnu, commit 6caaee842e94, Release)
+Checking Process.lean
+Checking Windows.lean
+'EqualProcess.valid_cons' depends on axioms: [propext, Quot.sound]
+'EqualProcess.windows_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Words.lean
+'EqualProcess.states_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EqualProcess.literal_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Early.lean
+'EqualProcess.loss_m' depends on axioms: [propext, Quot.sound]
+'EqualProcess.loss_ref' depends on axioms: [propext, Quot.sound]
+'EqualProcess.loss_short' depends on axioms: [propext, Quot.sound]
+'EqualProcess.upper_ref' depends on axioms: [propext, Quot.sound]
+Checking Loss.lean
+'EqualProcess.reversal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EqualProcess.margin' depends on axioms: [propext, Quot.sound]
+'EqualProcess.suffix' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Tail.lean
+'EqualProcess.block_decay' depends on axioms: [propext, Quot.sound]
+Checking ShortTail.lean
+'EqualProcess.envelope' depends on axioms: [propext, Quot.sound]
+'EqualProcess.weighted_slack' depends on axioms: [propext, Quot.sound]
+'EqualProcess.short_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Survival.lean
+'EqualProcess.surv_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EqualProcess.surv_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Chart.lean
+'EqualProcess.gap_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EqualProcess.conditional_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EqualProcess.conditional_reversal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EqualProcess.prefix_of_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Convergence.lean
+'EqualProcess.normalized' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EqualProcess.tail_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EqualProcess.moment_equiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EqualProcess.cauchy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EqualProcess.moment_cauchy' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking FirstAlarm.lean
+'EqualProcess.faces_dropLast' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EqualProcess.literal_alarm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EqualProcess.literal_first_exceedance' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Pairs.lean
+'EqualPairs.count_split' depends on axioms: [propext, Quot.sound]
+'EqualPairs.conditional_ceiling' depends on axioms: [propext, Quot.sound]
+'EqualPairs.finite_ceiling' depends on axioms: [propext, Quot.sound]
+Checking Conclusion.lean
+'EqualProcess.uncensor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EqualProcess.finite_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EqualProcess.preceding_fails' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EqualProcess.mean_reversal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EqualProcess.equal_weight_counterexamples' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Equal.lean
 'EqualTriples.early_counts' depends on axioms: [propext, Quot.sound]
 'EqualTriples.table_correct' depends on axioms: [propext, Quot.sound]
 'EqualTriples.conditional_reversal' depends on axioms: [propext, Quot.sound]
 'EqualTriples.finite_reversal' depends on axioms: [propext, Quot.sound]
+Checking Mean.lean
+'EqualTriples.Mean.balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EqualTriples.Mean.geometric' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EqualTriples.Mean.exact_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EqualTriples.Mean.tail_identity' depends on axioms: [propext, Quot.sound]
+'EqualTriples.Mean.normalized' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EqualTriples.Mean.first_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EqualTriples.Mean.mean_reversal' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Margins.lean
 'EqualMargins.pass_slack' depends on axioms: [propext, Quot.sound]
 'EqualMargins.fail_slack' depends on axioms: [propext, Quot.sound]
 'EqualMargins.separation' depends on axioms: [propext, Quot.sound]
+Checking Injection.lean
+'EqualGaps.placement' depends on axioms: [propext, Quot.sound]
+'EqualGaps.placement_injective' depends on axioms: [propext, Quot.sound]
+'EqualGaps.prefix_ban' depends on axioms: [propext, Quot.sound]
+'EqualGaps.injective' depends on axioms: [propext, Quot.sound]
+'EqualGaps.all_forced' depends on axioms: [propext]
+Passed 17 Lean modules and 56 axiom reports.

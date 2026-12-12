@@ -84,6 +84,33 @@ def check_suffix(m, v):
     require(all(q[i] > v*20*prev[i] for i in q))
 
 
+def crossover(k):
+    """First n where the survival sum through p_n exceeds equation (25).
+
+    The terms before m are identical on both sides. Test the remaining
+    terms over the common denominator 20^(2*m+j) at index n=m+j.
+    """
+    if k < 3:
+        raise ValueError("This construction starts at span three.")
+    m = k-1
+    last = 7*m-6
+    total = counts(m, 2*m+last+1)
+    a, b = total[2*m:2*m+2]
+    gap = 20*a-b
+    require(0 < b < 20*a)
+    partial = 0
+    first = None
+    for j in range(last+1):
+        x, y = total[2*m+j:2*m+j+2]
+        if j:
+            require(10**(2*m)*(y*a-x*b) > 370*comb(m, 2)*x*a)
+        partial = 20*partial+x
+        if first is None and partial*gap > 20**(j+1)*a*a:
+            first = m+j
+    require(first is not None and first <= 8*k-14)
+    return first
+
+
 def placements(m, length, start=0):
     yield ()
     for i in range(start, length):
@@ -133,3 +160,10 @@ if __name__ == "__main__":
     checked = sum(check_span(m) for m in range(2, 102))
     print("100 spans from 3 through 102,", checked, "strict ratio checks passed.")
     print(sum(2*m+1 for m in range(2, 102)), "suffix-state inequalities passed.")
+    spans = range(3, 103)
+    first = {k: crossover(k) for k in spans}
+    require(first[3] == 10)
+    print(sum(7*(k-1)-6 for k in spans), "quantitative ratio checks passed.")
+    print(len(first), "finite mean witnesses through index 8k-14 passed.")
+    for k in (3, 4, 5, 10, 102):
+        print("Span", k, "first crossover", first[k], "guaranteed by", 8*k-14)
