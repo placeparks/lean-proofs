@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>When an upper bound falls short: Two moving-average conjectures and the three-reading boundary · Hannan Shoukat</title>
+  <meta name="author" content="Hannan Shoukat">
+  <meta name="description" content="How a fair coin disproves a proposed upper bound on the mean wait for a moving-average alarm. Read the preprint, work through the proof and teach the example.">
+  <link rel="canonical" href="https://placeparks.github.io/lean-proofs/moving-average.html">
+  <link rel="icon" href="blocks.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="papers.css">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://placeparks.github.io/lean-proofs/moving-average.html">
+  <meta property="og:title" content="When an upper bound falls short: Two moving-average conjectures and the three-reading boundary">
+  <meta property="og:description" content="The true mean wait is five windows. A proposed upper bound gives 4.875. Explore the proof and a classroom activity.">
+  <meta name="citation_title" content="When an upper bound falls short: Two moving-average conjectures and the three-reading boundary">
+  <meta name="citation_author" content="Hannan Shoukat">
+  <meta name="citation_author_orcid" content="https://orcid.org/0009-0007-8885-691X">
+  <meta name="citation_publication_date" content="2026/12/13">
+  <meta name="citation_online_date" content="2026/12/13">
+  <meta name="citation_language" content="en">
+  <meta name="citation_abstract_html_url" content="https://placeparks.github.io/lean-proofs/moving-average.html">
+  <meta name="citation_pdf_url" content="https://placeparks.github.io/lean-proofs/Boundary.pdf">
+  <link rel="alternate" href="Boundary.pdf" type="application/pdf" title="Full manuscript">
+  <link rel="alternate" href="cite/Boundary.bib" type="application/x-bibtex" title="BibTeX citation">
+  <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "ScholarlyArticle",
+  "headline": "When an upper bound falls short: Two moving-average conjectures and the three-reading boundary",
+  "name": "When an upper bound falls short: Two moving-average conjectures and the three-reading boundary",
+  "abstract": "Zhang, Lai, Govindaraju and Bebbington (2004) proposed an upper bound for the mean number of moving windows until an alarm. Their argument depends on a conjecture about the chance of passing the next check. To the best of our knowledge, this is the first proof of the exact span boundary for both conjectures. Both hold for two readings. For every span of at least three, some charts violate both inequalities, even with strictly increasing positive weights, continuous inputs and an alarm that depends on every reading. In one family the relative shortfall tends to approximately 11.18%.",
+  "author": {
+    "@type": "Person",
+    "name": "Hannan Shoukat",
+    "sameAs": "https://orcid.org/0009-0007-8885-691X",
+    "@id": "https://orcid.org/0009-0007-8885-691X"
+  },
+  "datePublished": "2026-12-13",
+  "version": "1",
+  "inLanguage": "en",
+  "url": "https://placeparks.github.io/lean-proofs/moving-average.html",
+  "sameAs": [
+    "https://www.alphaxiv.org/abs/2612.moving-average-conjectures-boundary",
+    "https://projectdiderot.com/papers/d40f94e1-9363-4744-8e28-9b64163ea3dd",
+    "https://aixiv.science/abs/aixiv.261212.000008",
+    "https://github.com/placeparks/lean-proofs/releases/tag/arl-boundary-v1"
+  ],
+  "identifier": "https://www.alphaxiv.org/abs/2612.moving-average-conjectures-boundary",
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "encoding": {
+    "@type": "MediaObject",
+    "encodingFormat": "application/pdf",
+    "contentUrl": "https://placeparks.github.io/lean-proofs/Boundary.pdf"
+  },
+  "citation": [
+    "https://doi.org/10.1515/EQC.2004.23",
+    "https://doi.org/10.1214/aos/1176347887"
+  ],
+  "@id": "https://placeparks.github.io/lean-proofs/moving-average.html#manuscript",
+  "mainEntityOfPage": "https://placeparks.github.io/lean-proofs/moving-average.html"
+}</script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header>
+    <a class="identity" href="./"><img src="blocks.svg" alt="" width="31" height="31">Hannan Shoukat</a>
+    <nav aria-label="Research links">
+      <a href="./#papers">Papers</a>
+      <a href="moving-average-lesson.html">Classroom</a>
+      <a href="https://orcid.org/0009-0007-8885-691X">ORCID</a>
+      <a href="https://github.com/placeparks/lean-proofs">GitHub</a>
+    </nav>
+  </header>
+  <main class="paper" id="main">
+    <div class="mast" id="manuscript">
+      <p class="kicker">Statistical process control · Preprint · Release 1</p>
+      <h1 class="citation_title">When an upper bound falls short: Two moving-average conjectures and the three-reading boundary</h1>
+      <div class="byline">
+        <strong class="citation_author"><a href="https://orcid.org/0009-0007-8885-691X">Hannan Shoukat</a></strong>
+        <time datetime="2026-12-13">13 December 2026</time>
+        <span>Unrefereed</span><a href="#credit">Research roles and AI disclosure</a>
+      </div>
+      <section class="summary" aria-labelledby="abstract">
+        <h2 id="abstract">Abstract</h2>
+        <p class="abstract">Zhang, Lai, Govindaraju and Bebbington (2004) proposed an upper bound for the mean number of moving windows until an alarm. Their argument depends on a conjecture about the chance of passing the next check. To the best of our knowledge, this is the first proof of the exact span boundary for both conjectures. Both hold for two readings. For every span of at least three, some charts violate both inequalities, even with strictly increasing positive weights, continuous inputs and an alarm that depends on every reading. In one family the relative shortfall tends to approximately 11.18%.</p>
+      </section>
+      <div class="actions">
+        <a class="primary" href="Boundary.pdf">Read PDF · 6 pages</a>
+        <a href="moving-average-lesson.html"><strong>Try the coin lesson →</strong></a>
+        <a href="cite/Boundary.bib" download>Download BibTeX</a>
+      </div>
+    </div>
+    <div class="columns">
+      <article aria-label="Paper details">
+        <section>
+          <h2>How can 4.875 be too small?</h2>
+          <p>Imagine a machine that checks the latest two tosses of a fair coin. It sounds an alarm at two heads in a row. Counting the first complete pair as check one, the mean wait is exactly <strong>five checks</strong>.</p>
+          <p>Zhang and colleagues showed that the proposed formula gives 5.5 for pairs. That ruled out exact equality. It still left a useful possibility. Could the formula always give a ceiling on the true mean?</p>
+          <p>Now look at three tosses. Score heads as 1 and tails as 0. Give the oldest toss weight 1 and the other two weight 2 each. Signal above 3. The last two heads score 4 together. Any other ending scores at most 3, even with an initial head.</p>
+          <p>So the effective test is still two consecutive heads. We start one toss later, which preserves the distribution of the number of checks. Yet using span three gives <strong>4.875 &lt; 5</strong>. Even one such example disproves the universal ceiling.</p>
+        </section>
+        <section>
+          <h2>What the theorem covers</h2>
+          <p>Readings are independent draws from the same distribution. Weights are positive and never decrease from oldest to newest. The chart signals when a weighted sum exceeds a fixed limit. All ratios assume positive denominators.</p>
+          <p>For two readings the paper proves both inequalities for all such charts. At every larger span there are counterexamples. For any allowed weights with the second weight strictly larger than the first, the construction supplies a distribution and a limit where both fail. Even the oldest reading can affect the alarm.</p>
+          <p>The result leaves open how far this construction extends to equal weights or to a single Gaussian input law. The 11.18% figure is a limit in one family. It gives no universal error rate for industrial charts.</p>
+        </section>
+        <section>
+          <h2>Teach it in 25 minutes</h2>
+          <p>Use the <a href="moving-average-lesson.html">interactive lesson</a> to follow a window across a row of coins, count surviving sequences and test a hypothetical quality requirement. The <a href="moving-average-lesson.html#proof">advanced notes</a> give the steps from a single counterexample to the general theorem.</p>
+          <div class="actions"><a href="MovingAverage-Worksheet.pdf">Student worksheet</a><a href="MovingAverage-Instructor.pdf">Instructor key</a></div>
+        </section>
+        <section id="credit">
+          <h2>Credit and verification</h2>
+          <p>Hannan Shoukat initiated and directed the search and brought a quality-management perspective to the choice of problem and its applications. At his direction OpenAI Codex identified the conjectures, developed the examples and proofs, searched the literature, wrote and ran the verification code, and drafted the paper and teaching materials.</p>
+          <p>The program checks finite examples and compares two exact calculations in 99 parameter settings. The full theorem rests on a written proof. The <a href="https://aixiv.science/abs/aixiv.261212.000008">aiXiv record</a> includes an automated review. Independent human review remains outstanding.</p>
+          <p>The <a href="https://github.com/placeparks/lean-proofs/blob/arl-boundary-v1/MovingAverage/Priority.md">search log</a> documents the scope and limitations of the priority claim. Please share any earlier proof or counterexample with a date and page number.</p>
+        </section>
+        <section class="references">
+          <h2>Original questions and further reading</h2>
+          <ol>
+            <li>L. Zhang, C. D. Lai, K. Govindaraju and M. Bebbington (2004). <a href="https://doi.org/10.1515/EQC.2004.23">A note on average run lengths of moving average control charts</a>. <em>Economic Quality Control</em> 19, 23–27. See equations (18), (24) and (25).</li>
+            <li>W. Böhm and P. Hackl (1990). <a href="https://doi.org/10.1214/aos/1176347887">Improved bounds for the average run length of control charts based on finite weighted sums</a>. <em>Annals of Statistics</em> 18, 1895–1899.</li>
+            <li>S. Kar, K. G. Mehrotra and P. K. Varshney (2009). <a href="https://arxiv.org/abs/0908.2954">Approximation of average run length of moving sum algorithms using multivariate probabilities</a>. Equations (3) and (4).</li>
+          </ol>
+        </section>
+      </article>
+      <aside aria-label="Paper resources">
+        <section>
+          <h2>Public editions</h2>
+          <ul>
+            <li><a href="https://www.alphaxiv.org/abs/2612.moving-average-conjectures-boundary">alphaXiv AI Track</a></li>
+            <li><a href="https://projectdiderot.com/papers/d40f94e1-9363-4744-8e28-9b64163ea3dd">Diderot · Probability</a></li>
+            <li><a href="https://aixiv.science/abs/aixiv.261212.000008">aiXiv · Paper and review</a></li>
+            <li><a href="https://github.com/placeparks/lean-proofs/releases/tag/arl-boundary-v1">GitHub · Dated release</a></li>
+          </ul>
+        </section>
+        <section>
+          <h2>Reproduce the checks</h2>
+          <ul>
+            <li><a href="https://github.com/placeparks/lean-proofs/tree/arl-boundary-v1/MovingAverage">Instructions and source</a></li>
+            <li><a href="https://github.com/placeparks/lean-proofs/blob/arl-boundary-v1/MovingAverage/verify.py">Python verification</a></li>
+            <li><a href="https://github.com/placeparks/lean-proofs/blob/arl-boundary-v1/MovingAverage/checks.txt">Exact checks and output</a></li>
+            <li><a href="https://github.com/placeparks/lean-proofs/releases/download/arl-boundary-v1/MovingAverage-v1.zip">Download the experiment (.zip)</a></li>
+          </ul>
+        </section>
+        <section class="cite">
+          <h2>Suggested citation</h2>
+          <p>Shoukat, H. (2026). <em>When an upper bound falls short: Two moving-average conjectures and the three-reading boundary</em>. Preprint, release 1. <a href="https://www.alphaxiv.org/abs/2612.moving-average-conjectures-boundary">alphaXiv 2612.moving-average-conjectures-boundary</a>.</p>
+        </section>
+        <section>
+          <h2>Reuse</h2>
+          <p>The paper is available under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Code and third-party materials retain their own terms.</p>
+        </section>
+      </aside>
+    </div>
+  </main>
+  <footer>
+    <span>Hannan Shoukat · <a href="https://orcid.org/0009-0007-8885-691X">ORCID 0009-0007-8885-691X</a></span>
+    <a href="https://github.com/placeparks/lean-proofs/issues/new">Suggest a correction</a>
+  </footer>
+</body>
+</html>

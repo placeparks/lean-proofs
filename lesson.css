@@ -1,0 +1,101 @@
+.classroom { width:min(89%,61rem); }
+.opening { padding:clamp(2rem,5vw,3.75rem) 0 2rem; }
+.opening h1 { margin:.45rem 0 1rem; }
+.lead { font:clamp(1.2rem,2.2vw,1.55rem)/1.4 var(--display); max-width:55ch; }
+.classroom section { border-top:1px solid var(--line); padding:2.15rem 0; }
+.classroom section:not(:first-of-type) { max-width:47rem; margin-inline:auto; }
+.classroom h2 { font-size:clamp(1.8rem,3.5vw,2.6rem); margin:.35rem 0 .9rem; }
+.classroom h3 { margin:1.65rem 0 .65rem; font-size:1.6rem; }
+.classroom p + p { margin-top:.85rem; }
+.classroom em { font-family:var(--display); font-size:1.085em; overflow-wrap:anywhere; }
+.classroom sub, .classroom sup { line-height:0; }
+.lesson-grid { display:grid; grid-template-columns:1fr 1.08fr; gap:5%; align-items:start; }
+.lesson-grid > * { min-width:0; }
+.experiment { padding:clamp(1rem,2.4vw,1.6rem); border-radius:.5rem; background:var(--tint); border:1px solid var(--line); }
+.control-line, .switch, .scale { display:flex; align-items:center; flex-wrap:wrap; justify-content:space-between; gap:.45rem; }
+.small, .scale, output { font:600 .83rem/1.35 var(--mono); color:var(--teal); }
+button { font:600 .95rem/1.2 system-ui,sans-serif; padding:.65rem .85rem; color:var(--ink); cursor:pointer; background:white; border:1px solid #acc1ba; border-radius:.28rem; min-height:44px; }
+button[aria-pressed=true] { background:var(--ink); color:white; border-color:var(--ink); }
+button:focus-visible, summary:focus-visible, input:focus-visible { outline:3px solid var(--marker); outline-offset:3px; }
+button:enabled:hover { box-shadow:0 0 0 1.5px var(--ink); }
+button:disabled { opacity:.57; cursor:default; }
+.go { background:var(--teal); color:#fff; border-color:var(--teal); }
+#reset { background:transparent; border-color:transparent; text-decoration:underline; text-underline-offset:.25rem; }
+.tosses { position:relative; display:grid; grid-template-columns:repeat(5,1fr); margin:1.55rem auto 1.2rem; padding:.75rem 0; }
+.tosses span { background:#fae5b9; border-radius:50%; border:1px solid #b68a49; box-shadow:inset 0 0 0 4px #fae5b9, inset 0 0 0 5px #caa361,0 2px 0 #b68a49; color:#67430d; width:77%; aspect-ratio:1; display:grid; place-items:center; justify-self:center; font:700 clamp(1.2rem,2.7vw,1.85rem) var(--display); }
+.tosses .tail { background:#fff; border-color:#839a97; box-shadow:inset 0 0 0 4px #fff, inset 0 0 0 5px #aac2be,0 2px 0 #839a97; color:var(--ink); }
+.tosses .dim { opacity:.68; }
+#frame { position:absolute; border:2px solid var(--teal); border-radius:.55rem; width:40%; top:0; bottom:0; left:0; pointer-events:none; }
+@media (prefers-reduced-motion:no-preference) { #frame { transition:left .2s ease,width .2s ease; } }
+#frame.ring { border-color:var(--marker); }
+.live strong { font:600 1.04rem var(--mono); }
+#signal { color:var(--teal); font-weight:700; }
+#signal.ring { color:var(--marker); }
+#score { margin-top:.2rem; font-size:1rem; }
+#weights { margin-top:.15rem; font-size:.91rem; color:var(--muted); }
+.controls { margin-top:1.05rem; }
+.experiment figcaption { text-align:left; margin-top:.9rem; font-size:.78rem; letter-spacing:0; }
+details { margin-top:1.35rem; border-top:1px solid var(--line); padding-top:.95rem; }
+details + details { margin-top:.95rem; }
+summary { color:var(--teal); font-weight:650; cursor:pointer; }
+summary:hover { text-decoration:underline; text-underline-offset:.2rem; }
+details p { margin-top:.8rem; max-width:75ch; }
+.states { display:grid; grid-template-columns:1fr 1fr; gap:1.5rem; margin:1.25rem 0; }
+.states > div { border-top:2px solid var(--teal); padding:.9rem 0 .1rem; }
+.states > div:nth-child(2) { border-color:var(--marker); }
+.states h3 { margin:0 0 .4rem; }
+.equation, .calculation { font:1.4rem/1.45 var(--display); }
+.states .equation { margin:.35rem 0; }
+.calculation { margin:1.2rem 0; padding:1rem 1.25rem; background:var(--tint); font-size:clamp(1.05rem,3.8vw,1.45rem); border-left:.2rem solid var(--teal); }
+.calculation p + p { margin-top:.3rem; }
+.calculation strong { color:var(--marker); }
+table { width:100%; margin:1.3rem 0; border-collapse:collapse; text-align:left; font-variant-numeric:tabular-nums; }
+th,td { padding:.6rem .5rem; border-bottom:1px solid var(--line); }
+thead { background:var(--tint); }
+caption { font-size:.9rem; color:var(--muted); text-align:left; padding-bottom:.5rem; }
+.target { margin:1.4rem 0; --target:87.5%; }
+.target label { font-weight:650; }
+output { font-size:1.05rem; }
+#limit { width:100%; height:2rem; accent-color:var(--teal); margin:.65rem 0 0; cursor:pointer; }
+.scale { margin:-.2rem 0 1.25rem; }
+.bar-row { display:grid; grid-template-columns:10.3rem minmax(0,1fr) 3.6rem; align-items:center; gap:.75rem; margin-top:.85rem; font-size:.93rem; }
+.bar-row strong { font:600 1rem var(--mono); text-align:right; }
+.track { height:.87rem; background:#d2dfda; position:relative; }
+.track i { display:block; background:var(--marker); height:100%; }
+.bar-row + .bar-row i { background:var(--teal); }
+.bar-row + .bar-row + .bar-row i { background:var(--ink); }
+.track::after { content:""; position:absolute; left:var(--target); top:-.32rem; bottom:-.32rem; width:2px; background:#101d1b; box-shadow:0 0 0 1px #fff; }
+#decision { border-top:1px solid #aec6bf; margin-top:1rem; padding-top:.8rem; }
+.teaching .actions { margin:1.35rem 0; }
+.credit { color:var(--muted); font-size:.9rem; }
+@media(max-width:53rem) {
+  .lesson-grid { grid-template-columns:1fr; gap:1.5rem; }
+  .experiment:not(.target) { width:min(100%,32rem); justify-self:center; }
+}
+@media(max-width:36rem) {
+  .states { grid-template-columns:1fr; gap:1rem; }
+  .bar-row { grid-template-columns:1fr auto; gap:.35rem; margin-top:1.15rem; }
+  .track { grid-column:1/-1; grid-row:2; }
+  table { font-size:.85rem; table-layout:fixed; }
+  th,td { padding:.5rem .18rem; overflow-wrap:anywhere; }
+  .classroom section { padding:1.6rem 0; }
+  button { padding:.55rem .63rem; font-size:.87rem; }
+  .controls { gap:.2rem; }
+  .control-line .small { font-size:.75rem; }
+  .experiment { padding:.85rem; }
+  .tosses { margin:1rem auto; }
+}
+@media(max-width:22rem) {
+  button { padding:.45rem; font-size:.8rem; }
+  #reset { padding-inline:.15rem; }
+  .calculation { padding:.8rem .5rem; }
+}
+@media print {
+  .classroom section { break-inside:auto; }
+  .classroom, .classroom section:not(:first-of-type) { width:100%; max-width:none; }
+  .experiment, table, .states, .calculation { break-inside:avoid; }
+  .controls, .switch, #limit, .scale { display:none; }
+  .opening, .classroom section { padding:1rem 0; }
+  .classroom h2 { break-after:avoid; }
+  .classroom { print-color-adjust:exact; }
+}

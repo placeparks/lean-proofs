@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Two heads in a row · A moving-average lesson · Hannan Shoukat</title>
+  <meta name="author" content="Hannan Shoukat">
+  <meta name="description" content="A 25-minute probability lesson with a coin experiment, two conjectures, a synthetic quality-control decision, a worksheet and an instructor key.">
+  <link rel="canonical" href="https://placeparks.github.io/lean-proofs/moving-average-lesson.html">
+  <link rel="icon" href="blocks.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="papers.css">
+  <link rel="stylesheet" href="lesson.css">
+  <script defer src="lesson.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header>
+    <a class="identity" href="./"><img src="blocks.svg" alt="" width="31" height="31">Hannan Shoukat</a>
+    <nav aria-label="Lesson links">
+      <a href="./#papers">Papers</a><a href="moving-average.html">Preprint</a>
+      <a href="MovingAverage-Worksheet.pdf">Worksheet</a><a href="MovingAverage-Instructor.pdf">Instructor key</a>
+    </nav>
+  </header>
+  <main id="main" class="classroom">
+    <div class="opening">
+      <p class="kicker">Probability &amp; quality control · 25-minute lesson</p>
+      <h1>Two heads in a row</h1>
+      <p class="lead">A formula puts the average wait for an alarm at no more than 4.875 checks. Can a fair coin prove it wrong?</p>
+    </div>
+    <section id="coins" aria-labelledby="walk">
+      <div class="lesson-grid">
+        <div>
+          <p class="kicker">01 / Follow the window</p>
+          <h2 id="walk">When will it ring?</h2>
+          <p>Take five tosses in order. A <strong>window</strong> is the group you can see at once. Its size is called the <strong>span</strong>. Check the group, slide one place to the right and check again.</p>
+          <p>Start with pairs. Sound the alarm when the last two tosses are heads. Count each complete window once, including the window that rings.</p>
+          <p><strong>Predict first.</strong> Which check rings on this sequence? What changes if the machine waits for three tosses before its first check?</p>
+        </div>
+        <figure class="experiment" aria-labelledby="example">
+          <div class="control-line">
+            <span id="example" class="small">Window size</span>
+            <div class="switch" role="group" aria-label="Window size">
+              <button type="button" data-span="2" aria-pressed="true">Pair</button><button type="button" data-span="3" aria-pressed="false">Triple</button>
+            </div>
+          </div>
+          <div class="tosses" aria-label="Tails, heads, tails, heads, heads" role="img">
+            <span class="tail">T</span><span>H</span><span class="tail">T</span><span>H</span><span>H</span>
+            <i id="frame"></i>
+          </div>
+          <div class="live" aria-live="polite" aria-atomic="true">
+            <div class="control-line"><strong id="step">Check 1 · TH</strong><span id="signal">Pass</span></div>
+            <p id="score">0 + 1 = 1. Ring above 1.</p>
+            <p id="weights">Each toss has weight 1.</p>
+          </div>
+          <div class="control-line controls">
+            <button type="button" id="prev" disabled>← Back</button>
+            <button type="button" id="reset">Reset</button>
+            <button type="button" class="go" id="next">Next check →</button>
+          </div>
+          <figcaption>Heads = 1 &nbsp;·&nbsp; Tails = 0 &nbsp;·&nbsp; The outline marks one check.</figcaption>
+          <noscript>For pairs, read TH, HT, TH, HH. For triples, read THT, HTH, THH. Both alarms occur at toss five.</noscript>
+        </figure>
+      </div>
+      <details>
+        <summary>Check your prediction and see how the weights work</summary>
+        <p>Pairs give TH, HT, TH, <strong>HH</strong>. Triples give THT, HTH, <strong>THH</strong>. On this sequence they ring on toss five, after four checks and three checks respectively.</p>
+        <p>For a triple <em>x, y, z</em> from oldest to newest, use the score <strong>x + 2y + 2z</strong>. The alarm sounds strictly above 3. The two recent heads contribute 4 together. With at most one recent head, even an older head brings the score only to 3. For example HTH scores 3 and passes. THH scores 4 and rings.</p>
+        <p>Dividing the score and limit by the sum of the weights gives the equivalent weighted moving average. The triple alarm then rings above 3/5.</p>
+      </details>
+    </section>
+    <section id="mean">
+      <p class="kicker">02 / From a sample to a mean</p>
+      <h2>Why is the average exactly five?</h2>
+      <p>Now imagine many fresh runs of independent fair tosses. Let <em>F</em> be the expected number of further checks after a tail and <em>G</em> the number after a head. Every new toss costs one check.</p>
+      <div class="states">
+        <div>
+          <h3>After a tail</h3>
+          <p>A tail puts us back at <em>F</em>. A head takes us to <em>G</em>. Each has probability ½.</p>
+          <p class="equation">F = 1 + ½F + ½G</p>
+        </div>
+        <div>
+          <h3>After a head</h3>
+          <p>A tail takes us to <em>F</em>. A head rings the alarm, leaving zero checks.</p>
+          <p class="equation">G = 1 + ½F</p>
+        </div>
+      </div>
+      <p>The first equation gives <em>F = 2 + G</em>. Substitute the second to get <em>F = 3 + ½F</em>. So <em>F = 6</em> and <em>G = 4</em>. The first relevant toss is equally likely to be either, giving <strong>(6 + 4)/2 = 5 checks</strong>.</p>
+      <p>The triple rule starts its search for consecutive heads at toss two. Removing one independent toss from the start leaves a fresh fair sequence. Both rules therefore have the same distribution of waiting times <em>in checks</em>. From a cold start the means are six raw tosses for pairs and seven for triples.</p>
+      <details>
+        <summary>Why can’t we just use a one-in-four chance and say four checks?</summary>
+        <p>Neighboring checks share a toss. If a pair is HT, its last toss is tails, so the next pair cannot be HH. A TT, TH or HT pass changes what can happen next. A waiting time of four would apply to independent nonoverlapping pairs.</p>
+      </details>
+    </section>
+    <section id="conjectures">
+      <p class="kicker">03 / Test the two conjectures</p>
+      <h2>Can a short history set a ceiling?</h2>
+      <p>In <a href="https://doi.org/10.1515/EQC.2004.23">their 2004 paper</a>, Zhang, Lai, Govindaraju and Bebbington showed that a proposed formula could give the wrong mean. They asked whether it could still give an <strong>upper bound</strong>, a value at least as large as the true mean. They also proposed a probability inequality that would make the bound work.</p>
+      <p>A <strong>pass</strong> means the alarm stays silent. Let <em>p<sub>n</sub></em> be the probability that the first <em>n</em> checks all pass. Set <em>p<sub>0</sub> = 1</em>. For two checks, list the three relevant tosses. Only TTT, TTH, THT, HTT and HTH avoid consecutive heads. That gives 5 out of 8.</p>
+      <table>
+        <caption>Count strings without HH. Ignore the first toss for triples.</caption>
+        <thead><tr><th scope="col">Checks passed</th><th scope="col">Relevant tosses</th><th scope="col">Passing strings</th><th scope="col">Probability</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">1</th><td>2</td><td>3 of 4</td><td>3/4</td></tr>
+          <tr><th scope="row">2</th><td>3</td><td>5 of 8</td><td>5/8</td></tr>
+          <tr><th scope="row">3</th><td>4</td><td>8 of 16</td><td>1/2</td></tr>
+          <tr><th scope="row">4</th><td>5</td><td>13 of 32</td><td>13/32</td></tr>
+        </tbody>
+      </table>
+      <details>
+        <summary>How can we count longer strings without listing them?</summary>
+        <p>Every safe string of length at least two ends in T or TH. Remove that ending. You get any safe string shorter by one or two tosses, respectively. The counts start at 1 for the empty string and 2 for one toss. Adding the previous two counts gives 3, 5, 8, 13, 21 and so on.</p>
+      </details>
+      <h3>Conjecture 1 · The next check</h3>
+      <p>Equation (24) says that after the first <em>k − 1</em> passes, the chance of passing the next check should never exceed that benchmark later in the run. At span three the benchmark comes after two passes.</p>
+      <p>To find the chance of one more pass, divide the probability of passing all <em>n + 1</em> checks by the probability of passing the first <em>n</em>. We divide because we are considering only the runs still going after <em>n</em> checks.</p>
+      <div class="states">
+        <div><span class="small">After two passes</span><p class="equation">p<sub>3</sub> / p<sub>2</sub> = 4/5</p><strong>80% chance of passing</strong></div>
+        <div><span class="small">After three passes</span><p class="equation">p<sub>4</sub> / p<sub>3</sub> = 13/16</p><strong>81.25% chance of passing</strong></div>
+      </div>
+      <p>Since 81.25% exceeds 80%, the very next check breaks the conjecture. That alone leaves the question about the mean unanswered.</p>
+      <h3>Conjecture 2 · The mean wait</h3>
+      <p>Equation (25) uses the benchmark to estimate all the remaining checks. For pairs the expression is <em>1 + p<sub>1</sub>² / (p<sub>1</sub> − p<sub>2</sub>) = 5.5</em>. That is above five, just as the original authors found. For triples we need one more term.</p>
+      <div class="calculation">
+        <p>B<sub>3</sub> = 1 + p<sub>1</sub> + p<sub>2</sub>² / (p<sub>2</sub> − p<sub>3</sub>)</p>
+        <p>= 1 + 3/4 + (5/8)² / (5/8 − 1/2)</p>
+        <p>= 39/8 = <strong>4.875 &lt; 5</strong></p>
+      </div>
+      <p>The proposed ceiling falls short by ⅛ of a check, or 2.5% of the true mean. A universal bound must work every time. One counterexample settles that question.</p>
+      <details>
+        <summary>Where does the squared probability come from?</summary>
+        <p>Let <em>T</em> count checks up to and including the alarm. A run lasting <em>t</em> checks contributes one unit for each index 0 through <em>t − 1</em>. Averaging gives <em>E[T] = p<sub>0</sub> + p<sub>1</sub> + p<sub>2</sub> + …</em>.</p>
+        <p>Write <em>m = k − 1</em> and <em>ρ = p<sub>m+1</sub> / p<sub>m</sub></em>. If later ratios never exceed ρ, keep terms 0 through <em>m − 1</em> unchanged. Starting at <em>p<sub>m</sub></em>, the remaining sum is at most <em>p<sub>m</sub>(1 + ρ + ρ² + …) = p<sub>m</sub>² / (p<sub>m</sub> − p<sub>m+1</sub>)</em>. Here the denominator must be positive. The triple test shows exactly where the proposed comparison breaks down.</p>
+      </details>
+    </section>
+    <section id="quality">
+      <p class="kicker">04 / Try a quality decision</p>
+      <h2>Would you approve this chart?</h2>
+      <p>Imagine a quality team testing a hypothetical high-defect process. They want the chart to warn them within <strong>70 complete windows on average</strong>. A smaller mean is better here. The paper constructs a 101-reading example with independent synthetic data. No plant observations enter this example.</p>
+      <figure class="experiment target" aria-labelledby="target-label">
+        <div class="control-line">
+          <label id="target-label" for="limit">Maximum acceptable mean</label>
+          <output id="threshold" for="limit">70 windows</output>
+        </div>
+        <input id="limit" type="range" min="60" max="80" step="1" value="70">
+        <div class="scale"><span>60</span><span>80</span></div>
+        <div class="bar-row"><span>Proposed formula</span><div class="track"><i style="width:81.219%"></i></div><strong>64.98</strong></div>
+        <div class="bar-row"><span>Exact model mean</span><div class="track"><i style="width:90.905%"></i></div><strong>72.72</strong></div>
+        <div class="bar-row"><span>Proven upper bound</span><div class="track"><i style="width:92.076%"></i></div><strong>73.66</strong></div>
+        <figcaption>Bars start at zero. The vertical mark shows the target. Values are rounded to two decimals.</figcaption>
+        <div id="decision" aria-live="polite">At 70 the proposed formula would approve the chart. The true mean exceeds the target. The proven upper bound alone leaves the decision open.</div>
+      </figure>
+      <p><strong>Try 73, then 74.</strong> An upper bound below the target guarantees a pass. An upper bound above it cannot prove a failure. At 73, the exact mean passes while the valid upper bound is still inconclusive.</p>
+      <details>
+        <summary>How does the paper check the 70-window result?</summary>
+        <p>Each reading has a 0.0001 chance of an extreme label. Otherwise it is labelled 1 with probability 0.99 and 0 with probability 0.01. Signal if any of the 101 labels is extreme or the most recent 100 are all 1. The <a href="Boundary.pdf#page=5">paper on page 5</a> gives the equivalent weights and threshold.</p>
+        <p>The sum of just the first 333 survival terms, from <em>p<sub>0</sub></em> through <em>p<sub>332</sub></em>, already exceeds 70.025. All remaining terms are nonnegative. This independently proves the mean exceeds 70. The classical ceiling uses <em>p<sub>m</sub> / (p<sub>m</sub> − p<sub>m+1</sub>)</em>. Both calculations appear in the <a href="https://github.com/placeparks/lean-proofs/blob/arl-boundary-v1/MovingAverage/verify.py">verification program</a>.</p>
+        <p>The first check uses 101 readings. Add 100 to the mean in windows to get about 172.72 readings from startup. A real application also needs evidence about the process distribution, independence and false alarms.</p>
+      </details>
+    </section>
+    <section id="proof">
+      <p class="kicker">05 / Beyond the counterexample</p>
+      <h2>Where is the boundary?</h2>
+      <p>Both inequalities hold for every allowed <strong>two-reading</strong> chart. For <strong>each span of three or more</strong>, there are charts where both fail. This is an existence statement. Some longer charts can still satisfy the inequalities.</p>
+      <p>Throughout, readings are independent and identically distributed. Positive weights never decrease as we move from the oldest reading to the newest. A score strictly above a fixed limit signals. Only ratios with positive denominators are used.</p>
+      <details>
+        <summary>Why does the proof work for every pair?</summary>
+        <p>Call the current pair <em>U, V</em> and its pass event <em>D</em>. Let <em>H</em> mean that every earlier check passed. For a fixed value <em>u</em>, the probability <em>h(u)</em> of that history given <em>U = u</em> decreases or stays flat as <em>u</em> increases. Only the last earlier window sees <em>U</em>, and a larger score makes passing harder.</p>
+        <p>Given <em>U = u</em> and a pass, <em>V</em> must be at most <em>(c − w₁u)/w₂</em>. Raising <em>u</em> lowers this cutoff, favoring smaller values of <em>V</em>. So <em>g(u)</em>, the chance that the next pair passes given <em>u</em> and <em>D</em>, increases or stays flat.</p>
+        <p>Conditioned on <em>U</em> and <em>D</em>, earlier readings are independent of the readings that decide the next check. Under the distribution of <em>U</em> given <em>D</em>, the two functions have nonpositive covariance. To see this, take an independent copy <em>U′</em>. The product of the changes <em>h(U) − h(U′)</em> and <em>g(U) − g(U′)</em> is always nonpositive. Its expectation equals twice the covariance.</p>
+        <p>Thus the chance of another pass given the full history is <em>E[hg | D] / E[h | D] ≤ E[g | D] = p₂ / p₁</em>. This proves the probability inequality. The geometric sum above gives the bound on the mean.</p>
+      </details>
+      <details>
+        <summary>Can every reading matter, even the oldest?</summary>
+        <p>Yes. Draw independent labels 0, 1 and 4 with equal probabilities. Keep weights 1, 2 and 2 and raise the limit to 3.5. The triple (0, 0, 0) passes while (4, 0, 0) rings. Changing either of the last two entries in (0, 1, 1) from 1 to 0 also changes the decision. The proposed value is 281/189 and the exact mean is 67/45. The gap is 2/945.</p>
+        <p>For the general construction let <em>m = k − 1 ≥ 2</em>. Suppose <em>w₁ &lt; w₂</em> and let <em>W</em> be the total weight. Choose <em>W − w₂ &lt; c &lt; W − w₁</em>. With binary labels, a missing recent 1 keeps the score below the limit, while the most recent <em>m</em> ones suffice to ring.</p>
+        <p>Add a rare label <em>L &gt; max(1, c/w₁)</em>. It can trigger the alarm from any position. A small independent uniform perturbation in [0, <em>h</em>] on every label preserves every decision if <em>hW &lt; c − (W − w₂)</em>. This gives a continuous input distribution. The strict gap makes this particular construction possible. The argument does not settle the equal-weight or Gaussian cases.</p>
+      </details>
+      <details>
+        <summary>Why do both inequalities fail at every longer span?</summary>
+        <p>Let <em>s</em> be the probability of avoiding the extreme label, with 0 &lt; <em>s</em> &lt; 1. Conditional on avoiding it, the chance of 1 is <em>r</em> with 0 &lt; <em>r</em> &lt; 1. Write <em>b<sub>n</sub></em> for the probability of passing <em>n</em> checks for a run of <em>m</em> ones in that binary sequence, and set <em>b<sub>0</sub> = 1</em>. For <em>n ≥ 1</em> every reading must avoid the extreme, so <em>p<sub>n</sub> = s<sup>n+m</sup>b<sub>n</sub></em>.</p>
+        <p>Put <em>a = (1 − r)r<sup>m</sup></em>. For <em>n ≥ m</em>, a first alarm at check <em>n + 1</em> requires a zero immediately before the run. The zero blocks every intervening run. The earlier bits need only pass <em>n − m</em> checks. Thus <em>b<sub>n</sub> − b<sub>n+1</sub> = a b<sub>n−m</sub></em>, and the next-pass ratio is <em>s(1 − a b<sub>n−m</sub>/b<sub>n</sub>)</em>.</p>
+        <p>For <em>n &gt; m</em>, split the checks into the first <em>m</em> and the remaining <em>n − m</em>. The events that the two groups pass both become less likely when bits are raised. They overlap in <em>m − 1</em> bits. In fact <em>b<sub>n</sub> &gt; b<sub>m</sub>b<sub>n−m</sub></em>.</p>
+        <p><strong>Why strict?</strong> For one random bit, two decreasing functions have covariance equal to <em>r(1 − r)</em> times the product of their changes, which is nonnegative. For more bits, condition on one. The covariance is the average conditional covariance plus the covariance of the conditional means. The first part is nonnegative by induction, the second by the one-bit calculation. Choose a bit shared by the two checks at the split. Each conditional pass probability drops strictly when it changes to 1. For each group separately, set the other bits in its adjacent check to 1 and all remaining bits to 0. That configuration has positive probability and makes the shared bit decisive.</p>
+        <p>Consequently <em>b<sub>n−m</sub>/b<sub>n</sub> &lt; 1/b<sub>m</sub></em>, so every later next-pass ratio exceeds the one at <em>n = m</em>. Each survival term after <em>p<sub>m+1</sub></em> strictly exceeds its geometric prediction. Adding them proves that the mean bound fails too.</p>
+      </details>
+      <details>
+        <summary>How can an instructor derive the formula for the mean?</summary>
+        <p>Keep the notation above and put <em>u = r<sup>m</sup></em>. The first check rings with probability <em>u</em>. At checks 2 through <em>m + 1</em>, the preceding zero and a run of <em>m</em> ones force a first alarm. Every earlier window would contain that zero. These disjoint first alarms each have probability <em>a</em>. Subtracting gives <em>b<sub>j</sub> = 1 − u − (j − 1)a</em> for <em>1 ≤ j ≤ m + 1</em>.</p>
+        <p>Write <em>G(z) = ∑<sub>n≥0</sub> b<sub>n</sub> z<sup>n</sup></em>. Summing the first-alarm probabilities with weight <em>z<sup>j</sup></em> gives <em>∑<sub>j≥1</sub> (b<sub>j−1</sub> − b<sub>j</sub>) z<sup>j</sup> = 1 − (1 − z)G(z)</em>. Count check 1 separately, checks 2 through <em>m</em> directly, then use the recurrence starting at <em>m + 1</em>. This gives <em>uz + a(z² + … + z<sup>m</sup>) + az<sup>m+1</sup>G(z)</em>. The final term already includes check <em>m + 1</em>.</p>
+        <p>Equate the expressions, solve for <em>G</em> and substitute <em>z = s</em>. Summing <em>p<sub>n</sub></em> from 1 onward and adding <em>p<sub>0</sub> = 1</em> yields <em>1 + s<sup>m</sup>(G(s) − 1)</em>. See the <a href="Boundary.pdf#page=4">paper’s fourth page</a> for the closed form.</p>
+      </details>
+    </section>
+    <section class="teaching">
+      <h2>For the classroom</h2>
+      <p>Students need fractions and basic conditional probability. Allow five minutes for the coin walk, seven for the mean, eight for the two conjectures and five for the quality decision. The proof notes are optional for an advanced seminar.</p>
+      <div class="actions"><a class="primary" href="MovingAverage-Worksheet.pdf">Student worksheet</a><a href="MovingAverage-Instructor.pdf">Instructor key</a><a href="moving-average.html">Paper and sources</a></div>
+      <p class="credit">Based on Hannan Shoukat’s <a href="moving-average.html">unrefereed preprint</a> (2026) and <a href="https://doi.org/10.1515/EQC.2004.23">Zhang et al.</a> (2004), equations (24) and (25). Shoukat directed the research and supplied the quality perspective. OpenAI Codex developed the examples, proofs, code and teaching materials.</p>
+    </section>
+  </main>
+  <footer>
+    <span>Hannan Shoukat · <a href="https://orcid.org/0009-0007-8885-691X">ORCID</a></span>
+    <a href="./#papers">All research papers ↑</a>
+  </footer>
+</body>
+</html>
