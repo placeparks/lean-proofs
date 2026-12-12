@@ -8,13 +8,19 @@ This repository contains Lean proofs, computational checks and research preprint
 
 | Result | Verification status |
 |---|---|
-| [Three-way partitioning, v3](ThreeWay.md) · [Review](https://github.com/placeparks/lean-proofs/issues/2) · [Paper](output/pdf/ThreeWay.pdf) · [Cite](ThreeWay.bib) | Hannan Shoukat, unrefereed. Lean checks the threshold 11 for [integers](ThreeWay.lean) and [binary representations of reals](ThreeWayReal.lean). The finite check uses native evaluation. [Midpoint uniqueness](ThreeWayMidpoint.lean) uses kernel checking for rational weights. |
+| [Three-way partitioning, v4](ThreeWay.md) · [Paper](output/pdf/ThreeWay.pdf) · [Cite](ThreeWay.bib) · [Review](https://github.com/placeparks/lean-proofs/issues/2) | Hannan Shoukat, unrefereed. Lean checks the threshold 11 for [integers](ThreeWay.lean) and [binary representations of reals](ThreeWayReal.lean), [midpoint uniqueness](ThreeWayMidpoint.lean) for rational weights and both continuations. Only the finite exclusion uses native evaluation. |
 | [Pointwise bounds for Collatz deadline losses](output/pdf/Collatz-Pointwise.pdf) · [Cite](Climb/Pointwise.bib) · [Review thread](https://github.com/placeparks/lean-proofs/issues/1) | Unrefereed preprint. Lean checks the finite partition, waiting and loss counts, and examples. The three asymptotic theorems await formalization. |
 | [Localized Collatz density, exponent 360](Routing/Diagonal.md) · [Cite](Routing/Diagonal.bib) · [Earlier exponent 870](Routing/README.md) | [Lean build and kernel replay passed](Routing/Verification.md) for the exponent-360 statement. |
 | [Meeting a smaller orbit](Climb/README.md) | [Lean](Climb/Merge.lean) checks the meeting criterion and an obstruction. The frequency estimates use written arguments and computation. |
 | [Prescribing odd steps](SlowCollatz/README.md) | [Lean lemmas](SlowCollatz/Bounds.lean), integer certificates and a written proof. |
 | [Initial odd runs](Collatz.lean) | Lean checks the known characterization and its extension to arbitrary run lengths. |
 | [Covering digits](DigitCover.md) · [Digit cubes](DigitCubes.lean) · [Prime signatures](PrimeSignature.md) | Written and computational results with selected Lean proofs. The digit-cube and progression questions remain open. |
+
+## Three-way partitioning
+
+For a list of weights sorted from largest to smallest, can a second assignment to three groups always do at least as well as the first? This paper compares the difference between the largest and smallest sums for **every** allowed list. Eleven items suffice for the first assignment to allow all three order reversals and still be dominated.
+
+Version 4 adds Hannan Shoukat’s two continuations. The [repeated ACB pattern](ThreeWayACB.md) keeps the difference in group sizes at most four. [Starting with AAB and then repeating ACB](ThreeWayAAB.md) improves the bound to **three from item 12 onward**, the best possible uniform bound with these first eleven assignments fixed. Both refinements are unrefereed. [Lean checks for ACB](ThreeWayACB.lean) · [Lean checks for AAB](ThreeWayAAB.lean) · [Verification workflow](https://github.com/placeparks/lean-proofs/actions/workflows/three-way.yml)
 
 ## Pointwise bounds for Collatz deadline losses
 

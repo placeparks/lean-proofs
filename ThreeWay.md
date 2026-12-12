@@ -1,12 +1,12 @@
 # The smallest dominated non-ANN three-way partition has 11 items
 
-[Hannan Shoukat](https://orcid.org/0009-0007-8885-691X) · [@placeparks](https://github.com/placeparks) · 12 December 2026 · Version 3 · [PDF](output/pdf/ThreeWay.pdf) · [BibTeX](ThreeWay.bib) · [Midpoint proof](ThreeWayMidpoint.lean) · [Code and data](https://github.com/placeparks/lean-proofs/tree/three-way-v3)
+[Hannan Shoukat](https://orcid.org/0009-0007-8885-691X) · 12 December 2026 · Version 4 · [PDF](output/pdf/ThreeWay.pdf) · [BibTeX](ThreeWay.bib) · [Code](https://github.com/placeparks/lean-proofs/tree/three-way-v4) · [Review thread](https://github.com/placeparks/lean-proofs/issues/2)
 
-Unrefereed research note. OpenAI Codex found the original construction and wrote the original proof, programs and paper. The midpoint section details Hannan Shoukat’s contributions to this revision. Independent checks and corrections are welcome through [the review thread](https://github.com/placeparks/lean-proofs/issues/2).
+Unrefereed preprint. Shoukat proved that the midpoint weight is forced and proposed two ways to extend the eleven-item example while controlling group sizes. OpenAI Codex found the original example and helped derive, write and formalize the proofs. [Contributions and scope](#contributions-and-scope) · [PDF license](https://creativecommons.org/licenses/by/4.0/)
 
-**We solve the smaller-size problem raised in [F Cameron’s follow-up on 18 August 2026](https://math.stackexchange.com/questions/5137610#comment11112913_5137610).** Counterexamples exist for all four sizes 13, 14, 15 and 16. More generally they exist exactly when $n\ge11$ in the stated domain $n\ge4$.
+**Result.** A dominated non-ANN partition exists exactly when $n\ge11$ in the domain $n\ge4$. This includes sizes 13 to 16, asked about in [F. Cameron’s follow-up](https://math.stackexchange.com/questions/5137610#comment11112913_5137610). For the specific starting partition below, [one continuation](ThreeWayAAB.md) attains the least possible uniform gap in group sizes from item 12 onward.
 
-[The original conjecture](https://math.stackexchange.com/questions/5137610) already had [vengy’s 17-item counterexample](https://math.stackexchange.com/questions/5137610#comment11110453_5137610). The question reports checks through 12. We found no prior solution for the smaller sizes in the thread or in web searches by title, question ID, author and terminology. Priority remains subject to review.
+[The original conjecture](https://math.stackexchange.com/questions/5137610) already had [vengy’s 17-item counterexample](https://math.stackexchange.com/questions/5137610#comment11110453_5137610). The question reports computational checks through 12. We use the definition by range comparison over all inputs. The single-difference test discussed there is sufficient and can miss examples. Our competitor is ANN because $Y\ge Z$ throughout.
 
 ## Statement
 
@@ -45,7 +45,7 @@ Consequently $Y\ge Z$, $X-Z\le U$, $Y-X\le V$ and $Y-Z\le V$. Since $Y\ge Z$, th
 
 ## Why smaller sizes are impossible
 
-Run [`python partition_inputs.py`](https://github.com/placeparks/lean-proofs/blob/three-way-v3/partition_inputs.py) with Python 3.10 or later and assertions enabled. The program enumerates every word starting in 0 with 1 appearing before 2 and all three symbols present. It keeps each original having a strict reversal for every pair on some prefix. The prefix decomposition proves this filter exact.
+Run [`python partition_inputs.py`](partition_inputs.py) with Python 3.10 or later and assertions enabled. The program enumerates every word starting in 0 with 1 appearing before 2 and all three symbols present. It keeps each original having a strict reversal for every pair on some prefix. The prefix decomposition proves this filter exact.
 
 For each original it starts with every distinct competitor and discards a competitor whenever its range is strictly larger on a sum of prefix indicators. These are integer test vectors. To remove trailing zeros multiply the vector by $2n+1$ and add one to every coordinate. Each range then differs from its scaled value by at most $n$, preserving the strict violation.
 
@@ -65,12 +65,15 @@ At size 10 the survivor counts after sums of one through seven prefixes are 8749
 
 The question also gives a sufficient test that bounds each directed difference by a single fixed original directed difference. Averaging allows more possibilities. On prefix 11, $Y-X=1$ and the only original differences at least 1 are $B-A$, $C-A$ and $C-B$. On prefix 3 these are respectively -1, -2 and -1, while $Y-X=0$. Thus no single original difference can bound $Y-X$ on all inputs.
 
+Equivalently, give the first three items weight 4 and the rest weight 1. The three candidate differences become $-2,-2,0$ while $Y-X=1$. This positive input and the all-ones input suffice to rule out all six choices.
+
 The optional `python partition_masks.py` checks the single-difference test through size 16. It maintains six sets of possible bounds, intersecting them with those valid at each new prefix. Identical count triples, reversal flags, distinctness flag and sets have identical possible futures. The pruning routine ignores future additions to the first block when testing whether all missing reversals are attainable, since deleting such additions can only help those reversals. The test finds no example through 16.
 
 The independent discovery script `python partition_search.py` allows convex combinations of signed differences. It clips the hexagon of coefficients of $(A-C,B-C)$ against each prefix inequality using integer homogeneous coordinates. The elementary upper bound and finite lower bound above do not depend on this search.
+
 ## Why the midpoint is forced
 
-Write $V(λ)=λA+(1-λ)C-B$. We seek a single weight in $[0,1]$ such that both $Y-X$ and $Y-Z$ are bounded above by $V(λ)$ on every prefix of the eleven-item construction. The table on page 1 proves sufficiency at $λ=1/2$.
+Write $V(λ)=λA+(1-λ)C-B$. We seek a single weight in $[0,1]$ such that both $Y-X$ and $Y-Z$ are bounded above by $V(λ)$ on every prefix of the eleven-item construction. The eleven-row table proves sufficiency at $λ=1/2$.
 
 **Proposition 1 (Hannan Shoukat).** The only such weight is $1/2$.
 
@@ -94,18 +97,45 @@ It follows that $a+c=1$, $b=-1$ and $2a+b=0$, so $a=c=1/2$. The converse follows
 
 For ordered outer sums $A≥B≥C$, transferring $t$ from A to C gives range $s+\max(s,e)$, where $s=|(A-C)/2-t|$ and $e=|B-(A+C)/2|$. The moved values lie at distance $s$ on either side of their midpoint. Hence the minimum is $e$ at $t=(A-C)/2$. This continuous observation motivates the certificate. The discrete proof never assumes the block sums stay ordered.
 
-**Contributions.** Hannan Shoukat supplied the continuous-transfer argument and the proof of Proposition 1 in response to a question and prefix data from OpenAI Codex. Codex derived Proposition 2, checked all equality cases and prepared the formalization and revised text. Priority has not been established.
+**Lean 4.19.0.** [ThreeWayMidpoint.lean](ThreeWayMidpoint.lean) checks the exact equality rows, Proposition 1 for rational weights and the necessity in Proposition 2 for rational coefficients. The arguments above apply to real coefficients. These additional checks use no native evaluation.
 
-**Lean 4.19.0.** ThreeWayMidpoint.lean checks the exact equality rows, Proposition 1 for rational weights and the necessity in Proposition 2 for rational coefficients. The arguments above apply to real coefficients. These additional checks use no native evaluation.
+## Balanced continuations
+
+**Proposition 3.** Keep the eleven assignments above and append XYZ repeatedly to the competitor. In the original, append AAB once, then repeat ACB. At every length $n\ge12$ the original remains non-ANN and dominated. Its group sizes differ by at most three, and the competitor's by at most one. Three is the best uniform bound from item 12 onward for this fixed starting partition.
+
+**Proof.** First consider [repeating ACB immediately](ThreeWayACB.md). At lengths 12 and 13 the values of $(U,V)$ on prefixes are $(0,3/2)$ and $(0,2)$. The corresponding triples $(X-Z,Y-X,Y-Z)$ are $(0,0,0)$ and $(0,1,1)$. All four tests pass. Each full triple adds one to every count, so the tests repeat with period three.
+
+Shoukat's [AAB opening](ThreeWayAAB.md) changes only item 13, moving weight $w=x_{13}$ from C to A whenever that item is present. This increases $U$ by $w$ and preserves $V$ because $A+C$ is unchanged. The competitor is unchanged, so all four inequalities survive.
+
+| Length | Original counts | Competitor counts | Original gap | Competitor gap |
+|---:|---|---|---:|---:|
+| 12 | 3, 3, 6 | 4, 4, 4 | 3 | 0 |
+| 13 | 4, 3, 6 | 4, 5, 4 | 3 | 1 |
+| 14 | 4, 4, 6 | 4, 5, 5 | 2 | 1 |
+| 15 | 5, 4, 6 | 5, 5, 5 | 2 | 0 |
+| 16 | 5, 4, 7 | 5, 6, 5 | 3 | 1 |
+| 17 | 5, 5, 7 | 5, 6, 6 | 2 | 1 |
+
+The gaps repeat from row 14. For all three reversals, give the first eleven items weight 3 and the rest weight 1. At lengths 12, 13 and 14 the sums are $(7,9,18)$, $(8,9,18)$ and $(8,10,18)$. Each complete ACB adds one to every sum. Either partial triple preserves $A<B<C$ as well.
+
+For any extension of this starting assignment, C already contains six items. At length 12 or 13, A and B contain at most seven between them. One has at most three items, proving the lower bound. This optimality concerns group sizes with the first eleven assignments fixed. The comparison of weighted spreads still holds for every admissible input.
+
+## Contributions and scope
+
+Hannan Shoukat supplied the continuous-transfer argument and the proof of Proposition 1 in response to questions and prefix data from OpenAI Codex. He compared alternatives for item 13, proposed repeating ACB and then proposed AAB followed by ACB, computing the improved counts at lengths 13 and 14. Codex found the eleven-item example, developed the threshold proof, suggested the balance questions, derived Proposition 2 and the general proof and lower bound for Proposition 3, and wrote the programs, Lean files and manuscript.
+
+**Prior work.** [Zhang, Mouratidis and Pang (2011)](https://ijcai.org/proceedings/2011/122) study balancing given numbers by cardinality and sum. [Epstein et al. (2022)](https://arxiv.org/abs/2201.05113) study scheduling with cardinality limits and a makespan objective. Here the assignments must compare in spread simultaneously for every ordered input. A search on 12 December 2026 of the original thread, indexed web and arXiv by title, non-ANN terminology, assignments and related scheduling terms found no earlier match for this continuation or the exact midpoint argument. Priority is unconfirmed.
 
 ## Lean 4 verification
 
-[Version 1](https://github.com/placeparks/lean-proofs/tree/three-way-v1) contains the initial note and Python checks. [Version 2](https://github.com/placeparks/lean-proofs/tree/three-way-v2) added author identification, a citation and the Lean proofs. Version 3 adds the midpoint results and corrects the single-difference example using prefixes 11 and 3. The threshold proof is unchanged. [Continuous verification](https://github.com/placeparks/lean-proofs/actions/workflows/three-way.yml) runs the Python checks and both Lean files.
+[Version 1](https://github.com/placeparks/lean-proofs/tree/three-way-v1) contains the initial note and Python checks. [Version 2](https://github.com/placeparks/lean-proofs/tree/three-way-v2) added Lean proofs. [Version 3](https://github.com/placeparks/lean-proofs/tree/three-way-v3) added the midpoint results and corrected the single-difference example using prefixes 11 and 3. Version 4 adds both balanced continuations. The threshold proof is unchanged. [Continuous verification](https://github.com/placeparks/lean-proofs/actions/workflows/three-way.yml) runs the Python checks and all five Lean files.
 
-- [ThreeWay.lean](https://github.com/placeparks/lean-proofs/blob/three-way-v3/ThreeWay.lean) proves `ThreeWay.threshold` for every natural size. Words are stored in reverse so adding the last item is a list constructor. The order of first occurrences fixes block names. A counterexample requires distinct partitions, three reversals and domination on every positive decreasing or tied integer input.
+- [ThreeWayACB.lean](ThreeWayACB.lean) checks the periodic ACB construction. [ThreeWayAAB.lean](ThreeWayAAB.lean) checks the exact spreads in `prefixChecks`, the result at all lengths in `allSizes`, and optimality for this start in `sharp`. These proofs do not use native evaluation.
+
+- [ThreeWay.lean](ThreeWay.lean) proves `ThreeWay.threshold` for every natural size. Words are stored in reverse so adding the last item is a list constructor. The order of first occurrences fixes block names. A counterexample requires distinct partitions, three reversals and domination on every positive decreasing or tied integer input.
 - `ThreeWay.upper` proves existence by induction, using the linear certificate on all prefixes. The only reported axioms are `propext`, `Classical.choice` and `Quot.sound`.
 - For the lower bound, `rev_ok` proves that a reversal requires a reversed prefix count. The checker enumerates all words of the specified length, filters by validity, and tests competing ranges on explicit positive ordered inputs. The tables retain useful tests from the Python enumeration, scaled by 21 with 1 added to each item. Each row starts with an unused zero for one-based indexing. Lean checks input validity and coverage. The finite evaluation uses `native_decide`, so the threshold theorems also depend on `Lean.ofReduceBool` and trust Lean's compiler.
-- [ThreeWayReal.lean](https://github.com/placeparks/lean-proofs/blob/three-way-v3/ThreeWayReal.lean) proves `ThreeWay.realThreshold` using a project-specific representation of positive real inputs. It does not import Mathlib. The bridge to ordinary real notation is explained below.
+- [ThreeWayReal.lean](ThreeWayReal.lean) proves `ThreeWay.realThreshold` using a project-specific representation of positive real inputs. It does not import Mathlib. The bridge to ordinary real notation is explained below.
 
 ### Interpreting the binary representation
 
@@ -120,9 +150,12 @@ From the repository root with Lean 4.19.0 on the path, run the following in a PO
 ```sh
 export LEAN_PATH=.
 lean -DwarningAsError=true -o ThreeWay.olean ThreeWay.lean
-lean -DwarningAsError=true ThreeWayReal.lean
+lean -DwarningAsError=true -o ThreeWayReal.olean ThreeWayReal.lean
 lean -DwarningAsError=true ThreeWayMidpoint.lean
+lean -DwarningAsError=true -o ThreeWayACB.olean ThreeWayACB.lean
+lean -DwarningAsError=true ThreeWayAAB.lean
 python3 partition_inputs.py
+python3 partition_extensions.py
 ```
 
-In PowerShell set `$env:LEAN_PATH='.'` in place of the export and use `python` for the last command.
+In PowerShell set `$env:LEAN_PATH='.'` in place of the export and use `python` for both Python commands.

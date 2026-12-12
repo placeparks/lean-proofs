@@ -14,8 +14,10 @@ jobs:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           persist-credentials: false
-      - name: Check prefix inequalities and exclude every smaller pair
-        run: python3 partition_inputs.py
+      - name: Check the examples, continuations and finite exclusion
+        run: |
+          python3 partition_inputs.py
+          python3 partition_extensions.py
       - name: Reproduce both searches
         run: |
           python3 - <<'PY'
@@ -32,13 +34,19 @@ jobs:
           curl -fsSL --retry 3 -o lean.tar.zst https://github.com/leanprover/lean4/releases/download/v4.19.0/lean-4.19.0-linux.tar.zst
           tar --zstd -xf lean.tar.zst
           echo "$RUNNER_TEMP/lean-4.19.0-linux/bin" >> "$GITHUB_PATH"
-      - name: Verify both thresholds and report axioms
+      - name: Verify both thresholds, midpoint bounds and continuations
         run: |
           set -euo pipefail
           export LEAN_PATH=.
           lean -DwarningAsError=true -o ThreeWay.olean ThreeWay.lean | tee integer.log
-          lean -DwarningAsError=true ThreeWayReal.lean | tee real.log
+          lean -DwarningAsError=true -o ThreeWayReal.olean ThreeWayReal.lean | tee real.log
           lean -DwarningAsError=true ThreeWayMidpoint.lean | tee midpoint.log
+          lean -DwarningAsError=true -o ThreeWayACB.olean ThreeWayACB.lean | tee acb.log
+          lean -DwarningAsError=true ThreeWayAAB.lean | tee aab.log
+          for name in ACB.prefixCounts ACB.allSizes AAB.moveToA AAB.prefixChecks AAB.allSizes; do
+            grep -Fx "'ThreeWay.$name' depends on axioms: [propext, Classical.choice, Quot.sound]" acb.log aab.log
+          done
+          grep -Fx "'ThreeWay.AAB.sharp' depends on axioms: [propext]" aab.log
           grep -Fx "'ThreeWay.Midpoint.tightRows' depends on axioms: [propext]" midpoint.log
           grep -Fx "'ThreeWay.Midpoint.uniqueWeight' depends on axioms: [propext, Quot.sound]" midpoint.log
           grep -Fx "'ThreeWay.Midpoint.rigidity' depends on axioms: [propext, Classical.choice, Quot.sound]" midpoint.log

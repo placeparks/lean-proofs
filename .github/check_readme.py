@@ -6,7 +6,8 @@ from pathlib import Path
 from urllib.parse import unquote, urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
-GUIDES = ("README.md", "Climb/Pointwise.md")
+GUIDES = ("README.md", "Climb/Pointwise.md", "ThreeWay.md",
+          "ThreeWayACB.md", "ThreeWayAAB.md")
 LINK = re.compile(r"\]\(([^)\s]+)\)")
 
 
