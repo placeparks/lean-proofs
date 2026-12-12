@@ -4,6 +4,8 @@
 
 [Read the paper](EqualWeights.pdf) · [Research page](https://placeparks.github.io/lean-proofs/equal-weights.html) · [Download the complete package](https://github.com/placeparks/lean-proofs/releases/download/arl-equal-v1/EqualWeights-v1.zip) · [BibTeX](EqualWeights.bib) · [Evidence and limits](Priority.md)
 
+Public editions of the same preprint appear on [alphaXiv AI Track](https://www.alphaxiv.org/abs/2612.equal-weight-control-chart-counterexamples), [Diderot](https://projectdiderot.com/papers/1636b4e4-68aa-4886-8adc-649d13b66fd3) and [aiXiv](https://aixiv.science/abs/aixiv.261212.000009).
+
 For a chart using the ordinary average of the last k independent, identically distributed readings, both conjectures in [Zhang et al. (2004), Section 3](https://doi.org/10.1515/EQC.2004.23) hold at k = 2. For each k ≥ 3 there is a distribution for which (24) reverses at every stated index and (25) strictly underestimates the mean waiting time in windows. Every reading can affect a decision. The [earlier construction](https://github.com/placeparks/lean-proofs/releases/tag/arl-boundary-v1) required a strict difference between the two oldest weights.
 
 **The same counterexample at each span works for all fixed weights within 1/[8(k+1)] of one.** The input law is a mixture of three Gaussian distributions with a common positive variance. Its density is positive everywhere and real analytic. The proof gives explicit limits on the variance and a positive margin uniform over the conditioning indices. The distribution depends on k. A single Gaussian input law remains unresolved here. These synthetic examples do not measure industrial error rates.
