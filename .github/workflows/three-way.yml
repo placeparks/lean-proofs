@@ -1,0 +1,27 @@
+name: Three-way partition checks
+on:
+  push:
+    branches: [main]
+    paths: ['partition_*.py', 'ThreeWay.md', '.github/workflows/three-way.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Check prefix inequalities and exclude every smaller pair
+        run: python3 partition_inputs.py
+      - name: Reproduce both searches
+        run: |
+          python3 - <<'PY'
+          import partition_search, partition_masks
+          assert partition_search.search(10) is None
+          assert partition_search.search(11) == ('00122222121', '01201210212')
+          assert partition_masks.search(16) is None
+          assert partition_masks.search(17) is not None
+          PY

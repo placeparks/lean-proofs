@@ -6,6 +6,7 @@ This repository contains Lean proofs, computational checks and research preprint
 
 | Result | Verification status |
 |---|---|
+| [Smallest counterexample in three-way partitioning](ThreeWay.md) · [Paper](output/pdf/ThreeWay.pdf) | Unrefereed. A construction works for every size from 11 onward. [Exhaustive Python check](partition_inputs.py) excludes smaller sizes. |
 | [Pointwise bounds for Collatz deadline losses](output/pdf/Collatz-Pointwise.pdf) · [Review thread](https://github.com/placeparks/lean-proofs/issues/1) | Unrefereed preprint. Lean checks the finite partition, waiting and loss counts, and examples. The three asymptotic theorems await formalization. |
 | [Localized Collatz density, exponent 360](Routing/Diagonal.md) · [Earlier exponent 870](Routing/README.md) | [Lean build and kernel replay passed](Routing/Verification.md) for the exponent-360 statement. |
 | [Meeting a smaller orbit](Climb/README.md) | [Lean](Climb/Merge.lean) checks the meeting criterion and an obstruction. The frequency estimates use written arguments and computation. |
