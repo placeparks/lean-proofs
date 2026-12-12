@@ -1,0 +1,46 @@
+SchurLab v1.1 • Restricted SAT searches on near539.word
+13 December 2026 (Asia/Karachi) • Python 3.13 • python-sat 1.9.dev27
+Input SHA-256 including LF
+09f81e6116325f8177c85566f062f236ae69df94c8dd5f99bc86346394593ce3
+
+These are solver transcripts. No independently verified certificate
+accompanies these runs. They apply only to the stated restrictions.
+The first two searches use Glucose 4. Classes use the solver in the command.
+Class rows give allowed original colors, status and elapsed seconds.
+
+python -B -u SchurLab/repair.py --allow 0 --radii 60 65 70 75 --budget 450000
+Initial conflicts 2 [(145, 145, 290), (145, 290, 435)]
+Edits <= 60 conflicts <= 0 free all UNSAT
+Edits <= 65 conflicts <= 0 free all UNSAT
+Edits <= 70 conflicts <= 0 free all UNSAT
+Edits <= 75 conflicts <= 0 free all UNSAT
+
+python -B -u SchurLab/repair.py --allow 1 --radii 50 55 60 --budget 350000
+Initial conflicts 2 [(145, 145, 290), (145, 290, 435)]
+Edits <= 50 conflicts <= 1 free all UNSAT
+Edits <= 55 conflicts <= 1 free all UNSAT
+Edits <= 60 conflicts <= 1 free all UNSAT
+
+python -B -u SchurLab/tests/classes.py 1 180000 glucose4
+126 UNSAT 0.44
+136 UNSAT 2.44
+146 UNSAT 1.13
+156 UNSAT 2.94
+236 UNSAT 1.9
+246 UNSAT 1.2
+256 UNSAT 1.77
+346 UNSAT 1.75
+356 UNSAT 1.88
+456 UNSAT 2.18
+
+python -B -u SchurLab/tests/classes.py 1 450000 cadical195
+126 UNSAT 1.63
+136 UNSAT 1.82
+146 UNSAT 2.87
+156 UNSAT 2.04
+236 UNSAT 3.32
+246 UNSAT 2.53
+256 UNSAT 8.21
+346 UNSAT 2.36
+356 UNSAT 2.33
+456 UNSAT 4.12

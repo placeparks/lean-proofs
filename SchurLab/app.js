@@ -140,6 +140,7 @@ function actionIcon(kind,text){
 }
 function refreshTools(){
   const ref=word()===BASE,active=!!run;
+  study.sync(word(),active);
   $('goal').setAttribute('aria-pressed',String(!viewing));$('ref').setAttribute('aria-pressed',String(viewing));
   $('ref').lastElementChild.textContent=reference===BASE?'Reference':'Imported';
   $('ref').disabled=$('goal').disabled=active;
@@ -424,8 +425,17 @@ on('guide',()=>{
     '<h3>1. Find a conflict</h3><p>Each tile is a number. If 1 and 2 have the same color, even 1 + 1 = 2 breaks the rule. A dot marks every tile in a conflict. Use the inspector arrows to step through the sums.</p>'+
     '<h3>2. Try a move</h3><p>Pick a tile or a number in the equation. Under each color you’ll see how many conflicts the whole board would have after that move. Select a color to apply it. On the grid, arrow keys move and 1–6 recolor. Use “Color IDs” for a numeric view.</p>'+
     '<h3>3. Run a search</h3><p>Local workers try changes in parallel and can accept temporary setbacks. The board displays only improvements after a separate full check. Search stops at the time limit, when you switch tabs or when you press Stop. Use settings to change the seed and strategy.</p>'+
-    '<h3>4. Test the near miss</h3><p>The example has just two conflicts, both involving 145 and 290. Try changing either tile. An <a href="https://github.com/placeparks/lean-proofs/blob/main/SchurLab/tests/near-bound.cjs">independent counting script</a> shows a valid coloring would still require at least 24 edits from this example.</p>'+
+    '<h3>4. Test the near miss</h3><p>Choose Boards for the original example and 59 more. The two-conflict barrier section lets you test a change and see the other sums it breaks. Lean proves a solution needs at least 45 edits from the original board. The other 59 have their own constraints.</p>'+
     '<p class="small">The comparison tab is read-only. Export a clear board to check it with Lean. This browser saves your working board, best result and ten recent searches locally. A share link includes the coloring. No search data is submitted automatically.</p>');
+});
+const study = setupResearch({$,on,openModal,closeModal,download,toast,
+  load(w,pick){
+    if(run)return;
+    $('filter').value='all';
+    setWord(w,{pick});
+    $('lab').scrollIntoView({block:'start'});
+    $('goal').focus({preventScroll:true});
+  }
 });
 if(report.score&&!report.incidence[selected])selected=report.conflicts[0][2];
 reconsider(word(),report.score);render();save();

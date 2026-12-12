@@ -29,14 +29,17 @@ def build():
         'lean': read('Lean/Schur.lean'),
         'distance': read('Lean/Distance.lean'),
         'stronger': read('Lean/Stronger.lean'),
+        'exact': read('Lean/Exact.lean'),
+        'nearProof': read('Lean/Near.lean'),
+        'candidates': json.loads(read('candidates.json')),
         'worker': read('engine.js'),
     }
     template = read('index.html')
     blocks = {
         'STYLES': read('lab.css'),
         'DATA': json.dumps(data, ensure_ascii=False).replace('</', r'<\/'),
-        'CORE': read('check.js'),
-        'APP': read('app.js'),
+        'CORE': read('check.js') + '\n' + read('blockers.js'),
+        'APP': read('research.js') + '\n' + read('app.js'),
     }
     for key, value in blocks.items():
         token = '/*' + key + '*/'

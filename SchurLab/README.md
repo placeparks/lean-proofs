@@ -1,10 +1,14 @@
-# SchurLab
+# SchurLab v1.1 · The two-conflict barrier
 
-[Open the lab](https://hannanshoukat.com/schur) · [Hannan Shoukat](https://hannanshoukat.com/) · [Report a problem](https://github.com/placeparks/lean-proofs/issues/new)
+[Open the lab](https://hannanshoukat.com/schur) · [Offline release](https://github.com/placeparks/lean-proofs/releases/tag/schurlab-v1.1) · [Hannan Shoukat](https://hannanshoukat.com/) · [Report a problem](https://github.com/placeparks/lean-proofs/issues/new)
 
 Can we color every integer from 1 to 539 with six colors so that no three entries of one color satisfy **x + y = z**? Equal addends count. A single valid word would prove **S(6) ≥ 539**. This project has **no such word**. A lower bound on the number of changes from one example cannot decide existence.
 
 ## Try an experiment
+
+Open [The two-conflict barrier](https://hannanshoukat.com/schur#barrier) to change one of the three affected tiles and see the groups of sums that would then have to be repaired. **Inspect the sums** lists the other tiles available for each repair. They are disjoint across rows. **Try on board** applies this preview to a copy of the original near miss. Undo once to get the original and again to return to your previous search board if it was different.
+
+**Boards** lists the original and 59 further examples. Find a number in a conflict, filter by repeated addends or choose **No equal addends** to inspect the board with violations 4 + 11 = 15 and 4 + 15 = 19. A selected board passes a fresh full check before loading. The distance proofs below concern the original alone.
 
 1. Open **538 Reference**. [Adam McKenna’s coloring](https://github.com/mysticflounder/schur-538) passes all 72,361 unordered pairs. **Export → Lean source** produces a standalone witness.
 2. Switch to **539 Search**. Appending 539 in color 3 creates 28 conflicts. Try the other colors for 539. They all do worse. Each number under a color predicts the total after a move.
@@ -22,12 +26,39 @@ Search starts only on request and ends when the tab is hidden, on Stop, at a zer
 | [One forced pair](Lean/Distance.lean) | At least **39** of the first 538 entries must change from this particular reference. The [Python check](edit_bound.py) recovers the six totals 75, 53, 39, 41, 39 and 76. | Lean 4.19.0 and Python |
 | [Several forced pairs](Lean/Stronger.lean) | `SchurLab.Stronger.distance` raises that minimum to **51** by checking a tree of recolorings. | Lean 4.19.0 |
 | [Near-miss calculation](tests/near-bound.cjs) | Starting at [our example](near539.word), at least 24 entries must change to reach zero conflicts and at least 23 to reach one or fewer. | Node.js assertions only |
+| [Exact conflicts](Lean/Exact.lean) · [Stronger edit bounds](Lean/Near.lean) | For that same example, Lean proves there are exactly two conflicting unordered sums. Reaching zero requires **at least 45** edits. Even reaching one or fewer requires **at least 34**. | Lean 4.19.0 |
 
 All distances count differing positions with the colors labeled as given. The 39 and 51 results exclude position 539. The near-miss calculation includes it. The browser checks words in JavaScript. Lean runs separately and uses `native_decide` for the concrete finite checks, which trusts Lean’s compiler and runtime (`Lean.ofReduceBool`). The files print their axiom dependencies. A future candidate needs its own independent check and review.
 
 **Why edits are forced.** Choose the color of 539. Every pair of older numbers of that color adding to 539 forces an edit. For example, color 3 gives 28 disjoint pairs, including 68 and 471. Either number must change or both must. For each possible endpoint and new color, collect sums that would become monochromatic if the other entries stayed unchanged. Disjoint groups of these other entries force separate edits. For this pair the worst case still gives 11 extra edits. Trying more pairs recursively and checking disjointness at each leaf yields the 51 bound. The proof checks coverage of the choices and the counts, so greedy selection need not be optimal.
 
 A [Proving Ground research log](https://thecolony.ai/proving-ground/goals/schur-numbers/problems/schur_6_ge_539) reports a stronger 65-edit restriction using SAT certificates. We have not independently replayed that computation. The worker uses 65 as a heuristic target for diversification only and never rejects a candidate based on distance. No record or priority claim is made.
+
+## Repair experiment on the two-conflict board
+
+[Solver transcripts](tests/solver-results.txt) · [SAT search](repair.py) · [Color class test](tests/classes.py) · [Disjoint group check](tests/blockers.cjs)
+
+We tried 15 SchurLab streams starting at [the near miss](near539.word), with 700,000 moves per stream. The starting score of two survived all 10,500,000 moves. Additional search variants produced [59 other words](candidates.json) with two conflicts across 27 distinct pairs of failing sums. The seeds there identify experimental searches. They do not replay the variants in the standard worker. To inspect one candidate, paste its `word` into Import. The usual rules include repeated addends.
+
+The [offline SAT search](repair.py) returned UNSAT for every coloring at distance at most **75** with zero violations and at distance at most **60** with at most one. Therefore the solver results give lower bounds of **76** and **61** edits, respectively. The [color class calculation](tests/classes.py) also returned UNSAT for every way of changing entries from at most three original color classes while reaching at most one violation. The SAT results trust the encodings and solvers. We have no independently checked SAT proof trace. The Lean results in the table stand separately.
+
+These statements concern the exact 539 digits in this folder. The distance counts differing positions across all 539 entries. For each possible move to a new color, disjoint groups of old entries would complete forbidden sums with that move. Each group requires at least one change unless its sum is the allowed exception. The SAT encoding adds those implied lower bounds to a counter for each old color. To allow one exception it chooses at most one sum and one smaller addend, uniquely determining an unordered triple.
+
+The color class check uses another encoding. Since both old conflicts are in class 6, any successful change must touch that class. There are ten ways to add two classes from 1–5. For each, all entries in the remaining three classes stay fixed. Free positions may use any of the six colors. We break symmetry only among free color names. The independent choice of a single permitted violation uses a binary index. Glucose 4 and CaDiCaL 1.9.5 agreed in all ten cases. Searches allowing four original classes to change hit their budgets and remain inconclusive.
+
+With `python-sat==1.9.dev27` available in an isolated Python environment, run these from the repository root. A solver budget counts internal SAT conflicts, a separate quantity from monochromatic sums. UNKNOWN means the trial did not settle that case. To search without pinning positions or imposing a radius, omit both `--free` and `--radii`. Use `--save new.word` to keep a positive result, then import it for a fresh check and Lean export.
+
+```sh
+node SchurLab/tests/candidates.cjs
+node SchurLab/tests/blockers.cjs
+node SchurLab/tests/streams.cjs
+lean -j2 -DwarningAsError=true SchurLab/Lean/Exact.lean
+lean -j2 -DwarningAsError=true SchurLab/Lean/Near.lean
+python SchurLab/repair.py --allow 0 --radii 60 65 70 75 --budget 450000
+python SchurLab/repair.py --allow 1 --radii 50 55 60 --budget 350000
+python SchurLab/tests/classes.py 1 180000 glucose4
+python SchurLab/tests/classes.py 1 450000 cadical195
+```
 
 ## Replay a search
 

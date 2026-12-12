@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#f7f6f0">
 <title>SchurLab · The search for 539 — Hannan Shoukat</title>
-<meta name="description" content="Explore a six-color Schur partition. Reproduce 538, search for 539 in parallel in your browser, and export checkable Lean 4 source.">
+<meta name="description" content="Search for 539 with six colors. Try 60 two-conflict boards, explore the cost of changing a tile, and download the Lean proofs for the original example.">
 <link rel="canonical" href="https://hannanshoukat.com/schur">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%2316332c'/%3E%3Cpath fill='%23a9ebc8' d='M7 8h11v11H7zm15 13h11v11H22z'/%3E%3Ccircle cx='27.5' cy='13.5' r='5.5' fill='%23ff996f'/%3E%3Ccircle cx='12.5' cy='26.5' r='5.5' fill='%23ffda6d'/%3E%3C/svg%3E">
 <style>/*STYLES*/</style>
@@ -26,7 +26,7 @@
 </svg>
 <header><div class="frame bar">
  <a class="brand" href="#lab" aria-label="SchurLab workbench"><svg viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#173830"/><path fill="#a9ebc8" d="M7 7h10v10H7zm12 12h10v10H19z"/><circle cx="24" cy="12" r="5" fill="#ff996f"/><circle cx="12" cy="24" r="5" fill="#ffda6d"/></svg>SchurLab</a>
- <nav aria-label="SchurLab"><button id="guide"><svg><use href="#i-info"/></svg>How it works</button><a href="#notes">Research notes</a><a class="by" href="/">Hannan Shoukat ↗</a></nav>
+ <nav aria-label="SchurLab"><button id="guide"><svg><use href="#i-info"/></svg>How it works</button><a href="#barrier" class="jumpStudy">The two-conflict barrier <span>v1.1</span></a><a class="by" href="/">Hannan Shoukat ↗</a></nav>
 </div></header>
 <main id="lab" class="frame">
  <div class="intro">
@@ -34,7 +34,7 @@
     <h1>Six colors. <em>One more number.</em></h1>
     <p>Color 1 to 539 so that no <strong>x + y = z</strong> is all one color. Equal addends count.</p>
    </div>
-   <div class="tools"><button id="import"><svg><use href="#i-upload"/></svg>Import</button><button id="export"><svg><use href="#i-download"/></svg>Export</button><button class="icon" id="share" title="Copy a link to this coloring" aria-label="Copy a link to this coloring"><svg><use href="#i-share"/></svg></button></div>
+   <div class="tools"><button id="gallery"><svg viewBox="0 0 18 18" aria-hidden="true" style="stroke:none"><rect width="8" height="8" rx="2" fill="#ff9e80"/><rect x="10" width="8" height="8" rx="2" fill="#91cafa"/><rect y="10" width="8" height="8" rx="2" fill="#ffe089"/><rect x="10" y="10" width="8" height="8" rx="2" fill="#91dfbf"/></svg>Boards <span id="boardCount">60</span></button><button id="import"><svg><use href="#i-upload"/></svg>Import</button><button id="export"><svg><use href="#i-download"/></svg>Export</button><button class="icon" id="share" title="Copy a link to this coloring" aria-label="Copy a link to this coloring"><svg><use href="#i-share"/></svg></button></div>
  </div>
  <noscript>This workbench needs JavaScript. The linked research and Lean sources remain available below.</noscript>
  <div class="workspace">
@@ -48,6 +48,7 @@
      <button class="icon" id="reset" aria-label="Reset to starting coloring" title="Reset to starting coloring"><svg><use href="#i-reset"/></svg></button>
     </div>
    </div>
+   <div id="boardLabel" hidden></div>
    <div id="grid" role="group" aria-label="Number coloring. Arrow keys move between tiles. Press 1 to 6 to recolor." aria-describedby="help"></div>
    <div id="counts" aria-label="Color class sizes"></div>
    <div class="row legend" id="help"><span><b class="dot"></b> In a conflict</span><span><b class="ring"></b> Selected</span><span id="checkedPairs"></span></div>
@@ -80,6 +81,38 @@
   <div class="quick"><button id="sample" class="plain">Try a near miss ↗</button><button id="history" class="plain">Search history <span id="historyN"></span></button></div>
  </aside>
  </div>
+ <section id="barrier" aria-labelledby="barrierTitle">
+  <div class="studyHead row">
+   <div><div class="eyebrow">SchurLab v1.1 <span>/</span> Experiment 01</div>
+     <h2 id="barrierTitle">The two-conflict barrier</h2></div>
+   <div class="tools"><button id="originalBoard">Load original board</button><button id="moreBoards">59 alternatives →</button></div>
+  </div>
+  <p class="lede">Our original 539 board fails just two sums. Both use color 6. How many tiles must change to fix them?</p>
+  <div class="studyGrid">
+   <article class="panel demo">
+    <h3>Try changing one tile</h3>
+    <p class="small">This preview always starts from the original near miss.</p>
+    <div class="broken" aria-label="Two conflicting sums"><span>145 + 145 = 290</span><span>145 + 290 = 435</span></div>
+    <div class="chooseMove">
+     <label>Tile<select id="pivot"><option>145</option><option>290</option><option>435</option></select></label>
+     <div><span>New color</span><div id="newColors" role="group" aria-label="Preview a replacement color"></div></div>
+    </div>
+    <div id="effect" aria-live="polite" aria-atomic="true"></div>
+    <div class="caseControls row"><button class="plain" id="seeGroups">Inspect the sums →</button><button id="applyDemo">Try on board</button></div>
+   </article>
+   <article class="panel results">
+    <h3>How many edits are unavoidable?</h3>
+    <p class="small">Each number is a lower bound for the original 539 board only. The true minimum could be higher.</p>
+    <table aria-label="Minimum changes from the original near miss">
+     <thead><tr><th scope="col">Goal</th><th scope="col">Lean proof</th><th scope="col">SAT search</th></tr></thead>
+     <tbody><tr><th scope="row">Zero conflicts</th><td>≥ 45</td><td>≥ 76</td></tr><tr><th scope="row">At most one</th><td>≥ 34</td><td>≥ 61</td></tr></tbody>
+    </table>
+    <p><strong>Lean 4.19.0 verified</strong> the two failing sums and both proof bounds. The finite checks use <code>native_decide</code> and trust the compiler and runtime.</p>
+    <p><strong>Experimental SAT results.</strong> The solver ruled out zero conflicts within 75 edits and at most one within 60. These results await independent certificate verification.</p>
+    <div class="studyLinks"><button class="plain" id="nearProof">Download Lean files ↓</button><a href="https://github.com/placeparks/lean-proofs/tree/main/SchurLab#repair-experiment-on-the-two-conflict-board" class="plain">Reproduce the search ↗</a></div>
+   </article>
+  </div>
+ </section>
  <section id="notes">
   <div class="row"><h2>Research notes</h2><a class="small" href="https://github.com/placeparks/lean-proofs/tree/main/SchurLab">View source ↗</a></div>
   <div class="notebook">
