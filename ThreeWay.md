@@ -1,8 +1,8 @@
 # The smallest dominated non-ANN three-way partition has 11 items
 
-[@placeparks](https://github.com/placeparks) · 12 December 2026 · Version 1 · [PDF](output/pdf/ThreeWay.pdf) · [Verification code](partition_inputs.py)
+[Hannan Shoukat](https://orcid.org/0009-0007-8885-691X) · [@placeparks](https://github.com/placeparks) · 12 December 2026 · Version 2 · [PDF](output/pdf/ThreeWay.pdf) · [BibTeX](ThreeWay.bib) · [Python](partition_inputs.py)
 
-Unrefereed research note. OpenAI Codex found the construction, developed the proof, wrote the programs and drafted the text. The computational lower bound has not been formalized in Lean. Independent checks and corrections are welcome through [GitHub Issues](https://github.com/placeparks/lean-proofs/issues).
+Unrefereed research note. OpenAI Codex found the construction, developed the proof, wrote the programs and Lean formalization, and drafted the text. Independent checks and corrections are welcome through [GitHub Issues](https://github.com/placeparks/lean-proofs/issues).
 
 **We solve the smaller-size problem raised in [F Cameron’s follow-up on 18 August 2026](https://math.stackexchange.com/questions/5137610#comment11112913_5137610).** Counterexamples exist for all four sizes 13, 14, 15 and 16. More generally they exist exactly when $n\ge11$ in the stated domain $n\ge4$.
 
@@ -68,3 +68,30 @@ The question also gives a sufficient test that bounds each directed difference b
 The optional `python partition_masks.py` checks the single-difference test through size 16. It maintains six sets of possible bounds, intersecting them with those valid at each new prefix. Identical count triples, reversal flags, distinctness flag and sets have identical possible futures. The pruning routine ignores future additions to the first block when testing whether all missing reversals are attainable, since deleting such additions can only help those reversals. The test finds no example through 16.
 
 The independent discovery script `python partition_search.py` allows convex combinations of signed differences. It clips the hexagon of coefficients of $(A-C,B-C)$ against each prefix inequality using integer homogeneous coordinates. The elementary upper bound and finite lower bound above do not depend on this search.
+## Lean 4 verification
+
+[Version 1](https://github.com/placeparks/lean-proofs/tree/three-way-v1) contains the initial note and Python checks. Version 2 adds author identification, a citation and the Lean proofs. [Continuous verification](https://github.com/placeparks/lean-proofs/actions/workflows/three-way.yml) runs the Python checks and both Lean files.
+
+- [ThreeWay.lean](ThreeWay.lean) proves `ThreeWay.threshold` for every natural size. Words are stored in reverse so adding the last item is a list constructor. The order of first occurrences fixes block names. A counterexample requires distinct partitions, three reversals and domination on every positive decreasing or tied integer input.
+- `ThreeWay.upper` proves existence by induction, using the linear certificate on all prefixes. The only reported axioms are `propext`, `Classical.choice` and `Quot.sound`.
+- For the lower bound, `rev_ok` proves that a reversal requires a reversed prefix count. The checker enumerates all words of the specified length, filters by validity, and tests competing ranges on explicit positive ordered inputs. The tables retain useful tests from the Python enumeration, scaled by 21 with 1 added to each item. Each row starts with an unused zero for one-based indexing. Lean checks input validity and coverage. The finite evaluation uses `native_decide`, so the threshold theorems also depend on `Lean.ofReduceBool` and trust Lean's compiler.
+- [ThreeWayReal.lean](ThreeWayReal.lean) proves `ThreeWay.realThreshold` using a project-specific representation of positive real inputs. It does not import Mathlib. The bridge to ordinary real notation is explained below.
+
+### Interpreting the binary representation
+
+At precision $m$, an item with numerator $d$ lies in the closed interval $[d/2^m,(d+1)/2^m]$. The next numerator is $2d$ or $2d+1$. These nested intervals determine a unique limit. The numerators are weakly decreasing across items and eventually positive for every item. Conversely every positive ordered real input has such a representation by taking floors after multiplying by $2^m$.
+
+In units of $2^{-m}$ each block sum has error at most $n$, so a range has error at most $2n$. Equal limiting quantities have bounded difference in these units. A positive limiting difference eventually exceeds every fixed error budget. This explains `strict` for block sums and ranges, including ties and the two expansions of dyadic numbers. Lean proves that a strict violation has an integer witness by taking a sufficiently fine precision. In the other direction multiplying integers by $2^m$ gives an exact binary representation. The nested-interval interpretation is a written argument. The formal theorem quantifies directly over the digit sequences.
+
+### Reproduction
+
+From the repository root with Lean 4.19.0 on the path, run the following in a POSIX shell.
+
+```sh
+export LEAN_PATH=.
+lean -DwarningAsError=true -o ThreeWay.olean ThreeWay.lean
+lean -DwarningAsError=true ThreeWayReal.lean
+python3 partition_inputs.py
+```
+
+In PowerShell set `$env:LEAN_PATH='.'` in place of the export and use `python` for the last command.
