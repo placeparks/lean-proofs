@@ -35,7 +35,7 @@
 *Abstract.* How often does a number reach 1 by a given deadline while its odd child misses the next deadline? Assuming the three estimates in §2, we obtain matching bounds at each sufficiently large binary level for deadlines within a fixed number of standard deviations of the central clock. A change of measure on adjacent parity sequences produces a large difference in the numbers of odd steps. A residue comparison then separates the two conditional success probabilities. We give bounds for widening windows and show that at late deadlines finite delays change the loss probability by $o(j^(-1/2))$ at level $j$.
 
 = 1. Results
-Write $T(2n)=n$, $T(2n-1)=3n-1$ and $tau(n)=min {t>=0:T^t(n)=1}$, with $min emptyset=infinity$. For uniform $n in I_j=(2^j,2^(j+1)] inter NN$, set
+Write $T(2n)=n$, $T(2n-1)=3n-1$ and $tau(n)=min {t>=0:T^t (n)=1}$, with $min emptyset=infinity$. For uniform $n in I_j=(2^j,2^(j+1)] inter NN$, set
 $ x=2n, quad y=2n-1, quad U_j (a,b)=Pr(tau(n)<=a, tau(y)>b). $
 Allow real deadlines. Write $alpha=log_2 3$, $kappa=1/(1-alpha/2) approx 4.819$. Unsubscripted logarithms are natural.
 #result[
@@ -94,7 +94,7 @@ $ F+3^N 2^(-S) w mod 3^(N+p). $
 
 Successive members of the input class map to successive points of the stated progression, since $lambda 2^(S+1)3^p=Q$. The order of the exponents matters here. For two steps the additive offset is $2^(-a_1)+3 dot 2^(-a_1-a_2)$, illustrating why the division sums begin at the endpoint.
 
-Keep $1.9N<=S<=2.1N$ and $p<=N/100$. All states in this prefix exceed 1 since $v/2^S>1$, and its cost is $S$ shortcuts. Among the odd inputs in the prescribed class, the word has actual mass $2^(-S)(1+O(2^(S+1)3^p/2^z))$ by counting the input class. Summing over the retained words and applying exponential concentration for geometric sums shows that the discarded actual mass is exponentially small too.
+Keep $1.9N<=S<=2.1N$ and $p<=N/100$. All states in this prefix exceed 1 since $v/2^S>1$, and its cost is $S$ shortcuts. Among the odd inputs in the prescribed class, the word has actual mass $2^(-S) (1+O(2^(S+1)3^p/2^z))$ by counting the input class. Summing over the retained words and applying exponential concentration for geometric sums shows that the discarded actual mass is exponentially small too.
 #pagebreak()
 = 4. Transferring a clock
 To finish Lemma 4, test any set of first-hit times. For a retained word the contribution is $2^(-S)$ times the sum of the residual indicator on the output progression normalized by $Q/(lambda 2^z)$, up to an exponentially small relative normalization error. Indeed $2^(-S) Q/lambda=2 dot 3^p$. The sum after normalization is bounded by $1+Q/(lambda 2^z)$. Removing the real translation $F$ from the interval costs at most
@@ -145,11 +145,11 @@ At time one these are $1,0$. Among starts with the same low $t$ bits, the two st
 
 The slope difference has 2-adic valuation $v=v_2 (3^d-1)$. The probability of at least $l$ shared steps is at most $min(1,2^(v-l))$, by counting solutions of that linear congruence. The bound is valid under the new law since every bit along an all-shared prefix is fair. As $v<=2+v_2 (d)$ by repeated squaring ($v=1$ for odd $d$, $v=2+v_2 (d)$ otherwise), the conditional mean time through the mixed step is at most $4+v_2 (d)$.
 
-For example, to check the congruence argument at a wait, write the two states as $b+3^(p_t) l$ and $b'+3^(q_t) l$ in the fresh binary integer $l$. The difference slope is $3^(q_t)(3^d-1)$. If the congruence modulo $2^k$ is soluble it selects a fraction $2^(min(v,k)-k)$ of the residues. The sign of the eventual mixed step is not used in this count.
+For example, to check the congruence argument at a wait, write the two states as $b+3^(p_t) l$ and $b'+3^(q_t) l$ in the fresh binary integer $l$. The difference slope is $3^(q_t) (3^d-1)$. If the congruence modulo $2^k$ is soluble it selects a fraction $2^(min(v,k)-k)$ of the residues. The sign of the eventual mixed step is not used in this count.
 
 At mixed steps the walk starts at 1 and is absorbed at 0 or $L$. Its expected number of visits to each interior $d$ is at most $1/p<=2$. Indeed truncated expected visit counts satisfy the recursion
-$ g_(k+1)(d)=bold(1)_(d=1)+p g_k (d-1)+(1-p)g_k (d+1), $
-with zero boundary data and $g_0=0$. The constant $1/p$ on the interior is a supersolution, since the right side at $d=1$ is at most $1+(1-p)/p=1/p$ and at larger $d$ it is at most $(p+1-p)/p$. Thus $EE_beta sigma <=1+2 sum_(d=1)^(L-1)(4+v_2 (d))<=10L$, using $sum_(d<L) v_2 (d)<L$.
+$ g_(k+1) (d)=bold(1)_(d=1)+p g_k (d-1)+(1-p)g_k (d+1), $
+with zero boundary data and $g_0=0$. The constant $1/p$ on the interior is a supersolution, since the right side at $d=1$ is at most $1+(1-p)/p=1/p$ and at larger $d$ it is at most $(p+1-p)/p$. Thus $EE_beta sigma <=1+2 sum_(d=1)^(L-1) (4+v_2 (d))<=10L$, using $sum_(d<L) v_2 (d)<L$.
 
 #pagebreak()
 = 7. From an odd-count gap to a loss

@@ -69,7 +69,7 @@ For any integer precision $2^121 <= n <= 2^182$ choose
 $ D = 65536, quad t = ceil(n/(724 dot 256 D)), quad B=1148 dot 256t=293888t, $
 $ M=D B, quad w=257t. $
 #th[Window lemma.] Except for at most a fraction $32769/t$ of the residues $v$ modulo $2^B$, there are exponents $0<=p_(j,l),r_(j,l)<B$ such that
-$ v equiv sum_(j=1)^64 3^j sum_(l=1)^(w+1)(2^(p_(j,l))-2^(r_(j,l))) quad (mod 2^B). $
+$ v equiv sum_(j=1)^64 3^j sum_(l=1)^(w+1) (2^(p_(j,l))-2^(r_(j,l))) quad (mod 2^B). $
 
 *Proof.* The 128 signed coefficients $plus.minus 3^j$ for $1 <= j <= 64$ give every odd residue modulo 256 exactly once. Indeed 3 has order 64 and its powers modulo 8 exclude $-1$.
 
@@ -133,7 +133,7 @@ The factor $2^64$ leaves room below the first window for unused positions. Here 
 [$a=4$], [$i=3$], [$i=2$], [$i=1$], [$i=0$], table.hline(stroke:hair))
 
 == Completing the blocks
-Choose $b_0$ independently in each block in $(M+128,M+128+L]$ to make $tau$ integral. The required power of 2 is a unit modulo $Q$ because $z$ is a unit and every middle term is divisible by 3. The powers of 2 generate the units with period $L$, by $nu_3(4^(3^r)-1)=r+1$.
+Choose $b_0$ independently in each block in $(M+128,M+128+L]$ to make $tau$ integral. The required power of 2 is a unit modulo $Q$ because $z$ is a unit and every middle term is divisible by 3. The powers of 2 generate the units with period $L$, by $nu_3 (4^(3^r)-1)=r+1$.
 
 These new terms vanish modulo $2^(M+64)$. The constant terms cancel. Take differences of the integral translations in reverse order and cancel the odd $Q$ to get an integer of the form $2^64 x+2^(M+64)c$. Each $H(b)<2^(M+L+256)$ by bounding the 66 terms separately, so
 $ 2^(M+64)abs(c) <= (k+2)2^(M+L+256), quad abs(c)<2^h. $
@@ -155,19 +155,19 @@ $ f(A plus.minus T)<=(1-1/(2k))f(A)<=(n/(n+66))^alpha f(A). $
 Indeed $2k dot 66 alpha=704k<=n$ and $(1+u)^(-alpha)>=1-alpha u$ for $u>=0$. The shift by $delta$ is made once and does not accumulate. #module("Growth") needs only $100P<=101 abs(k T-k T)$, since $log(101/100)<=delta$.
 
 == Two directions of growth
-Let $q_B=3984360917365285336676777750216164893$ be Banthia’s Row B precision and put $q=q_B+1$. Fix a target unit modulo $3^q$. At precision $n=q+66i$, call a unit good if it reaches the target by $i$ inverse blocks with totals $4(n-66),4(n-132),dots,4q$ and unit endpoints. All other units are bad. Let $G_n(y)$ and $B_n(y)$ be their respective coordinate sets in digit $y$.
+Let $q_B=3984360917365285336676777750216164893$ be Banthia’s Row B precision and put $q=q_B+1$. Fix a target unit modulo $3^q$. At precision $n=q+66i$, call a unit good if it reaches the target by $i$ inverse blocks with totals $4(n-66),4(n-132),dots,4q$ and unit endpoints. All other units are bad. Let $G_n (y)$ and $B_n (y)$ be their respective coordinate sets in digit $y$.
 
 For either pair of unit digits $y,y'$ we have
-$ f(G_(n+66)(y')) &<= (n/(n+66))^alpha f(G_n(y)), \
-  f(B_n(y)) &<= (n/(n+66))^alpha f(B_(n+66)(y')). $
-Each inequality holds when the set on the right is nonempty and then the left set is also nonempty. For the first, partition the higher precision digit by $z$ modulo $Q$. In each part the good inputs include the inverse image of $G_n(y)-T$ under multiplication by the unit $2^(4n)$. Apply growth and average the lower bounds on good fractions. For the second, take a part with at least the average bad fraction. Multiply its bad inputs by $2^(4n)$ and add $T$ to obtain a subset of $B_n(y)$. Apply growth with the corresponding ambient size.
+$ f(G_(n+66) (y')) &<= (n/(n+66))^alpha f(G_n (y)), \
+  f(B_n (y)) &<= (n/(n+66))^alpha f(B_(n+66) (y')). $
+Each inequality holds when the set on the right is nonempty and then the left set is also nonempty. For the first, partition the higher precision digit by $z$ modulo $Q$. In each part the good inputs include the inverse image of $G_n (y)-T$ under multiplication by the unit $2^(4n)$. Apply growth and average the lower bounds on good fractions. For the second, take a part with at least the average bad fraction. Multiply its bad inputs by $2^(4n)$ and add $T$ to obtain a subset of $B_n (y)$. Apply growth with the corresponding ambient size.
 
 == Meeting at an intermediate precision
 Put $R=q+66 dot 3 dot 2^138$ and $U=q+66 dot 2^175$. Then
 $ 2^121<=q<=2^122, quad (3/2)2^145<=R<=2^146, quad 2^181<=U<=2^182. $
 Starting with the target class, iterate the first inequality to $R$. In both digits the ordinary deficit of the good set is at most
 $ delta+(log 3) q^(1+alpha)/R^alpha <= delta+(log 3)/4 < log 2. $
-The cube of the ratio is at most $2^(19 dot 122-16 dot 145)(2/3)^16<=2^(-6)$. Thus the good set occupies more than half of each fiber.
+The cube of the ratio is at most $2^(19 dot 122-16 dot 145) (2/3)^16<=2^(-6)$. Thus the good set occupies more than half of each fiber.
 #pagebreak()
 = 5. Reaching the target and counting starts
 If any bad class existed at $U$, iterating the second inequality back to $R$ would give an ordinary bad deficit in each digit of at most
@@ -180,8 +180,8 @@ Each inverse step with exponent $e$ satisfies $2^(e-2)x<=x'<2^e x$. Each block g
 $ 2^(100000 I)<=v<=2^(4I(q+66I)), quad 4I(q+66I)<=H=268 dot 2^350. $
 Since $v/2<=s<v$, we have $2^66176<s<2^H$ and $s$ reaches 1 in $66 I+1<=R_0=2^182$ Syracuse steps. This supplies #link(source+"Level/Route/Finish.lean")[Banthia’s seed condition] for every required class.
 
-Apply #link(source+"Level/Advance/Window.lean")[Banthia’s localized counting theorem] with Row B, $c=2^352$ and $e=360$. The upstream development supplies Row B goodness and $a_R(1)<=c+1$. The bounds
-$ 10^8(3R_0+2)<=c, quad 5+c+H<=2^360, quad 212+3H<=2^360 $
+Apply #link(source+"Level/Advance/Window.lean")[Banthia’s localized counting theorem] with Row B, $c=2^352$ and $e=360$. The upstream development supplies Row B goodness and $a_R (1)<=c+1$. The bounds
+$ 10^8 (3R_0+2)<=c, quad 5+c+H<=2^360, quad 212+3H<=2^360 $
 give the stated count with the original interval and both clocks. #h(1fr) $square$
 
 = 6. Verification and attribution <checks>

@@ -23,6 +23,7 @@ This repository contains Lean proofs, computational checks and research preprint
 | The Smallest Dominated Non-ANN Three-Way Partition Has 11 Items | [v4 PDF](output/pdf/ThreeWay.pdf) · [BibTeX](ThreeWay.bib) | [Zenodo](https://doi.org/10.5281/zenodo.25130381) · [Diderot](https://projectdiderot.com/papers/45efd82f-8987-4756-af73-68af215a6869) · [aiXiv](https://aixiv.science/abs/aixiv.261212.000003) · [alphaXiv, earlier edition](https://www.alphaxiv.org/abs/2612.dominated-non-ann-three-way-partition) |
 | An exponent of 360 for localized Collatz density | [v2 PDF](output/pdf/Collatz-Diagonal.pdf) · [Source](Routing/Diagonal.typ) · [BibTeX](Routing/Diagonal.bib) | [Proof and verification](Routing/Verification.md) |
 | Pointwise bounds for Collatz deadline losses | [v2 PDF](output/pdf/Collatz-Pointwise.pdf) · [Source](Climb/Pointwise.typ) · [BibTeX](Climb/Pointwise.bib) | [Review discussion](https://github.com/placeparks/lean-proofs/issues/1) |
+| Odd runs, digit maps and prime signatures | [v1 PDF](output/pdf/ResearchNotes.pdf) · [Source](ResearchNotes.typ) · [BibTeX](ResearchNotes.bib) | Six research notes with links to proofs, partial results and open questions |
 
 The papers are unrefereed and carry [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Each describes the work done by OpenAI Codex. Code retains its existing terms and [upstream notices](Routing/NOTICE). Version numbers above refer to the manuscripts. Individual platforms may number their uploads differently.
 
