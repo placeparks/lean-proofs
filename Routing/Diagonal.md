@@ -2,7 +2,9 @@
 
 **Hannan Shoukat** · [ORCID 0009-0007-8885-691X](https://orcid.org/0009-0007-8885-691X) · [BibTeX](Diagonal.bib)
 
-Research preprint, version 2 · 12 December 2026 · Prepared with OpenAI Codex assistance
+Research preprint, version 2 · 12 December 2026 · [PDF](../output/pdf/Collatz-Diagonal.pdf) · [Typst source](Diagonal.typ) · [CC BY 4.0 for the paper](https://creativecommons.org/licenses/by/4.0/)
+
+Hannan Shoukat directed the project. OpenAI Codex developed the bound and its proof, wrote the manuscript and code, and ran the checks.
 
 **Verified in Lean 4.35.0-rc2.** The [clean build](https://github.com/placeparks/lean-proofs/actions/runs/48899139280) passed for [Check360.statement](https://github.com/placeparks/lean-proofs/blob/309627d58a47ebb898aa228a8f8cc8146973b37f/Routing/Check360.lean). The last step uses the counting theorem from Rahil Banthia’s [pinned Lean development](https://github.com/anotb/collatz-density-local/tree/0f1a66dc3d2ceb5f80d608447a8b6fc637759502). See the [verification record](Verification.md) for the axiom reports and reproduction steps. Independent mathematical review and priority assessment remain outstanding.
 

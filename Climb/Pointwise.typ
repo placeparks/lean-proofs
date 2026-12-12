@@ -1,4 +1,4 @@
-#set document(title: "Pointwise bounds for Collatz deadline losses", author: "Hannan Shoukat")
+#set document(title: "Pointwise bounds for Collatz deadline losses", author: "Hannan Shoukat", date: datetime(year: 2026, month: 12, day: 12, hour: 0, minute: 0, second: 0))
 #let orcid = "https://orcid.org/0009-0007-8885-691X"
 #let ink = rgb("#172A3C")
 #let mark = rgb("#00675D")
@@ -12,7 +12,7 @@
   ],
   footer: context [
     #line(length: 100%, stroke: 0.5pt + rgb("#B7C9C8"))
-    #v(-3pt)#text(size: 9pt, fill: muted)[Research preprint  /  12 December 2026 #h(1fr) #counter(page).display("1") #h(1mm) of #counter(page).final().first()]
+    #v(-3pt)#text(size: 9pt, fill: muted)[Research preprint  /  12 December 2026  /  #link("https://creativecommons.org/licenses/by/4.0/")[CC BY 4.0] #h(1fr) #counter(page).display("1") #h(1mm) of #counter(page).final().first()]
   ])
 #set text(font: "Libertinus Serif", size: 12pt, fill: ink, lang: "en")
 #set par(justify: true, leading: 0.62em, spacing: 0.84em)
@@ -23,7 +23,7 @@
 #let result(body) = block(width: 100%, inset: (x: 11pt, y: 9pt), fill: fog, stroke: (left: 2pt+mark), body)
 #let th(s) = text(fill: mark, weight: "bold", s)
 #let ref(n) = link(<sources>)[#text(fill:mark)[\[#n\]]]
-#tag[NUMBER THEORY   /   PREPRINT   #h(1fr) VERSION 1]
+#tag[NUMBER THEORY   /   PREPRINT   #h(1fr) VERSION 2]
 #v(8pt)
 #align(left)[#text(size:26pt,weight:"bold")[Pointwise bounds for Collatz \ deadline losses]]
 #v(1pt)
@@ -32,7 +32,7 @@
 #text(size:10pt, fill:muted)[with OpenAI Codex assistance   /   unrefereed]
 
 #v(6pt)
-*Abstract.* How often does a number reach 1 by a given deadline while its odd child misses the next deadline? We obtain matching bounds at each sufficiently large binary level for deadlines within a fixed number of standard deviations of the central clock. A change of measure on adjacent parity sequences produces a large difference in the numbers of odd steps. A residue comparison then separates the two conditional success probabilities. We give bounds for widening windows and show that at late deadlines finite delays change the loss probability by $o(j^(-1/2))$ at level $j$. The proofs use the three inputs stated in §2.
+*Abstract.* How often does a number reach 1 by a given deadline while its odd child misses the next deadline? Assuming the three estimates in §2, we obtain matching bounds at each sufficiently large binary level for deadlines within a fixed number of standard deviations of the central clock. A change of measure on adjacent parity sequences produces a large difference in the numbers of odd steps. A residue comparison then separates the two conditional success probabilities. We give bounds for widening windows and show that at late deadlines finite delays change the loss probability by $o(j^(-1/2))$ at level $j$.
 
 = 1. Results
 Write $T(2n)=n$, $T(2n-1)=3n-1$ and $tau(n)=min {t>=0:T^t(n)=1}$, with $min emptyset=infinity$. For uniform $n in I_j=(2^j,2^(j+1)] inter NN$, set
@@ -46,7 +46,7 @@ The lower bound holds even without the last inequality.
 ]
 Lean Assurance Lab #ref(1) obtained order $sqrt(K)$ for the cumulative sum over $j<K$ for central schedules increasing by at least one. Their upper bound is already pointwise. Theorem 1 supplies a lower bound at each level, including a level where the allowance jumps by order $sqrt(j)$. The two deadlines need not come from a common schedule.
 
-The proof applies whether or not every positive start reaches 1. Thus a loss at a central deadline can be forced by clock fluctuations alone. Theorem 3 below treats the different question of how much finite delays contribute at late deadlines.
+The lower bound would still hold if every positive start reached 1. In general, a missed deadline can include a child that never reaches 1. Theorem 3 estimates the contribution of finite delays at late deadlines.
 
 *Proof idea.* Give the odd child and its even neighbor the same random higher binary digits. For a small but measurable fraction of the starting pairs, the odd child builds up many extra multiplications by 3. Once the lower digits have fixed this gap, the two individual clocks concentrate on opposite sides of their deadlines. The argument needs no independence between neighbors.
 #pagebreak()
@@ -69,6 +69,8 @@ We use the following external results, treating the cited preprint estimates as 
 + *Joint mixing.* Theorem 6 of Weaver and Fourier Wren #ref(2), stated precisely in §3. It retains the total number of divisions.
 + *Counted synchronization.* For adjacent uniform binary residues the chance that their states and odd counts have failed to agree by step $r$ is at most $C/sqrt(r+1)$. This is the two-start case of #ref(3), Theorem 1. Conditioning the lower member to be odd costs a factor of at most two.
 + *Positive density.* At least $c_0 X$ odd starts below $X$ reach 1 for all large $X$, by Lau #ref(4). Doubling each into $(X,2X]$ gives distinct starts there, so a fraction at least $h_0>0$ of every sufficiently large such interval reaches 1.
+
+The lower bounds in Theorems 1 and 2 use joint mixing and positive density. The upper bound in Theorem 1 uses counted synchronization alone. The upper bound in Theorem 2 and the comparison in Theorem 3 use counted synchronization and joint mixing. The paper assumes these inputs throughout and does not independently establish them.
 
 When a deadline is infinite in a limiting comparison, we specify the event of a finite hit explicitly. All deadline tests in Theorems 1 and 2 use finite clocks.
 
@@ -130,16 +132,16 @@ The maximal Hoeffding bound for the fair sums up to $ceil(C_1 z)$ gives $C exp(-
 
 For the second assertion take $H$ large but fixed. Among all positive integers below $2^(H+1)$ the finite hitting times have a finite maximum $B_H$, without a convergence assumption. On a finite hit,
 $ abs(t+tau(v')-kappa z)<= kappa alpha abs(M_t)+kappa H+B_H . $
-Taking the upper limit first in $z$ gives $C exp(-c K^2)+O(H^(-10))$. Send $H$ and then $K$ to infinity. #h(1fr) $square$
+Take the upper limit in $z$ to get $C exp(-c K^2)+O(H^(-10))$. Let $H$ and then $K$ tend to infinity. #h(1fr) $square$
 #pagebreak()
 = 6. Producing a gap in odd counts
 Use a uniform stream of binary digits of the odd number $y$, fixing the first digit to 1. Its neighbor is $x=y+1$. After $t$ steps let $p_t,q_t$ count odd inputs from $y,x$ respectively. Write
 $ D_t=p_t-q_t, quad S_t=p_t+q_t-t. $
 At time one these are $1,0$. Among starts with the same low $t$ bits, the two states are affine functions of the remaining integer, of slopes $3^(p_t),3^(q_t)$. Both slopes are odd, so whether the next parities differ is known before the next bit. Equal parities give a fair increment $plus.minus 1$ to $S$ alone. Opposite parities give a fair increment $plus.minus 1$ to $D$ alone. Call the latter steps mixed.
 
-#th[Lemma 6.] Put $m=floor(epsilon j)$. For $sqrt(j)<=L<=m/128$ an integer, a set of prefixes of total probability at least $c j^(-1/2) exp(-C L^2/j)$ first attains $D=L$ before $D=0$, at some $t<=m$, with $abs(S_t)<=L/2$.
+#th[Lemma 6.] Put $m=floor(epsilon j)$. For $sqrt(j)<=L<=m/128$ an integer, a set of prefixes of total probability at least $c j^(-1/2) exp(-C L^2/j)$ first attains $D=L$ before returning to $D=0$, at some $t<=m$, with $abs(S_t)<=L/2$.
 
-*Proof.* Stop at the first time $sigma$ that $D$ reaches 0 or $L$. Under a new law give the increasing sign of each mixed step probability $p=(1+beta)/2$, where $beta=64 L/m$. Keep the shared steps fair. Only the choice of sign changes. Consider the wait at $D=d>0$ until the next mixed step. If $l$ successive steps are shared, the two initial states of the wait agree modulo $2^l$ and conversely. This follows since the first $l$ parity bits bijectively encode the low $l$ input bits, one at a time.
+*Proof.* Since $D_0=0$ and $D_1=1$, stop at the first *positive* time $sigma$ that $D$ reaches 0 or $L$. Keep the first step fixed. Under a new law give the increasing sign of each subsequent mixed step probability $p=(1+beta)/2$, where $beta=64 L/m$. Keep the shared steps fair. Only the choice of sign changes. Consider the wait at $D=d>0$ until the next mixed step. If $l$ successive steps are shared, the two initial states of the wait agree modulo $2^l$ and conversely. This follows since the first $l$ parity bits bijectively encode the low $l$ input bits, one at a time.
 
 The slope difference has 2-adic valuation $v=v_2 (3^d-1)$. The probability of at least $l$ shared steps is at most $min(1,2^(v-l))$, by counting solutions of that linear congruence. The bound is valid under the new law since every bit along an all-shared prefix is fair. As $v<=2+v_2 (d)$ by repeated squaring ($v=1$ for odd $d$, $v=2+v_2 (d)$ otherwise), the conditional mean time through the mixed step is at most $4+v_2 (d)$.
 
@@ -165,6 +167,8 @@ $ t+kappa z_y=kappa(j+1)+kappa alpha(p_t-t/2), $
 and likewise for $x$. Both scales lie between $j/2$ and $2j$.
 
 Choose $K$ in Lemma 5 so that the finite tail outside $K$ square-root scales has mass below $h_0/8$ for all large scales. Take $A$ with $kappa alpha A/4> 2+sqrt(2)K+kappa$. Then the deadline $kappa j-u sqrt(j)+1$ for $x$ lies above its displayed center by at least $K sqrt(z_x)$, and $kappa(j+1)+u sqrt(j)$ for $y$ lies below its center by at least $K sqrt(z_y)$. Thus the conditional success probability for $x$ exceeds that for $y$ by at least $h_0/2$ for large $j$. Their difference lower bounds the directed loss since $tau(x)=1+tau(n)$. Since $m>=epsilon j/2$ and $L<=2 A u sqrt(j)$, the likelihood exponent is at most $512 A^2 u^2/epsilon$. Multiplication by the prefix mass proves Theorem 2’s lower bound. For Theorem 1 take $u=max(1,R)$ and use monotonicity.
+
+*Interpretation.* A loss includes any case in which the parent hits by its deadline and the child never reaches 1. Without assuming universal convergence, the argument gives no separate lower bound for losses in which both trajectories eventually reach 1.
 #pagebreak()
 = 8. Upper bounds and late deadlines
 Use $m=floor(epsilon j)$ as before. Let $G_t$ mean failure of counted synchronization by time $t$ for $y,x$. It depends only on their low $t$ bits. Changing $y$ by $2^t b$ adds $3^(p_t)b$ and $3^(q_t)b$ to the two states, so equality at equal counts is preserved. The events decrease and $Pr(G_t)<=C/sqrt(t)$ for $1<=t<=m$ by input 2. No start on either arm can reach 1 through time $m$, since each step at least halves its input. If $b>=a+1$ every loss requires $G_m$, proving the upper half of Theorem 1.
@@ -187,7 +191,11 @@ After a meeting, the child needs at most $5j$ further steps if it meets the pare
 $ Pr(R_j triangle E_j)=o(j^(-1/2)). $
 The same reasoning works with any fixed multiplier at least 5. The argument leaves the frequency of permanent disagreements $E_j$ unknown. Even the rate $o(j^(-1/2))$ alone permits divergence after weighting by $1/sqrt(j)$. No conclusion on universal convergence follows.
 
-#th[Verification and provenance.] This is an unrefereed research preprint by #link(orcid)[Hannan Shoukat] with OpenAI Codex assistance in deriving and writing the arguments and producing the checks. The accompanying Lean 4.19 files check the finite prefix identities, fusion exclusions and meeting implications. The estimates in probability and the asymptotic conclusions are written arguments. Priority has not been established. The finite checks are in #raw("Pointwise.lean") and #raw("Delayed.lean").
+#th[Verification and scope.] The #link("https://github.com/placeparks/lean-proofs/blob/main/Climb/Pointwise.md")[Lean 4.19.0 checks] cover finite prefix identities, early meeting exclusions, the level-four example, the stopped partition, counts for shared steps, a conditional loss inequality and the meeting implications above. The probability estimates and Theorems 1–3 remain written arguments under the hypotheses in §2. Independent review and priority assessment remain open.
+
+#th[Authorship and AI disclosure.] This is an unrefereed preprint by #link(orcid)[Hannan Shoukat]. OpenAI Codex helped derive the proposed results and proofs, wrote the manuscript and Lean formalizations, and ran automated checks. These checks provide no independent validation of the analytic arguments or their external inputs.
+
+#th[Revision.] Version 2 clarifies the first positive stopping time in §6, the meaning of a missed deadline in §7 and the use of the three hypotheses. The theorem statements are unchanged from #link("https://github.com/placeparks/lean-proofs/blob/39c26cac82372488d5863ffe72f8cf90f02087cc/output/pdf/Collatz-Pointwise.pdf")[version 1].
 
 == References <sources>
 #set text(size: 10.55pt)

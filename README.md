@@ -16,6 +16,16 @@ This repository contains Lean proofs, computational checks and research preprint
 | [Initial odd runs](Collatz.lean) | Lean checks the known characterization and its extension to arbitrary run lengths. |
 | [Covering digits](DigitCover.md) · [Digit cubes](DigitCubes.lean) · [Prime signatures](PrimeSignature.md) | Written and computational results with selected Lean proofs. The digit-cube and progression questions remain open. |
 
+## Published editions
+
+| Manuscript | Edition and files | Public records |
+|---|---|---|
+| The Smallest Dominated Non-ANN Three-Way Partition Has 11 Items | [v4 PDF](output/pdf/ThreeWay.pdf) · [BibTeX](ThreeWay.bib) | [Zenodo](https://doi.org/10.5281/zenodo.25130381) · [Diderot](https://projectdiderot.com/papers/45efd82f-8987-4756-af73-68af215a6869) · [aiXiv](https://aixiv.science/abs/aixiv.261212.000003) · [alphaXiv, earlier edition](https://www.alphaxiv.org/abs/2612.dominated-non-ann-three-way-partition) |
+| An exponent of 360 for localized Collatz density | [v2 PDF](output/pdf/Collatz-Diagonal.pdf) · [Source](Routing/Diagonal.typ) · [BibTeX](Routing/Diagonal.bib) | [Proof and verification](Routing/Verification.md) |
+| Pointwise bounds for Collatz deadline losses | [v2 PDF](output/pdf/Collatz-Pointwise.pdf) · [Source](Climb/Pointwise.typ) · [BibTeX](Climb/Pointwise.bib) | [Review discussion](https://github.com/placeparks/lean-proofs/issues/1) |
+
+The papers are unrefereed and carry [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Each describes the work done by OpenAI Codex. Code retains its existing terms and [upstream notices](Routing/NOTICE). Version numbers above refer to the manuscripts. Individual platforms may number their uploads differently.
+
 ## Three-way partitioning
 
 **The Smallest Dominated Non-ANN Three-Way Partition Has 11 Items**
@@ -28,7 +38,7 @@ Version 4 adds Hannan Shoukat’s two continuations. The [repeated ACB pattern](
 
 ## Pointwise bounds for Collatz deadline losses
 
-[Read the PDF](output/pdf/Collatz-Pointwise.pdf) · [Version 1, 12 December 2026](https://github.com/placeparks/lean-proofs/tree/39c26cac82372488d5863ffe72f8cf90f02087cc) · [Typst source](Climb/Pointwise.typ) · [Reproduce the checks](Climb/Pointwise.md#scope-and-reproduction)
+[Read version 2](output/pdf/Collatz-Pointwise.pdf) · [Original version 1](https://github.com/placeparks/lean-proofs/tree/39c26cac82372488d5863ffe72f8cf90f02087cc) · [Typst source](Climb/Pointwise.typ) · [Reproduce the checks](Climb/Pointwise.md#scope-and-reproduction)
 
 How often does a number reach 1 on time while its odd child misses the next deadline? For example, 21 reaches 1 after six shortcut steps. Its child 41 takes 69. With deadlines of 19 and 24 steps, this pair counts as a loss even though both numbers converge.
 
@@ -46,7 +56,7 @@ How often does a number reach 1 on time while its odd child misses the next dead
 
 **Next formal milestone.** Turn the finite count in `Shared.prefix_wait` into a bound on the expected waiting time under the changed sign probabilities in Lemma 6. See the [formalization roadmap](Climb/Pointwise.md#formalization-roadmap) for the remaining estimates.
 
-**Independent review requested.** [Join the discussion of Lemmas 4 and 6](https://github.com/placeparks/lean-proofs/issues/1). The [review guide](Climb/Pointwise.md#independent-review) identifies the steps to check and clarifies the stopping convention in version 1.
+**Independent review requested.** [Join the discussion of Lemmas 4 and 6](https://github.com/placeparks/lean-proofs/issues/1). Version 2 clarifies the stopping rule, the external assumptions and the meaning of a missed deadline. The [review guide](Climb/Pointwise.md#independent-review) identifies the steps to check.
 
 ## A Lean-verified improvement to the explicit Collatz density bound
 
