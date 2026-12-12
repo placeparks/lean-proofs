@@ -1,12 +1,37 @@
-# Lean proofs
+# Lean proofs and Collatz research
 
-By [@placeparks](https://github.com/placeparks) with assistance from OpenAI Codex.
+By [@placeparks](https://github.com/placeparks) with OpenAI Codex assistance · [Request a correction or share a review](https://github.com/placeparks/lean-proofs/issues/new)
+
+This repository contains Lean proofs, computational checks and research preprints. **The Collatz conjecture remains open.** The table distinguishes the results Lean has checked from the arguments that still need mathematical review.
+
+| Result | Verification status |
+|---|---|
+| [Pointwise bounds for Collatz deadline losses](output/pdf/Collatz-Pointwise.pdf) · [Proof guide](Climb/Pointwise.md) | Unrefereed preprint. Lean checks finite identities, counting and an example. The three asymptotic theorems await formalization. |
+| [Localized Collatz density, exponent 360](Routing/Diagonal.md) · [Earlier exponent 870](Routing/README.md) | [Lean build and kernel replay passed](Routing/Verification.md) for the exponent-360 statement. |
+| [Meeting a smaller orbit](Climb/README.md) | [Lean](Climb/Merge.lean) checks the meeting criterion and an obstruction. The frequency estimates use written arguments and computation. |
+| [Prescribing odd steps](SlowCollatz/README.md) | [Lean lemmas](SlowCollatz/Bounds.lean), integer certificates and a written proof. |
+| [Initial odd runs](Collatz.lean) | Lean checks the known characterization and its extension to arbitrary run lengths. |
+| [Covering digits](DigitCover.md) · [Digit cubes](DigitCubes.lean) · [Prime signatures](PrimeSignature.md) | Written and computational results with selected Lean proofs. The digit-cube and progression questions remain open. |
 
 ## Pointwise bounds for Collatz deadline losses
 
-[Read the preprint](output/pdf/Collatz-Pointwise.pdf) or see the [example, source and verification instructions](Climb/Pointwise.md). We propose matching bounds at every sufficiently large binary level for how often a number reaches 1 on time while its odd child misses a central deadline. The paper also treats wider gaps between deadlines and the error from late arrivals.
+[Read the PDF](output/pdf/Collatz-Pointwise.pdf) · [Version 1, 12 December 2026](https://github.com/placeparks/lean-proofs/tree/39c26cac82372488d5863ffe72f8cf90f02087cc) · [Typst source](Climb/Pointwise.typ) · [Reproduce the checks](Climb/Pointwise.md#scope-and-reproduction)
 
-This unrefereed preprint uses external analytic estimates. Lean checks the finite identities and example. The asymptotic arguments remain open to review, and the Collatz conjecture remains unsolved.
+How often does a number reach 1 on time while its odd child misses the next deadline? For example, 21 reaches 1 after six shortcut steps. Its child 41 takes 69. With deadlines of 19 and 24 steps, this pair counts as a loss even though both numbers converge.
+
+[Paper 275](https://rstation.ai/problems/collatz/papers/275/v1) gives a cumulative lower bound near the typical arrival time. Our proposed lower bound applies at **each sufficiently large binary level** $j$. Together with the upper bound, it gives a loss rate of order $1/\sqrt{j}$ under the deadline conditions in [Theorem 1](Climb/Pointwise.md#what-the-paper-proposes).
+
+### What Lean checks
+
+[![README and finite Lean checks](https://github.com/placeparks/lean-proofs/actions/workflows/pointwise.yml/badge.svg?branch=main)](https://github.com/placeparks/lean-proofs/actions/workflows/pointwise.yml)
+
+- [Pointwise.lean](Climb/Pointwise.lean) proves the binary shift and parity identities, early meeting exclusions and the exact four losses among sixteen parents at level 4.
+- [LossCount.lean](Climb/LossCount.lean) proves the counting step in §7. Given enough selected starts and a success-rate gap in each class, it bounds total losses without assuming independence.
+- [Delayed.lean](Climb/Delayed.lean) proves the finite meeting implications in §9.
+
+**Next formal milestone.** Prove that stopping at the first specified gap in odd counts partitions the starts into disjoint classes, then apply `LossCount.loss_bound` to those classes. The analytic estimates that give their sizes and success rates remain separate proof obligations.
+
+**Independent review requested.** The [review guide](Climb/Pointwise.md#independent-review) identifies the two most useful checks, including where the proof conditions on a rare event. [Open an issue](https://github.com/placeparks/lean-proofs/issues/new) with the section, the step you checked and any concern or relevant prior work.
 
 ## A Lean-verified improvement to the explicit Collatz density bound
 
@@ -40,7 +65,7 @@ More generally, `Collatz.oddRun_iff` says the first r values, counting m itself,
 
 Each odd step removes exactly one factor of two from the value plus one. For example, 7 + 1 = 8 has three factors of two, so 7 → 11 → 17 → 26 starts with exactly three odd terms. This describes the initial run only. The full Collatz conjecture remains open.
 
-## Check locally
+### Check the odd-run proof locally
 
 With Lean 4.19.0 or Elan installed, run the following in the repository directory.
 
@@ -77,3 +102,7 @@ The two families follow the split in [reduction R1 by @baenregod](https://leftto
 [The research note on A113459](PrimeSignature.md) proves a restriction on progressions with a fixed multiset of prime exponents. If the length exceeds half the composite starting value, that value must be a product of two distinct primes. The note also derives a prime-interval criterion under Dickson’s conjecture. The original problem remains open.
 
 Run `lean PrimeSignature.lean` to check the arithmetic lemmas and `python prime_signature.py` for finite tests of the construction.
+
+## Keeping this index current
+
+Link each new research note or PDF here when publishing it. Update the verification status when a proof changes. The [repository check](.github/workflows/pointwise.yml) flags missing publication links and broken local file links in this index and the preprint guide. It also checks the three finite preprint files with Lean 4.19.0. The [exponent-360 build](Routing/Verification.md) uses a separate toolchain and workflow.

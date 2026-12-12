@@ -1,0 +1,40 @@
+name: README and finite Lean checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Check publication index and local file links
+        run: python3 .github/check_readme.py
+      - name: Install the preprint toolchain
+        working-directory: ${{ runner.temp }}
+        run: |
+          set -euo pipefail
+          curl -fsSL --retry 3 -o lean.tar.zst https://github.com/leanprover/lean4/releases/download/v4.19.0/lean-4.19.0-linux.tar.zst
+          tar --zstd -xf lean.tar.zst
+          echo "$RUNNER_TEMP/lean-4.19.0-linux/bin" >> "$GITHUB_PATH"
+      - name: Verify finite statements and inspect reported axioms
+        run: |
+          set -euo pipefail
+          grep -Fx 'leanprover/lean4:v4.19.0' lean-toolchain
+          lean --version
+          for file in Climb/Pointwise.lean Climb/LossCount.lean Climb/Delayed.lean; do
+            lean -DwarningAsError=true "$file" | tee "$RUNNER_TEMP/axioms.log"
+            grep -q 'axioms' "$RUNNER_TEMP/axioms.log"
+            if grep -Fq 'sorryAx' "$RUNNER_TEMP/axioms.log"; then
+              exit 1
+            fi
+          done

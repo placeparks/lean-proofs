@@ -1,6 +1,6 @@
 # Pointwise bounds for Collatz deadline losses
 
-**[Read the nine-page preprint](../output/pdf/Collatz-Pointwise.pdf)** · [Typesetting source](Pointwise.typ) · [Finite checks](Pointwise.lean) · [Meeting implications](Delayed.lean)
+**[Read the nine-page preprint](../output/pdf/Collatz-Pointwise.pdf)** · [Typesetting source](Pointwise.typ) · [Finite checks](Pointwise.lean) · [Counting proof](LossCount.lean) · [Meeting implications](Delayed.lean)
 
 Version 1 · 12 December 2026 · [@placeparks](https://github.com/placeparks) with OpenAI Codex assistance
 
@@ -22,12 +22,34 @@ At level 4, with deadlines 19 and 24, exactly four of the sixteen parents incur 
 
 The key step is to find prefixes of the two neighboring trajectories with a large difference in their counts of odd steps. Conditional on each such prefix, the argument bounds the two individual probabilities of reaching 1. Subtracting them gives a lower bound on the loss without assuming independence.
 
+## Independent review
+
+The [version 1 manuscript](https://github.com/placeparks/lean-proofs/blob/39c26cac82372488d5863ffe72f8cf90f02087cc/output/pdf/Collatz-Pointwise.pdf) is fixed at commit `39c26ca`. Two questions would benefit most from an independent check.
+
+1. **Pages 3–4, Lemma 4.** Does the uniform lifting estimate still apply after the translation that depends on the total number of divisions? Check the normalization of the odd progression and the averaging over totals. The cited estimate is joint in the total and residue.
+2. **Pages 6–7, Lemma 6.** Does changing the sign probabilities at mixed steps preserve the bound for shared waiting times? Check the likelihood ratio on the stopped prefixes and the return to the original finite sample.
+
+For a formal review, [`LossCount.loss_bound`](LossCount.lean) is the bridge between a partition of the population and the final counting inequality. Its hypotheses require a lower bound for the selected fraction and for each selected class's success-rate gap. The lemma accepts both as inputs.
+
+[Share a review or correction](https://github.com/placeparks/lean-proofs/issues/new). Please identify the version and section, the exact inference you checked, and any counterexample or earlier reference. A successful build alone does not establish that the formal statements capture the intended mathematics.
+
+## Formalization roadmap
+
+| Step | Status |
+|---|---|
+| Prefix translations, parity, exclusions, level-4 test and §9 meeting implications | Checked in Lean |
+| §7 finite counting inequality for a supplied partition | Checked in Lean after v1 |
+| Construct the partition by stopping at the first count gap | Next. Prove disjointness and coverage, with the unselected starts in the remainder. |
+| Derive the class mass and success gap | Open. Formalize the waiting-time bound and change of measure in §§6–7, then the clock transfer in §§3–5. |
+| Assemble Theorems 1–3 | Open. State each external estimate as an explicit hypothesis until it has its own checked proof. |
+
 ## Scope and reproduction
 
-[Pointwise.lean](Pointwise.lean) verifies the binary shift and parity identities, the early meeting exclusions, and the example. [Delayed.lean](Delayed.lean) verifies the deterministic implications in §9. Neither file proves the asymptotic theorems. Both use Lean 4.19.0 and its standard library. From the repository root run
+[Pointwise.lean](Pointwise.lean), [LossCount.lean](LossCount.lean) and [Delayed.lean](Delayed.lean) use Lean 4.19.0 and its standard library. [GitHub Actions](https://github.com/placeparks/lean-proofs/actions/workflows/pointwise.yml) runs the same finite checks. From the repository root run
 
 ```sh
 lean -DwarningAsError=true Climb/Pointwise.lean
+lean -DwarningAsError=true Climb/LossCount.lean
 lean -DwarningAsError=true Climb/Delayed.lean
 ```
 
