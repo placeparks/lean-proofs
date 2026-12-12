@@ -1,0 +1,15 @@
+Ratios 5114/10251 > 3417/6880
+Mean 2008943/1597890 > 2574330917873/2048000000000 > 3482097/2770400
+Gap 156771187/442679445600
+30 direct weighted enumerations agree with the state counts.
+88 placement tests passed, including injectivity and discarded weight.
+100 spans from 3 through 102, 11700 strict ratio checks passed.
+10400 suffix-state inequalities passed.
+Lean (version 4.19.0, x86_64-w64-windows-gnu, commit 6caaee842e94, Release)
+'EqualTriples.early_counts' depends on axioms: [propext, Quot.sound]
+'EqualTriples.table_correct' depends on axioms: [propext, Quot.sound]
+'EqualTriples.conditional_reversal' depends on axioms: [propext, Quot.sound]
+'EqualTriples.finite_reversal' depends on axioms: [propext, Quot.sound]
+'EqualMargins.pass_slack' depends on axioms: [propext, Quot.sound]
+'EqualMargins.fail_slack' depends on axioms: [propext, Quot.sound]
+'EqualMargins.separation' depends on axioms: [propext, Quot.sound]

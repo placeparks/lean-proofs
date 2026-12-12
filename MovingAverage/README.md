@@ -11,6 +11,10 @@
 
 **Five windows. An upper bound of 4.875.** Toss a fair coin until two consecutive heads appear. Counting completed pairs, the mean wait is five. Now examine triples with weights 1, 2 and 2, and signal on a sum above 3. The last two tosses decide the alarm. The run-length distribution in windows is exactly the same, yet a proposed upper bound changes from 5.5 to 4.875. The paper shows how to keep the failure even when every reading affects the alarm.
 
+### Follow-up on equal weights
+
+The [companion preprint](../MovingAverageEqual/README.md) answers the equal-weight question left on page 6. For each span of at least three, one mixture of three normal distributions violates both conjectures throughout a specified interval of weights around one. The case of a single normal distribution remains open in this project. [Paper](../MovingAverageEqual/EqualWeights.pdf) · [Dated release](https://github.com/placeparks/lean-proofs/releases/tag/arl-equal-v1)
+
 ### What is claimed
 
 To the best of our knowledge, this is the first proof that **both** [Zhang, Lai, Govindaraju and Bebbington (2004)](https://doi.org/10.1515/EQC.2004.23) conjectures in equations (24) and (25) hold at span two and admit counterexamples at every larger span. The search found no earlier counterexample to either inequality. The original authors already disproved an equality. Our result concerns their proposed one-sided inequalities.
