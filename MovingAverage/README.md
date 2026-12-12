@@ -5,6 +5,10 @@
 
 [Paper](Boundary.pdf) · [Evidence for priority](Priority.md) · [Verification](verify.py) · [Download package](https://github.com/placeparks/lean-proofs/releases/download/arl-boundary-v1/MovingAverage-v1.zip) · [BibTeX](Boundary.bib)
 
+[Research page](https://placeparks.github.io/lean-proofs/moving-average.html) · [GitHub release](https://github.com/placeparks/lean-proofs/releases/tag/arl-boundary-v1) · [Diderot](https://projectdiderot.com/papers/d40f94e1-9363-4744-8e28-9b64163ea3dd) · [alphaXiv](https://www.alphaxiv.org/abs/2612.moving-average-conjectures-boundary) · [aiXiv automated review](https://aixiv.science/abs/aixiv.261212.000008)
+
+[Interactive lesson](https://placeparks.github.io/lean-proofs/moving-average-lesson.html) · [Worksheet](https://placeparks.github.io/lean-proofs/MovingAverage-Worksheet.pdf) · [Instructor key](https://placeparks.github.io/lean-proofs/MovingAverage-Instructor.pdf) · [Independent review request](https://github.com/placeparks/lean-proofs/issues/4)
+
 **Five windows. An upper bound of 4.875.** Toss a fair coin until two consecutive heads appear. Counting completed pairs, the mean wait is five. Now examine triples with weights 1, 2 and 2, and signal on a sum above 3. The last two tosses decide the alarm. The run-length distribution in windows is exactly the same, yet a proposed upper bound changes from 5.5 to 4.875. The paper shows how to keep the failure even when every reading affects the alarm.
 
 ### What is claimed
