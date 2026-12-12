@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Equal-weight counterexamples to two moving-average control chart conjectures · Hannan Shoukat</title>
+  <meta name="author" content="Hannan Shoukat">
+  <meta name="description" content="Counterexamples to two proposed bounds for ordinary moving averages at every window size from three onward. Read the proof and check the three-reading example.">
+  <link rel="canonical" href="https://placeparks.github.io/lean-proofs/equal-weights.html">
+  <link rel="icon" href="blocks.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="papers.css">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://placeparks.github.io/lean-proofs/equal-weights.html">
+  <meta property="og:title" content="Equal-weight counterexamples to two moving-average control chart conjectures">
+  <meta property="og:description" content="A proposed upper bound can underestimate the time to an alarm even if all readings have equal weight.">
+  <meta name="citation_title" content="Equal-weight counterexamples to two moving-average control chart conjectures">
+  <meta name="citation_author" content="Hannan Shoukat">
+  <meta name="citation_author_orcid" content="https://orcid.org/0009-0007-8885-691X">
+  <meta name="citation_publication_date" content="2026/12/13">
+  <meta name="citation_online_date" content="2026/12/13">
+  <meta name="citation_language" content="en">
+  <meta name="citation_abstract_html_url" content="https://placeparks.github.io/lean-proofs/equal-weights.html">
+  <meta name="citation_pdf_url" content="https://placeparks.github.io/lean-proofs/EqualWeights.pdf">
+  <link rel="alternate" href="EqualWeights.pdf" type="application/pdf" title="Full preprint">
+  <link rel="alternate" href="cite/EqualWeights.bib" type="application/x-bibtex" title="BibTeX citation">
+  <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "ScholarlyArticle",
+  "headline": "Equal-weight counterexamples to two moving-average control chart conjectures",
+  "name": "Equal-weight counterexamples to two moving-average control chart conjectures",
+  "abstract": "For equal-weight moving averages, both conjectures in equations (24) and (25) of Zhang, Lai, Govindaraju and Bebbington (2004) hold at span two. For each span k ≥ 3, a mixture of three Gaussian distributions reverses the conditional inequality at every stated index and gives a mean waiting time above the proposed ceiling. One distribution at each span works for all fixed weights within 1/[8(k+1)] of one. A single normal input law remains unresolved here.",
+  "author": {
+    "@type": "Person",
+    "name": "Hannan Shoukat",
+    "sameAs": "https://orcid.org/0009-0007-8885-691X",
+    "@id": "https://orcid.org/0009-0007-8885-691X"
+  },
+  "datePublished": "2026-12-13",
+  "version": "1",
+  "inLanguage": "en",
+  "url": "https://placeparks.github.io/lean-proofs/equal-weights.html",
+  "sameAs": [
+    "https://github.com/placeparks/lean-proofs/releases/tag/arl-equal-v1"
+  ],
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "encoding": {
+    "@type": "MediaObject",
+    "encodingFormat": "application/pdf",
+    "contentUrl": "https://placeparks.github.io/lean-proofs/EqualWeights.pdf"
+  },
+  "citation": [
+    "https://doi.org/10.1515/EQC.2004.23",
+    "https://placeparks.github.io/lean-proofs/moving-average.html",
+    "https://arxiv.org/abs/0908.2954",
+    "https://doi.org/10.1007/s11009-011-9251-x"
+  ],
+  "@id": "https://placeparks.github.io/lean-proofs/equal-weights.html#manuscript",
+  "mainEntityOfPage": "https://placeparks.github.io/lean-proofs/equal-weights.html"
+}</script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header>
+    <a class="identity" href="./"><img src="blocks.svg" alt="" width="31" height="31">Hannan Shoukat</a>
+    <nav aria-label="Research links">
+      <a href="./#papers">Papers</a>
+      <a href="moving-average-lesson.html">Classroom</a>
+      <a href="https://orcid.org/0009-0007-8885-691X">ORCID</a>
+      <a href="https://github.com/placeparks/lean-proofs">GitHub</a>
+    </nav>
+  </header>
+  <main class="paper" id="main">
+    <div class="mast" id="manuscript">
+      <p class="kicker">Statistical process control · Preprint · Release 1</p>
+      <h1 class="citation_title">Equal-weight counterexamples to two moving-average control chart conjectures</h1>
+      <div class="byline">
+        <strong class="citation_author"><a href="https://orcid.org/0009-0007-8885-691X">Hannan Shoukat</a></strong>
+        <time datetime="2026-12-13">13 December 2026</time>
+        <span>Unrefereed</span><a href="#credit">Research roles and AI disclosure</a>
+      </div>
+      <section class="summary" aria-labelledby="abstract">
+        <h2 id="abstract">Abstract</h2>
+        <p class="abstract">For equal-weight moving averages, both conjectures in equations (24) and (25) of Zhang, Lai, Govindaraju and Bebbington (2004) hold at span two. For each span k ≥ 3, a mixture of three Gaussian distributions reverses the conditional inequality at every stated index and gives a mean waiting time above the proposed ceiling. One distribution at each span works for all fixed weights within 1/[8(k+1)] of one. A single normal input law remains unresolved here.</p>
+      </section>
+      <div class="actions">
+        <a class="primary" href="EqualWeights.pdf">Read PDF · 6 pages</a>
+        <a href="https://github.com/placeparks/lean-proofs/releases/download/arl-equal-v1/EqualWeights-v1.zip">Download checks</a>
+        <a href="cite/EqualWeights.bib" download>Download BibTeX</a>
+      </div>
+    </div>
+    <div class="columns">
+      <article aria-label="Paper details">
+        <section>
+          <h2>A ceiling below the actual mean</h2>
+          <p>Roll a fair twenty-sided die repeatedly. Let one face score 0, nine faces score 1 and the remaining ten faces score 4. After the third roll, check the latest three scores after every roll. Sound an alarm when their sum exceeds 4.5.</p>
+          <p>The proposed upper bound is <strong>1.256893 checks</strong>. The exact mean is <strong>1.257247 checks</strong>. Even if we ignore all waiting beyond eleven checks, the resulting mean of 1.256998 exceeds the proposed ceiling. All three figures are rounded. Page 1 gives the exact fractions.</p>
+          <p>The difference is small. It settles the direction of a mathematical inequality in this example. Industrial decisions require evidence about the actual process.</p>
+        </section>
+        <section>
+          <h2>Why equal weights matter</h2>
+          <p>The <a href="moving-average.html">earlier preprint</a> uses a strict difference between the two oldest weights. Here the alarm can use the ordinary arithmetic mean. Every reading can affect the result. The proof covers small changes to all the weights simultaneously.</p>
+          <p>Pages 2–3 count the surviving strings. Page 4 proves the two-reading case and calculates how much the weights can vary. Pages 5–6 extend the construction to distributions with positive density on the whole real line.</p>
+        </section>
+        <section id="credit">
+          <h2>Verification and research roles</h2>
+          <p>Lean’s kernel checks the finite three-reading counterexample and the algebraic margins. Python verifies the exact mean, 11,700 ratio comparisons and 10,400 initial-state inequalities. The general argument is a written proof awaiting independent human review.</p>
+          <p>Hannan Shoukat initiated and directed the research. OpenAI Codex developed the examples, proofs, software, literature screen and manuscript.</p>
+          <p>We found no earlier proof of this exact equal-weight boundary for both conjectures in the <a href="https://github.com/placeparks/lean-proofs/blob/arl-equal-v1/MovingAverageEqual/Priority.md">sources screened</a>. Historical priority remains open to correction. Please <a href="https://github.com/placeparks/lean-proofs/issues/4">share an earlier source or a proof check</a> with the paper title and page number.</p>
+        </section>
+      </article>
+      <aside aria-label="Paper resources">
+        <section>
+          <h2>Reproduce the checks</h2>
+          <ul>
+            <li><a href="https://github.com/placeparks/lean-proofs/releases/tag/arl-equal-v1">Dated GitHub release</a></li>
+            <li><a href="https://github.com/placeparks/lean-proofs/tree/arl-equal-v1/MovingAverageEqual">Instructions and source</a></li>
+            <li><a href="https://github.com/placeparks/lean-proofs/blob/arl-equal-v1/MovingAverageEqual/Equal.lean">Lean · Three readings</a></li>
+            <li><a href="https://github.com/placeparks/lean-proofs/blob/arl-equal-v1/MovingAverageEqual/Margins.lean">Lean · Weight margins</a></li>
+            <li><a href="https://github.com/placeparks/lean-proofs/blob/arl-equal-v1/MovingAverageEqual/checks.txt">Verification output</a></li>
+          </ul>
+        </section>
+        <section>
+          <h2>Related work</h2>
+          <ul><li><a href="https://doi.org/10.1515/EQC.2004.23">Zhang et al. (2004) · Section 3</a></li>
+          <li><a href="moving-average.html">Original weighted preprint</a></li>
+          <li><a href="moving-average-lesson.html">Fair-coin classroom lesson</a></li></ul>
+        </section>
+        <section class="cite">
+          <h2>Suggested citation</h2>
+          <p>Shoukat, H. (2026). <em>Equal-weight counterexamples to two moving-average control chart conjectures</em>. Preprint, release 1. <a href="https://github.com/placeparks/lean-proofs/releases/tag/arl-equal-v1">arl-equal-v1</a>.</p>
+        </section>
+        <section>
+          <h2>Reuse</h2>
+          <p>The paper’s text and figures are available under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+        </section>
+      </aside>
+    </div>
+  </main>
+  <footer>
+    <span>Hannan Shoukat · <a href="https://orcid.org/0009-0007-8885-691X">ORCID 0009-0007-8885-691X</a></span>
+    <a href="https://github.com/placeparks/lean-proofs/issues/new">Suggest a correction</a>
+  </footer>
+</body>
+</html>
