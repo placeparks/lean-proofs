@@ -1,0 +1,240 @@
+\documentclass[11pt]{article}
+\usepackage[paperwidth=210mm,paperheight=297mm,left=22mm,right=22mm,top=23mm,bottom=22mm,headheight=24pt,headsep=16pt,footskip=32pt]{geometry}
+\usepackage{amsmath,amssymb,booktabs,xcolor,tikz,fancyhdr,microtype,hyperref}
+\definecolor{ink}{HTML}{152E44}
+\definecolor{sea}{HTML}{006958}
+\definecolor{rust}{HTML}{AD431D}
+\definecolor{dusk}{HTML}{456075}
+\definecolor{pale}{HTML}{EAF4F0}
+\definecolor{wash}{HTML}{EFF3F7}
+\definecolor{hair}{HTML}{B6CACD}
+\hypersetup{pdftitle={When an upper bound falls short. Two moving-average conjectures and the three-reading boundary},pdfauthor={Hannan Shoukat (research direction), with OpenAI Codex},colorlinks=true,urlcolor=sea,linkcolor=sea}
+\pagestyle{fancy}\fancyhf{}
+\newcommand{\smallcapline}[1]{{\sffamily\bfseries\fontsize{8.6}{11}\selectfont #1}}
+\fancyhead[L]{\color{sea}\smallcapline{STATISTICAL PROCESS CONTROL\quad / \quad RESEARCH NOTE}}
+\fancyhead[R]{\color{dusk}\smallcapline{13 DECEMBER 2026\quad / \quad DRAFT 02}}
+\fancyfoot[L]{\color{dusk}\smallcapline{HANNAN SHOUKAT\quad / \quad UNREFEREED}}
+\fancyfoot[R]{\color{sea}\smallcapline{MOVING AVERAGES \quad / \quad \thepage\; OF 6}}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{hair}\leaders\hrule height 0.6pt\hfill}}
+\renewcommand{\footrule}{\hbox to\headwidth{\color{hair}\leaders\hrule height 0.6pt\hfill}\vskip5pt}
+\newcommand{\topline}[2]{\pdfbookmark[1]{#2}{p#1}{\color{sea}\smallcapline{#1}}\par\vspace{1pt}{\fontsize{21}{24}\selectfont\bfseries #2\par}\vspace{2pt}}
+\newcommand{\subh}[1]{\par\vspace{5pt}{\sffamily\bfseries\large\color{sea}#1}\par\nobreak\vspace{-2pt}}
+\newcommand{\boxline}[2]{\par\begingroup\setlength{\fboxsep}{10pt}\noindent\colorbox{#1}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#2}}\par\endgroup}
+\newcommand{\captionline}[1]{\par{\color{dusk}\sffamily\small #1\par}}
+\newcommand{\doi}[2]{\href{https://doi.org/#1}{#2}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Pp}{\mathbb P}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5.2pt}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{4pt}\setlength{\belowdisplayshortskip}{4pt}
+\setlength{\emergencystretch}{12pt}
+\linespread{1.05}
+\begin{document}\color{ink}
+\pdfbookmark[1]{A five-window alarm}{front}
+{\bfseries\fontsize{26}{30}\selectfont When an upper bound falls short\par}
+{\sffamily\fontsize{14}{17}\selectfont\color{sea}Two moving-average conjectures and the three-reading boundary\par}
+\vspace{4pt}
+{\large\bfseries Hannan Shoukat}\quad{\sffamily\small Independent researcher\quad\href{https://orcid.org/0009-0007-8885-691X}{ORCID 0009-0007-8885-691X}}\par
+{\small\sffamily\color{dusk}Research direction and quality management. OpenAI Codex developed the proofs and code (p.~6).}
+
+\boxline{pale}{\textbf{Abstract.} Zhang et al.\ [1] proposed an upper bound for the expected number of moving windows until an alarm, supported by a conditional probability conjecture. To the best of our knowledge, this is the \textbf{first proof of the exact span boundary} for both conjectures. Both hold for two readings. For each span $k\ge3$ both fail on some charts, even with strictly ordered positive weights, a continuous input law and an alarm that depends on every coordinate. In one family the limiting relative shortfall is about $11.18\%$. A classical upper bound uses the same probabilities and remains valid.}
+
+\subh{One alarm, two descriptions}
+Toss a fair coin repeatedly. Write 1 for heads and 0 for tails. Check each pair and signal at the first 11. How long do you wait, counting the first complete pair as window one?
+
+Let $f$ and $g$ denote the expected number of further checks after seeing a 0 and a 1, respectively. A new 0 starts over. A new 1 after a 1 ends the wait. Thus
+\[
+ f=1+\tfrac12(f+g),\qquad g=1+\tfrac12 f,\qquad
+ (f,g)=(6,4),\qquad \E T=\tfrac12(f+g)=5.
+\]
+Now check triples $(x,y,z)$ and signal when $x+2y+2z>3$. Since $x$ is 0 or 1, this happens exactly when $y=z=1$. The first pair examined shifts by one toss. With independent, identically distributed tosses, the entire sequence of window decisions has the same law.
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm, font=\sffamily\small]
+\fill[wash] (0,0) rectangle (16.25,2.43);
+\draw[hair,line width=1pt] (1.1,1.15)--(15.15,1.15);
+\foreach \x/\clr/\val in {2.35/rust/4.875,4.65/sea/5,13.85/ink/5.5}{
+\draw[\clr,line width=1.2pt] (\x,0.99)--(\x,1.32);
+\fill[\clr] (\x,1.15) circle (2.4pt);
+\node[above,text=\clr,font=\sffamily\bfseries\large] at (\x,1.32) {\val};}
+\node[text=rust] at (2.05,0.59) {Triple formula};
+\node[text=sea] at (5.12,0.59) {Exact mean};
+\node[text=ink] at (13.85,0.59) {Pair formula};
+\end{tikzpicture}
+\end{center}
+\vspace{-5pt}
+\captionline{Figure 1. Both charts have the same run-length distribution in window units. The proposed bound changes sides when the declared span changes.}
+Let $p_n$ be the probability of passing the first $n$ windows. Counting binary strings without 11 gives $p_1=3/4$, $p_2=5/8$, $p_3=1/2$ and $p_4=13/32$. For pairs the expression in [1] gives $1+p_1^2/(p_1-p_2)=5.5$, as [1] reports. For triples it gives
+\[
+ 1+p_1+\frac{p_2^2}{p_2-p_3}=\frac{39}{8}<5,\qquad
+ \frac{p_4}{p_3}=\frac{13}{16}>\frac45=\frac{p_3}{p_2}.
+\]
+The second comparison reverses the conjectured conditional inequality. Why did an extra reading change the answer? The formula treats one conditional probability as a ceiling on all later ones. For pairs it chooses $p_2/p_1=5/6$. For triples it chooses the smaller $p_3/p_2=4/5$, already exceeded on the very next check.
+
+The oldest toss was irrelevant here. Page 3 removes that feature.
+
+\newpage
+\topline{01\quad / \quad THE BOUNDARY}{What changes at three readings?}
+Let $X_1,X_2,\ldots$ be independent draws from one real distribution. Index the positive weights \emph{oldest first}, so $0<w_1\le\cdots\le w_k$. This reverses the coefficient list in [1] without changing the statistic. A pass at window $i$ is the event
+\[
+ E_i=\left\{\sum_{j=1}^k w_j X_{i+j-1}\le c\right\}.
+\]
+Write $H_n=\bigcap_{i=1}^n E_i$, $p_n=\Pp(H_n)$ and let $H_0$ be the sure event, so $p_0=1$. Let $T$ be the first failed window. Then $\mu=\E T=\sum_{n\ge0}p_n$. The number of raw observations is $T+k-1$. A positive signal probability gives a finite mean by testing disjoint windows.
+
+\subh{What the two conjectures say}
+Put $m=k-1$. Stationarity turns [1, Eq.~(24)] into the first inequality below. The second is [1, Eq.~(25)]. Throughout, conditional probabilities and quotients require positive denominators.
+\begin{align}
+ \frac{p_{n+1}}{p_n} &\le \frac{p_{m+1}}{p_m} && (n\ge m+1), \tag{C}\\
+ \mu &\le B_k:=\sum_{j=0}^{m-1}p_j+\frac{p_m^2}{p_m-p_{m+1}}. && \tag{B}
+\end{align}
+If (C) holds, the tail starting at $p_m$ is bounded by a geometric series of ratio $p_{m+1}/p_m$. Summing gives (B). Failure of (C) alone would leave (B) undecided.
+
+\boxline{pale}{\textbf{Theorem.} Both inequalities hold for $k=2$. For each $k\ge3$ and every weight list with $w_1<w_2$, there are a threshold and an absolutely continuous input law for which the inequality in (C) reverses strictly at \emph{every} stated index and $\mu>B_k$. Each reading can independently change a window decision with positive probability.}
+
+\subh{Proof for two readings}
+For $n\ge2$, put $H=H_{n-1}$, $D=E_n$, $U=X_n$ and $V=X_{n+1}$. We compare the chance of $E_{n+1}$ given $H,D$ with that given $D$ alone.
+
+The function $h(u)=\Pp(H\mid U=u)$ is nonincreasing. Only the last test in $H$ uses $U$, and raising it cannot turn a failure into a pass. Given $U=u,D$, the law of $V$ is truncated above at $(c-w_1u)/w_2$. As $u$ increases, this conditional $V$ becomes stochastically smaller. Hence $g(u)=\Pp(E_{n+1}\mid U=u,D)$ is nondecreasing.
+
+Given $U,D$, the past $H$ uses earlier independent readings and the next pass depends on $V$ and a fresh reading. Thus $\Pp(H\mid U,D)=h(U)$ and the two events are conditionally independent. Under the law of $U$ given $D$, oppositely monotone functions have nonpositive covariance. Indeed, for an independent copy $U'$ the product of their two increments is nonpositive. Consequently
+\[
+ \Pp(E_{n+1}\mid H,D)=
+ \frac{\E[h(U)g(U)\mid D]}{\E[h(U)\mid D]}
+ \le \E[g(U)\mid D]=p_2/p_1.
+\]
+This proves (C), including for distributions with atoms. The geometric sum proves (B).
+
+\newpage
+\topline{02\quad / \quad THE CONSTRUCTION}{A family in which every reading matters}
+Fix $m=k-1\ge2$ and $w_1<w_2$. Write $W=\sum_j w_j$ and choose
+\[
+ W-w_2<c<W-w_1,\qquad L>\max(1,c/w_1).
+\]
+A reading has one of three labels. With probability $1-s$ it is $L$. Otherwise it is 1 with conditional probability $r$ and 0 with probability $q=1-r$, where $0<r<1$ and $0<s\le1$. Generate the labels independently across readings.
+
+\boxline{wash}{\textbf{A window signals exactly when} it contains $L$ anywhere or its last $m$ labels are all 1. A single $L$ beats the threshold. Without $L$, an all-one recent block scores at least $W-w_1$, while any missing recent 1 leaves at most $W-w_2$.}
+
+For $s<1$, changing the oldest reading from 0 to $L$ matters when all others are 0. Each recent reading matters when the oldest is 0 and all the other recent readings are 1. All these configurations have positive probability. To obtain an absolutely continuous law, add independent uniform noise on $[0,h]$ to each label with $0<hW<c-(W-w_2)$. No decision changes. The argument uses only the labels from now on.
+
+\subh{Why a longer history helps here}
+Let $b_n$ be the probability of passing $n$ successive checks for a run of $m$ ones in independent Bernoulli$(r)$ trials, with $b_0=1$. Passing $n\ge1$ chart windows requires every one of $n+m$ readings to avoid $L$. The first reading then plays no role. Thus
+\[
+ p_n=s^{n+m}b_n\quad(n\ge1).
+\]
+Set $u=r^m$ and $a=qu$. For $n\ge m$, a new run at check $n+1$ requires a 0 just before its $m$ ones, and no run in the preceding $n-1$ trials. The 0 blocks every intervening run. Independence gives
+\[
+ b_n-b_{n+1}=a b_{n-m},\qquad
+ \frac{p_{n+1}}{p_n}=s\left(1-a\,\frac{b_{n-m}}{b_n}\right).
+\]
+
+\textbf{Strict overlap.} For $n>m$, split the $n$ checks into the first $m$ and the remaining $n-m$. Their survival events are decreasing functions of independent bits. They share $m-1$ bits, and
+\[
+ b_n>b_m b_{n-m}.
+\]
+To see strictness, condition on a bit shared by the last check of the first block and the first check of the second. Given that bit, the two events have nonnegative covariance. This elementary association inequality follows by induction over the remaining bits, using the covariance decomposition and the fact that both conditional means decrease in the last bit. Each block's survival probability drops strictly when the shared bit changes from 0 to 1. For each block separately, set the other bits of its adjacent check to 1 and all remaining bits to 0. The covariance of the two conditional means is therefore positive.
+
+At $n=m$ the fraction $b_{n-m}/b_n$ equals $1/b_m$. Thereafter it is strictly smaller. Thus all ratios after $p_{m+1}/p_m$ are strictly larger. Their tail strictly exceeds the geometric sum in (B). This proves both failures and completes the theorem.
+\newpage
+\topline{03\quad / \quad SIZE OF THE ERROR}{The shortfall can grow with the window}
+How much can the proposed bound miss by? The construction gives an exact answer without simulation. Keep $u=r^m$ and $a=(1-r)u$. In the Bernoulli run problem, failure at check one has probability $u$. For each of the next $m$ checks, a preceding zero and a run of ones suffice to force the first failure there. Thus $b_j=1-u-(j-1)a$ for $1\le j\le m+1$.
+
+\subh{A formula for the whole family}
+With $G(z)=\sum_{j\ge0} b_jz^j$, sum the first-failure probabilities on page 3. Their generating function is $1-(1-z)G(z)=uz+a\sum_{j=2}^{m}z^j+az^{m+1}G(z)$. Thus
+\[
+ G(z)=\frac{1-uz-a\sum_{j=2}^{m}z^j}{1-z+az^{m+1}},\qquad
+ \boxed{\mu=1+s^m\bigl(G(s)-1\bigr).}
+\]
+Convergence at $z=1$ follows by grouping trials into disjoint blocks of $m$. As a small check in which all readings matter, take $m=2$, weights $(1,2,2)$, $c=7/2$ and equiprobable labels $0,1,4$. Then $r=1/2$, $s=2/3$, and $\mu=67/45>281/189=B_3$.
+
+\subh{A scale for the discrepancy}
+In the binary subfamily $s=1$, the mean reduces to the classical run waiting time [2] expressed in windows. Substituting the first $m+1$ survival probabilities into (B) gives
+\[
+ \mu=\frac{1-u}{qu}-(m-1),\qquad
+ \mu-B_{m+1}=\frac{r-u\left(1+(m-1)q+\binom m2 q^2\right)}{q}.
+\]
+Set $r=1-1/m$. Since $u\to e^{-1}$, we get $\mu/m\to e-2$ and $(\mu-B_{m+1})/m\to 1-5/(2e)$. The absolute error grows without bound along this family.
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\sffamily\small]
+\node[anchor=west,font=\small\sffamily\bfseries,text=ink] at (0,4.72) {Shortfall as a percentage of the exact mean};
+\foreach \a in {0,5,10}{
+\draw[hair] (1.12,0.75+\a*0.29)--(16,0.75+\a*0.29);
+\node[left,text=dusk] at (1,0.75+\a*0.29){\a\%};}
+\draw[rust,dashed,thick] (1.12,3.992)--(16,3.992);
+\node[fill=white,text=rust,anchor=west,inner sep=1.8pt] at (1.4,3.992){limit 11.18\%};
+\foreach \x/\m/\v in {1.9/2/2.50,3.8/5/6.32,5.7/10/8.33,7.6/20/9.61,9.5/50/10.51,11.4/100/10.84,13.3/200/11.01,15.2/500/11.11}{
+\fill[sea] (\x-0.49,0.75) rectangle (\x+0.49,0.75+0.29*\v);
+\node[white,font=\sffamily\bfseries\footnotesize] at (\x,0.75+0.29*\v-0.28){\v};
+\node[text=ink] at (\x,0.42){\m};}
+\node[anchor=west,text=dusk] at (0,0.42){$m$};
+\end{tikzpicture}
+\end{center}
+\vspace{-5pt}
+\captionline{Figure 2. Selected run lengths $m$, with chart span $m+1$ and $r=1-1/m$. Each bar is $100(\mu-B_{m+1})/\mu$. Both input law and span vary. The figure describes one constructed sequence.}
+
+The limiting fraction is $(1-5/(2e))/(e-2)\approx0.1118$. The worst relative shortfall over all charts is therefore at least this large. The next example makes every coordinate matter, and the error still reverses a design decision.
+
+\newpage
+\topline{04\quad / \quad A QUALITY DECISION}{Would this chart meet a 70-window target?}
+\boxline{pale}{\textit{“value creation is an art and continuous process”}\quad --- Hannan Shoukat\par\smallskip
+A quality team can use this counterexample as a regression test. After a software change, does the package still distinguish an estimate from a proven ceiling?}
+
+Suppose a team screens candidate rules against a hypothetical high-defect regime. Its requirement is a \textbf{mean wait of at most 70 complete windows} from a fresh start. A true upper bound below 70 would certify that requirement. An estimate with unknown error cannot do so.
+
+\subh{A reproducible stress test}
+Take $m=100$, $r=0.99$ and $s=0.9999$. A reading has label 202 with probability $0.0001$, and otherwise is 1 with probability $0.99$ and 0 with probability $0.01$. Give the oldest reading weight 1 and the remaining readings weights $2+j/10{,}000$ for $j=1,\ldots,100$ in time order. Use $c=W-1.5$ and add independent uniform noise on $[0,0.001]$ to each reading. Here $W=201.505$. The maximum noise contribution $0.201505$ is smaller than the available margin $0.5001$, and even the oldest 202 triggers a signal.
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\sffamily\small]
+\fill[wash] (0,0) rectangle (16.25,3.45);
+\foreach \y/\v/\l/\c in {2.48/64.98/Proposed bound/rust,1.62/72.72/Exact mean/ink,0.76/73.66/Classical upper bound/sea}{
+\node[anchor=west] at (0.27,\y){\l};
+\draw[hair] (4.64,\y)--(14.25,\y);
+\draw[\c,line width=2.2pt] (4.64,\y)--({4.64+0.64*(\v-60)},\y);
+\fill[\c] ({4.64+0.64*(\v-60)},\y) circle (2.5pt);
+\node[anchor=east,text=\c,font=\bfseries\sffamily] at (15.93,\y){\v};}
+\draw[dusk,densely dashed] (11.04,0.36)--(11.04,2.87);
+\node[text=dusk,font=\footnotesize\sffamily\bfseries] at (11.04,3.12){70-window target};
+\node[text=dusk,font=\footnotesize\sffamily] at (4.64,0.27){60};
+\node[text=dusk,font=\footnotesize\sffamily] at (14.25,0.27){75};
+\end{tikzpicture}
+\end{center}
+\vspace{-6pt}
+\captionline{Figure 3. Window counts, shown on a 60--75 scale. Values are rounded only for display. Exact arithmetic in \texttt{verify.py} gives $\sum_{j=0}^{332}p_j>70.025$, enough to rule out the target without evaluating the infinite tail.}
+
+\subh{A valid check using the same inputs}
+The classical upper bound [3--5], in window units, is $U=p_m/(p_m-p_{m+1})$. Here is a short proof. Write $F=E_{n+1}^c$ for $n\ge m$, and let $D$ be the last $m$ passes through window $n$. Fix the readings in window $n+1$. In the remaining independent readings, $H_{n-m}$ and $D$ are decreasing, so their conditional intersection probability is at least the product. The first event is independent of the fixed readings. Integrating over $F$ gives
+\[
+ p_n-p_{n+1}\ge p_{n-m}\Pp(D\cap F)=p_{n-m}(p_m-p_{m+1}).
+\]
+Sum over $n\ge m$ to get $\mu\le U$. The value $73.66$ alone leaves the target undecided. The exact mean rejects it. The binary family on page 4 attains $U$ exactly.
+
+The target counts completed windows. The first check needs 101 observations, so the expected number of readings from startup is $172.72$, including the initial 100.
+
+This example uses constructed independent measurements. A plant study would need operating data, serial-dependence checks and an agreed start convention. In a stable process the concern may instead be false alarms, where a longer wait can be desirable.
+
+\newpage
+\topline{05\quad / \quad SCOPE AND PROVENANCE}{What the result adds}
+Zhang, Lai, Govindaraju and Bebbington [1] used the two-reading example to reject an equality attributed to Wetherill and Brown. They explicitly left an upper bound as a conjecture. The pair calculation on page 1 belongs to that earlier paper. Here the change in declared span puts the same run law on the other side of the proposed bound.
+
+Run waiting times are classical [2]. Kar, Mehrotra and Varshney [5, Eq.~(3)] treat the geometric tail as an approximation. Taking their order equal to the span and subtracting the initial $k-1$ observations gives $B_k$. They also discuss oscillating survival ratios. Knoth et al.\ [6, p.~4] discuss the proposed upper bound. Our question is whether the approximation always bounds the mean from above.
+
+\textbf{Priority.} To the best of our knowledge, this is the first proof that (C) and (B) hold at span two and admit counterexamples at every larger span. The search of 13 December 2026 found no earlier counterexample to either conjecture. It covered 14 citing records in OpenAlex, two further citation indexes and related searches. Some records were accessible only in part. The search log gives the limits of this priority claim.
+
+\subh{What to test next}
+The construction needs a strict step between the two oldest weights. Whether the same failures occur with equal weights or under a single Gaussian input law requires separate analysis. Another question is how large the relative shortfall can be at fixed span. The binary example attains $U$, so a uniform strict improvement would need extra assumptions.
+
+\subh{Who directed the work}
+\textbf{Hannan Shoukat} initiated the search for an unresolved conjecture in his own fields. His \doi{10.5281/zenodo.25132088}{earlier work on three-way partitions} included his proof of a unique midpoint weight. Curiosity about which conjectures withstand small counterexamples brought him back to process control. He studied oil and gas engineering at the University of Engineering and Technology, Lahore, and pursued master's studies in Total Quality Management at the University of the Punjab. His experience spans infrastructure supply chains, healthcare and software quality assurance. His interest in turning unresolved questions into practical value shaped the focus on what a quality team can safely conclude from an estimate.
+
+\textbf{AI disclosure.} At Shoukat's direction, OpenAI Codex identified [1], found the examples, derived the proofs, wrote and ran the verification code, searched prior work and drafted this note. The inputs are synthetic. No independent peer review or industrial validation is claimed.
+
+\subh{References}
+{\small\setlength{\parskip}{3pt}
+[1] L. Zhang, C. D. Lai, K. Govindaraju and M. Bebbington (2004). \doi{10.1515/EQC.2004.23}{A note on average run lengths of moving average control charts}. \emph{Economic Quality Control} 19(1), 23--27. See Eqs.~(1)--(3), (24)--(25).\par
+[2] P. Hadjicostas (2021). \href{https://math.colgate.edu/~integers/v11/v11.pdf}{The factorial moments of the generalized Bernoulli-Fibonacci distribution}. \emph{Integers} 21, A11. See \S\S 3--4 for run counting conventions.\par
+[3] T. L. Lai (1974). \doi{10.1214/aos/1176342619}{Control charts based on weighted sums}. \emph{Annals of Statistics} 2, 134--147.\par
+[4] W. B\"ohm and P. Hackl (1990). \doi{10.1214/aos/1176347887}{Improved bounds for the average run length of control charts based on finite weighted sums}. \emph{Annals of Statistics} 18, 1895--1899.\par
+[5] S. Kar, K. G. Mehrotra and P. K. Varshney (2009). \href{https://arxiv.org/abs/0908.2954}{Approximation of average run length of moving sum algorithms using multivariate probabilities}. arXiv:0908.2954, Eqs.~(3)--(4).\par
+[6] S. Knoth, N. A. Saleh, M. A. Mahmoud, W. H. Woodall and V. G. Tercero-G\'omez. \href{https://arxiv.org/abs/2110.10680}{A critique of a variety of “memory-based” process monitoring methods}. arXiv:2110.10680 (2021).\par}
+\end{document}

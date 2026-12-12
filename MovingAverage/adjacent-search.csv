@@ -1,0 +1,109 @@
+﻿id,doi,year as indexed,title as indexed,queries
+https://openalex.org/W2617875155,,2011,GLR Control Charts for Monitoring a Proportion,1
+https://openalex.org/W3206786349,10.1080/00224065.2022.2034487,2022,A critique of a variety of “memory-based” process monitoring methods,"1,2,4"
+https://openalex.org/W7220018473,,2020,Detection Capability of the Modified EWMA Chart for the Trend Stationary AR(1) Model,1
+https://openalex.org/W7224773743,10.25195/ijci.v52i2.756,2026,Early Warning Systems for AI Performance Degradation: A Multi Metric Predictive Framework,1
+https://openalex.org/W4381250512,10.1080/09540091.2023.2219040,2023,Modification of ARL for detecting changes on the double EWMA chart in time series data with the autoregressive model,1
+https://openalex.org/W4405936853,10.3390/a18010005,2024,Optimal Design of One-Sided Exponential Adaptive EWMA Scheme Based on Median Run Length,1
+https://openalex.org/W4393997870,10.1080/00224065.2024.2323585,2024,Optimal constrained design of control charts using stochastic approximations,1
+https://openalex.org/W3169859726,10.3390/e23060706,2021,A New Overdispersed Integer-Valued Moving Average Model with Dependent Counting Series,1
+https://openalex.org/W3094821600,10.1108/reps-05-2020-0055,2020,The performance of control charts with economic-statistical design when parameters are estimated,1
+https://openalex.org/W2928275747,10.1016/j.sigpro.2019.04.005,2019,An iterative wavelet threshold for signal denoising,1
+https://openalex.org/W4205290492,10.1371/journal.pone.0261217,2022,New extended distribution-free homogenously weighted monitoring schemes for monitoring abrupt shifts in the location parameter,1
+https://openalex.org/W2099086552,10.1145/1016687.1016703,2004,IP forwarding anomalies and improving their detection using multiple data sources,1
+https://openalex.org/W7241967288,10.48550/arxiv.2611.39196,2026,Multivariate Graphical Platform with Simulation-calibration (GPS) outlier detection procedure,1
+https://openalex.org/W2571534578,10.1515/mper-2016-0036,2016,Economic Statistical Design of Variable Sampling Interval X¯ $\overline X $ Control Chart Based on Surrogate Variable Using Genetic Algorithms,1
+https://openalex.org/W4206649883,10.1109/access.2022.3142245,2022,Univariate and Multivariate Linear Profiles Using Max-Type Extended Exponentially Weighted Moving Average Schemes,1
+https://openalex.org/W4319314145,10.1080/00401706.2023.2177351,2023,On Censoring Time in Statistical Monitoring of Lifetime Data,1
+https://openalex.org/W1451028095,10.25560/24484,2014,Adaptive estimation with change detection for streaming data,1
+https://openalex.org/W2780456595,10.1002/qre.2261,2017,New control charts for monitoring the Weibull percentiles under complete data and Type‐II censoring,1
+https://openalex.org/W3196524163,10.1007/978-3-030-83819-5_2,2021,Application of Machine Learning in Statistical Process Control Charts: A Survey and Perspective,1
+https://openalex.org/W2945955439,10.22116/jiems.2019.87659,2019,Partial inspection problem with double sampling designs in multi-stage systems considering cost uncertainty,1
+https://openalex.org/W2803550716,10.1109/tsp.2020.2990597,2020,NEWMA: A New Method for Scalable Model-Free Online Change-Point Detection,1
+https://openalex.org/W2790060863,10.1109/jiot.2018.2810825,2018,Distributed Quickest Detection in Sensor Networks via Two-Layer Large Deviation Analysis,1
+https://openalex.org/W4402574630,10.1097/md.0000000000039328,2024,Transforming healthcare performance monitoring – A cutting-edge approach with generalized additive profiles: GAMs for healthcare quality monitoring,1
+https://openalex.org/W7165904448,10.1016/j.rineng.2026.112438,2026,Monitoring the ratio of two normal variables using CUSUM type control charts in short production runs,1
+https://openalex.org/W7116654310,10.3390/electronics15010040,2025,Adaptive Fault Diagnosis of DC-DC Boost Converters in Photovoltaic Systems Based on Sliding Mode Observers with Dynamic Thresholds,1
+https://openalex.org/W774720956,,2001,Statistical surveillance - Exponentially weighted moving average methods and public health monitoring,1
+https://openalex.org/W4412641808,10.3390/machines13080645,2025,Relationship Analysis Between Helicopter Gearbox Bearing Condition Indicators and Oil Temperature Through Dynamic ARDL and Wavelet Coherence Techniques,1
+https://openalex.org/W7218921838,10.22517/23447214.26509,2026,Adaptive Multisensor Fusion Using the First Two Moments of the Innovation Under Nonstationary Degradation,1
+https://openalex.org/W4395078787,10.3389/feart.2024.1394129,2024,Generative probabilistic prediction of precipitation induced landslide deformation with variational autoencoder and gated recurrent unit,1
+https://openalex.org/W7238833725,10.30574/wjarr.2026.32.2.2985,2026,"COST-AWARE FAULT DETECTION AND DIAGNOSIS FOR HVAC CHILLERS: A REVIEW OF METHODS, FAULT IMPACT QUANTIFICATION, AND REPAIR PRIORITIZATION",1
+https://openalex.org/W2988729496,10.1016/j.enbenv.2019.11.003,2019,"A review of data mining technologies in building energy systems: Load prediction, pattern identification, fault detection and diagnosis",1
+https://openalex.org/W2131167729,10.1214/08-aoas197,2009,Distribution-free cumulative sum control charts using bootstrap-based control limits,1
+https://openalex.org/W4381189284,10.1186/s13677-023-00467-x,2023,Performance evaluation of multivariate statistical techniques using edge-enabled optimisation for change detection in activity monitoring,1
+https://openalex.org/W3091558766,10.13189/ms.2021.090322,2021,Tensor Multivariate Trace Inequalities and Their Applications,1
+https://openalex.org/W7207718787,10.1186/s13677-026-00975-6,2026,Enabling predictable multi-region provisioning for fleets of spot instances,1
+https://openalex.org/W7161145349,10.3390/math14101670,2026,An Enhanced Multivariate EWMA Approach with Variable Selection and Adaptive Sampling for Efficient Process Monitoring,1
+https://openalex.org/W973713500,,2004,AN INTEGRATED UNIVARIATE AND MULTIVARIATE QUALITY CONTROL SYSTEM,1
+https://openalex.org/W2288982119,,2014,Multi-state Bayesian Process Control,1
+https://openalex.org/W4394574156,10.5705/ss.202023.0195,2026,Dynamic Statistical Learning in Massive Datastreams,1
+https://openalex.org/W4387744155,10.3390/su152015029,2023,Integrated Energy System Based on Isolation Forest and Dynamic Orbit Multivariate Load Forecasting,1
+https://openalex.org/W7134945508,10.2478/candc-2025-0015,2025,Monitoring of segmented processes using p-box aggregated data and fuzzy control charts,1
+https://openalex.org/W2917056856,10.1155/2019/6187060,2019,One-Sided and Two-Sided w-of-w Runs-Rules Schemes: An Overall Performance Perspective and the Unified Run-Length Derivations,1
+https://openalex.org/W7225238028,10.1016/j.rineng.2026.113977,2026,Simulation-driven AI-enabled lean six sigma for failure-risk-aware and energy-efficient data center operations,1
+https://openalex.org/W7128533090,10.1093/jrsssb/qkag020,2026,Online kernel CUSUM for change-point detection,1
+https://openalex.org/W3189211661,10.24200/sci.2021.56484.4745,2021,"An integrated model for optimal selection of quality, maintenance, and production parameters with auto correlated data",1
+https://openalex.org/W3049512327,10.3390/en13164228,2020,A Review of Approaches for the Detection and Treatment of Outliers in Processing Wind Turbine and Wind Farm Measurements,1
+https://openalex.org/W7169446752,10.1038/s41598-026-61786-y,2026,Hybrid quantum-classical machine learning for industrial multi-anomaly detection via single acoustic sensor,1
+https://openalex.org/W4399425748,10.2139/ssrn.4856345,2024,Deep Vision in Smart Manufacturing: MODERN Framework for Intelligent Quality Monitoring and Diagnosis,1
+https://openalex.org/W2612475208,,2013,Integrating Multiobjective Optimization With The Six Sigma Methodology For Online Process Control,1
+https://openalex.org/W2245957186,10.32657/10356/5250,2006,Adaptive control charts for monitoring process mean and variance,1
+https://openalex.org/W7140478071,10.1007/s10586-026-06529-4,2026,Dynamic trust decay: adaptive profiling mechanism for blockchain oracles,1
+https://openalex.org/W7154795187,,2026,Nonparametric multivariate process monitoring with guaranteed in control performance for changes in location,1
+https://openalex.org/W7223107113,10.1016/j.net.2026.104797,2026,Early fault warning for redundant sensor groups in nuclear power plants using a Seq2Seq model and quantile-aggregated sequential detection,1
+https://openalex.org/W7225636062,10.3390/automation7060181,2026,Adaptive and Explainable Hybrid Statistical–Machine Learning Framework for Intelligent Industrial Process Monitoring,1
+https://openalex.org/W2288810003,10.32657/10356/47276,2005,Integrated control chart systems,1
+https://openalex.org/W7213461580,10.1504/ijict.2026.156609,2026,Federated self-distillation graph neural network-driven internet of things edge abnormal event perception,1
+https://openalex.org/W7240350114,,2011,Multivariate statistical process control approach for performance evaluation in call centers,1
+https://openalex.org/W4379474524,10.48550/arxiv.2306.01566,2023,Fatigue detection via sequential testing of biomechanical data using martingale statistic,1
+https://openalex.org/W2303773128,,2008,Improved methods in statistical and first principles modeling for batch process control and monitoring,1
+https://openalex.org/W3026831817,,2019,"Contributions to improve the power, efficiency and scope of control-chart methods : a thesis submitted in partial fulfilment of the requirements for the degree of Doctor of Philosophy in Statistics at Massey University, Albany, New Zealand",1
+https://openalex.org/W7161775552,10.48550/arxiv.2605.18798,2026,Accurate Evaluation of Quickest Changepoint Detectors via Non-parametric Survival Analysis,1
+https://openalex.org/W3087876341,10.1109/access.2020.3018942,2020,Aircraft Assembly Quality Control With Feedback Actions and Assembly Station Flowing Fluctuation Analysis,1
+https://openalex.org/W29269780,,2014,An improved artificial bee colony algorithm for training multilayer perceptron in time series prediction,1
+https://openalex.org/W2550097373,10.15781/t2ks6j499,2016,Data-driven modeling and optimization of sequential batch-continuous process,1
+https://openalex.org/W4415158215,10.48550/arxiv.2504.09783,2025,BLAST: Bayesian online change-point detection with structured image data,1
+https://openalex.org/W2743803091,,2017,A modelling-oriented scheme for control chart pattern recognition,1
+https://openalex.org/W7133260875,10.3390/books978-3-7258-6889-6,2026,"Mathematical and Statistical Methods and Their Applications, 2nd Edition",1
+https://openalex.org/W817986181,,2006,Detecting change in complex process systems with phase space methods,1
+https://openalex.org/W68336676,,2010,System programmable logic controller computer aided development procedure,1
+https://openalex.org/W2583003948,,2014,Statistical Methods for Improving and Maintaining Product Reliability,1
+https://openalex.org/W4200532991,10.1007/978-3-030-83819-5,2021,Control Charts and Machine Learning for Anomaly Detection in Manufacturing,1
+https://openalex.org/W7220769328,,2023,A control charts methodology to multistage process monitoring and root cause diagnosis using hierarchical Bayesian networks,1
+https://openalex.org/W2133980976,10.1515/eqc.2004.23,2004,A Note on Average Run Lengths of Moving Average Control Charts,"2,7"
+https://openalex.org/W1928698135,,1994,Characterization of methods for surveillance by optimality,2
+https://openalex.org/W2132364925,,1996,Evaluation of univariate surveillance procedures for some multivariate problems,2
+https://openalex.org/W7130427342,10.2172/3018749,2026,"An Overview of Manufacturing Controls for Production of High-Consequence, Single-Use Systems",2
+https://openalex.org/W2587945709,,2007,Quality control charts under random fuzzy measurements,2
+https://openalex.org/W2884455973,10.1109/tit.2018.2876863,2018,Asymptotic Optimality of Mixture Rules for Detecting Changes in General Stochastic Models,2
+https://openalex.org/W2168922774,10.48550/arxiv.0908.2954,2009,Approximation of Average Run Length of Moving Sum Algorithms Using Multivariate Probabilities,"3,5,6,7"
+https://openalex.org/W54824247,,2010,Average Run Length of Two-Span Moving Sum Algorithms,"6,7"
+https://openalex.org/W7221768982,10.48550/arxiv.2610.14208,2026,Sequential Change Point Detection for PSK Modulation Switching,"6,7"
+https://openalex.org/W4328052237,10.1080/07474946.2023.2171056,2023,Sequential Detection of an Arbitrary Transient Change Profile by the FMA Test,"6,7"
+https://openalex.org/W2953866142,,2012,Διαγράμματα ελέγχου κινούμενου μέσου,"6,7"
+https://openalex.org/W2204637868,,2013,Détection séquentielle de signaux transitoires : application à la surveillance d'un réseau d'eau potable,"6,7"
+https://openalex.org/W2518887247,10.1111/j.2517-6161.1995.tb02052.x,1995,Sequential Changepoint Detection in Quality Control and Dynamical Systems,7
+https://openalex.org/W2095649426,,2001,SEQUENTIAL ANALYSIS: SOME CLASSICAL PROBLEMS AND NEW CHALLENGES,7
+https://openalex.org/W2007121489,10.1111/j.1467-985x.2007.00502.x,2007,On the use and Evaluation of Prospective Scan Methods for Health-Related Surveillance,7
+https://openalex.org/W4293244687,10.13189/ms.2022.100319,2022,Exact Run Length Computation on EWMA Control Chart for Stationary Moving Average Process with Exogenous Variables,7
+https://openalex.org/W2078464221,10.1016/j.jspi.2012.02.053,2012,On the reaction time of moving sum detectors,7
+https://openalex.org/W3195258529,10.1109/tit.2021.3104601,2021,On Covert Communication Against Sequential Change-Point Detection,7
+https://openalex.org/W2950556655,10.1109/icieam.2018.8728759,2018,Development of Systematical Biases Exclusion Methods for Technical Measurements,7
+https://openalex.org/W4210440586,10.18178/ijmerr.9.4.592-595,2020,Increase the Accuracy of Automated Control for Technical Measurements,7
+https://openalex.org/W2140619479,,2011,Wireless Embedded Smart Cameras: Performance Analysis and their Application to Fall Detection for Eldercare.,7
+https://openalex.org/W3202785279,10.1002/qre.2992,2021,On moving average control charts and their conditional average run lengths,7
+https://openalex.org/W2101099569,10.1017/s0269964800143037,2000,PRICING EXOTIC OPTIONS,7
+https://openalex.org/W140327205,,2013,Moving Windows zum Testen auf Change-Points -- Sequentielle und beste Tests,7
+https://openalex.org/W3134690447,10.18178/ijmerr.10.2.92-98,2021,Determination of the Sample Distribution Law by Analysis of Multiple Measurements,7
+https://openalex.org/W1712967183,10.4995/thesis/10251/5183,1991,Aportaciones al conocimiento de las propiedades estadisticas de los graficos de control para la media.,7
+https://openalex.org/W2025777895,,1994,Performance analysis of sequential tests in process control,7
+https://openalex.org/W2092806936,10.1080/03610926.2013.784997,2014,Exact Average Run Lengths for Monitoring Poisson Counts,7
+https://openalex.org/W2913807578,10.1007/978-3-319-92983-5_10,2019,Detecting Signals with Unknown Duration and/or Starting Time: Sequential Detectors,7
+https://openalex.org/W3093500598,10.18178/ijmerr.9.10.1379-1385,2020,Development of Failure Model for Reliability Increment of Automated Mechatronical Insulin Pumps,7
+https://openalex.org/W3126772486,,2021,The structure of zeckendorf expansions,7
+https://openalex.org/W3196552792,10.1145/3463858.3463889,2021,Theoretical Approaches for Accuracy Parameters Estimation of Open Kinematical Chains of Construction Machines Work on Astronomical Objects,7
+https://openalex.org/W3198639000,10.1145/3463858.3463890,2021,Research on Methods to Improve Glycemic Control Accuracy,7
+https://openalex.org/W4211026425,10.1109/icvisp54630.2021.00040,2021,The Study of Methods to Improve the Accuracy of Glycemic Control Based on Statistical Methods,7
+https://openalex.org/W4285226458,10.1063/5.0091069,2022,The study of methods to improve the accuracy of glycemic control based on statistical methods,7
+https://openalex.org/W7204893118,10.1109/tit.2026.3729871,2026,Covert Communication Against Multi-Stream Sequential Change-Point Detection,7

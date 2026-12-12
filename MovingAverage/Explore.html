@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>When an upper bound falls short · Hannan Shoukat</title>
+<style>
+:root{--ink:#152e44;--teal:#006958;--rust:#ac421d;--rule:#c6d5d7;--soft:#edf5f3}
+*{box-sizing:border-box}body{color:var(--ink);background:#f7f7f2;margin:0;font:16px/1.55 system-ui,sans-serif}
+main{width:min(960px,94%);margin:3vh auto;padding:clamp(16px,4vw,48px);background:white;box-shadow:0 12px 60px #152e4412}
+h1,h2,p{margin:.38em 0}h1,h2{font:normal clamp(32px,5.7vw,56px)/1.05 Georgia,serif;letter-spacing:-.035em}h2{font-size:26px}a{color:var(--teal)}
+header,footer{display:flex;justify-content:space-between;flex-wrap:wrap;align-items:center;font-size:13px;gap:8px}
+header{padding-bottom:12px;border-bottom:2px solid var(--teal)}footer{margin-top:28px;border-top:1px solid var(--rule);padding-top:15px}
+b.key,header b{font:bold 12px system-ui;letter-spacing:.12em;color:var(--teal)}nav{display:flex;flex-wrap:wrap;gap:6px;margin:23px 0}
+button,input,select{font:inherit;accent-color:var(--teal)}button{color:var(--ink);border:1px solid var(--rule);background:white;padding:8px 13px;border-radius:4px;cursor:pointer}
+button[aria-pressed=true]{color:white;background:var(--ink);border-color:var(--ink)}button:hover{border-color:var(--ink)}
+#panel{border:1px solid var(--rule);padding:clamp(12px,3vw,28px)}
+#describe,#params,small{display:block;color:#455f70;font-size:14px}
+.control{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:16px}
+label{font-size:14px;font-weight:600}input{width:100%}output{float:right;font-variant-numeric:tabular-nums}
+#table{margin:28px 0 40px;position:relative}
+.line{display:grid;grid-template-columns:155px 1fr 90px;align-items:center;gap:12px;margin:16px 0}
+.line>div{background:#f2f4f5;height:16px;position:relative}
+.line i{position:absolute;height:100%;background:currentColor;left:0}
+.line em{position:absolute;top:-12px;bottom:-12px;border-left:2px dashed #57636a}
+.line strong{font-variant-numeric:tabular-nums;text-align:right;font-size:20px}
+.line span{font-size:14px;font-weight:600}
+#bar0{color:var(--rust)}#bar2{color:var(--teal)}
+#legend{margin-top:-22px;font-size:13px}#verdict{background:var(--soft);padding:17px;margin:17px 0 5px;border-left:3px solid var(--teal)}
+details{margin-top:20px}summary{cursor:pointer;font-weight:600}#math{font-family:Georgia,serif;font-size:17px}
+@media(max-width:600px){.control{grid-template-columns:1fr;gap:8px}.line{grid-template-columns:1fr 80px;gap:4px}.line>div{grid-row:2;grid-column:1/3}.line em{top:-3px;bottom:-3px}.line strong{font-size:18px}}
+</style>
+<main>
+<header><b>QUALITY MANAGEMENT &nbsp; / &nbsp; INTERACTIVE NOTE</b><a href="Boundary.pdf">Read the paper ↗</a></header>
+<h1>When an upper bound falls short</h1>
+<p>Choose an alarm rule. See how the proposed bound, the actual mean wait and a proven upper bound compare with the same target.</p>
+<nav aria-label="Worked examples">
+<button type="button" aria-pressed="true">70-window test</button><button type="button">Two tosses</button><button type="button">Three tosses</button><button type="button">All readings matter</button><button type="button">Longer runs</button>
+</nav>
+<section id="panel">
+<b class="key" id="label"></b><h2 id="topic"></h2><p id="describe"></p>
+<div class="control">
+<label id="mcontrol">Required run of ones <output id="mText"></output><input id="m" type="range" min="2" max="500" value="100"></label>
+<label>Maximum mean wait <output id="targetText"></output><input id="target" type="range" min="1" max="100" step=".1" value="70"></label>
+</div>
+<div id="table">
+<div id="bar0" class="line"><span>Proposed bound</span><div><i></i><em></em></div><strong></strong></div>
+<div id="bar1" class="line"><span>Exact model mean</span><div><i></i><em></em></div><strong></strong></div>
+<div id="bar2" class="line"><span>Classical bound</span><div><i></i><em></em></div><strong></strong></div>
+</div>
+<div id="legend"></div>
+<div id="verdict" aria-live="polite"></div>
+<p id="params"></p>
+</section>
+<details><summary>What is the chart actually counting?</summary>
+<p>One check of a complete window counts as one unit. Add the span minus one to convert the mean to the expected number of readings from a fresh start. The decision compares a mean with a target. It says nothing about a deadline for each individual alarm.</p>
+<p>The pair chart signals when both tosses are heads. In the triple chart, an oldest-first weight vector of (1, 2, 2) with limit 3 signals only when the last two tosses are heads. Both have the same mean wait in windows, even though the proposed formula uses different amounts of history.</p>
+<p>For the longer examples the span is m + 1. Independently at each time, the reading is a large value with probability 1 − s. Otherwise it is 1 with probability r or 0 with probability 1 − r. A window signals on any large value or on m recent ones. The paper gives explicit weights and a continuous version.</p>
+<p id="math">If p(j) is the chance of passing the first j windows and h is the span minus one, the classical upper bound is U = p(h) / [p(h) − p(h+1)]. The proposed expression is the sum of p(0) through p(h−1), plus p(h) U. The mean here is evaluated by the formula on page 4. Results are rounded for display.</p>
+</details>
+<footer><span>Hannan Shoukat · Research direction<br>OpenAI Codex · Mathematics and implementation</span><span>Constructed examples · Unrefereed<br><a href="https://doi.org/10.1515/EQC.2004.23">Original conjectures, 2004 ↗</a></span></footer>
+</main>
+<script>
+function model(m,r,s,pair=false) {
+  if (pair) return [5.5,5,6];
+  const u=r**m, a=(1-r)*u;
+  const p=n=>s**(m+n)*(1-u-(n-1)*a);
+  let b=1,g=0;
+  for (let j=1;j<m;j++){b+=p(j); g+=s**(j+1)}
+  const U=p(m)/(p(m)-p(m+1));
+  const G=(1-u*s-a*g)/(1-s+a*s**(m+1));
+  return [b+p(m)*U,1+s**m*(G-1),U];
+}
+const el=id=>document.getElementById(id);
+let active=0;
+const sets=[
+[100,70,95,'A hypothetical quality screen','Signal if any reading is extreme or if the latest 100 labels are all 1. The paper shows how to do this using 101 strictly ordered weights and continuous inputs.'],
+[2,4.9,7,'Two heads in a row','Check each adjacent pair of fair tosses. An upper bound may exceed the target even when the exact mean is close. Try the triple next.'],
+[2,4.9,7,'The same alarm, one extra toss','Begin checking one toss later. The oldest toss in each triple has weight 1 and the next two have weight 2. Only the last two determine whether the sum exceeds 3.'],
+[2,1.488,2.5,'The oldest reading can change the result','The labels 0, 1 and 4 are equally likely. The weights are 1, 2 and 2. Signal above 3.5. Even the oldest reading can now cause an alarm.'],
+[50,36,450,'Change the run length','The chart signals on m recent ones. The chance of a 1 is set to 1 − 1/m, so the input distribution changes with the slider too.']
+];
+function draw() {
+ const m=+el('m').value,t=+el('target').value;
+ const r=1-1/m,s=active===0 ? 0.9999 : active===3 ? 2/3 : 1;
+ const span=active===1?2:m+1,vals=model(m,r,s,active===1);
+ const [B,mu,U]=vals, max=Math.max(t,...vals)*1.08;
+ el('mText').textContent=m; el('targetText').textContent=t.toFixed(active===3?3:1);
+ el('label').textContent=span+' READINGS PER WINDOW';
+ el('topic').textContent=sets[active][3];el('describe').textContent=sets[active][4];
+ vals.forEach((v,i)=>{
+ const row=el('bar'+i);row.querySelector('strong').textContent=v.toFixed(active===3?5:3);
+ row.querySelector('i').style.width=100*v/max+'%';row.querySelector('em').style.left=100*t/max+'%';
+ });
+ el('legend').textContent='Scale starts at zero. Dashed line = target of '+t+' windows.';
+ const show=(B<=t && mu>t)?'The proposed bound would clear this target, but the true mean misses it.':(mu<=t?'The exact mean meets the target.':'The exact mean exceeds the target.');
+ el('verdict').textContent=show+' '+(U<=t?'The classical bound certifies compliance.':'The classical upper bound alone cannot decide.')+' The proposed value is '+Math.abs((B/mu-1)*100).toFixed(2)+'% '+(B<mu?'below':'above')+' the mean.';
+ el('params').textContent='Conditional chance of a 1 = '+r.toFixed(5)+'. Chance of an extreme reading = '+(1-s).toFixed(5)+'. Expected readings from startup = '+(mu+span-1).toFixed(3)+'.';
+}
+function choose(i) {
+ active=i;
+ document.querySelectorAll('nav button').forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)));
+ el('mcontrol').hidden=i!==4;
+ el('m').value=sets[i][0];el('target').step=i===3?'.001':'.1';
+ el('target').max=sets[i][2];el('target').value=sets[i][1];draw()
+}
+document.querySelectorAll('nav button').forEach((b,j)=>b.addEventListener('click',()=>choose(j)));
+el('m').addEventListener('input',draw);el('target').addEventListener('input',draw);choose(0);
+</script>
+</html>
