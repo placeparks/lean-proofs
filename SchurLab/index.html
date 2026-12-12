@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f7f6f0">
+<title>SchurLab · The search for 539 — Hannan Shoukat</title>
+<meta name="description" content="Explore a six-color Schur partition. Reproduce 538, search for 539 in parallel in your browser, and export checkable Lean 4 source.">
+<link rel="canonical" href="https://hannanshoukat.com/schur">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%2316332c'/%3E%3Cpath fill='%23a9ebc8' d='M7 8h11v11H7zm15 13h11v11H22z'/%3E%3Ccircle cx='27.5' cy='13.5' r='5.5' fill='%23ff996f'/%3E%3Ccircle cx='12.5' cy='26.5' r='5.5' fill='%23ffda6d'/%3E%3C/svg%3E">
+<style>/*STYLES*/</style>
+</head>
+<body>
+<svg class="icons" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 15V3m-5 5 5-5 5 5M4 14v6h16v-6"/></symbol>
+<symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></symbol>
+<symbol id="i-play" viewBox="0 0 24 24"><path d="M6 4v16l14-8Z" fill="currentColor"/></symbol>
+<symbol id="i-stop" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" fill="currentColor" rx="1"/></symbol>
+<symbol id="i-undo" viewBox="0 0 24 24"><path d="m9 5-6 6 6 6M3 11h11a6 6 0 0 1 6 6v2"/></symbol>
+<symbol id="i-reset" viewBox="0 0 24 24"><path d="M3 4v6h6M3 10a9 9 0 1 1 2.5 9"/></symbol>
+<symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/><path d="M8 4v4m8 2v4m-6 2v4" stroke-width="3.8"/></symbol>
+<symbol id="i-next" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+<symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9v.6"/></symbol>
+<symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+<symbol id="i-share" viewBox="0 0 24 24"><path d="M9 15l6-6m-7 2-2 1a5 5 0 0 0 7 7l2-2m1-4 2-1a5 5 0 0 0-7-7L9 7"/></symbol>
+</svg>
+<header><div class="frame bar">
+ <a class="brand" href="#lab" aria-label="SchurLab workbench"><svg viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#173830"/><path fill="#a9ebc8" d="M7 7h10v10H7zm12 12h10v10H19z"/><circle cx="24" cy="12" r="5" fill="#ff996f"/><circle cx="12" cy="24" r="5" fill="#ffda6d"/></svg>SchurLab</a>
+ <nav aria-label="SchurLab"><button id="guide"><svg><use href="#i-info"/></svg>How it works</button><a href="#notes">Research notes</a><a class="by" href="/">Hannan Shoukat ↗</a></nav>
+</div></header>
+<main id="lab" class="frame">
+ <div class="intro">
+   <div><div class="eyebrow">Sixth Schur number <span>/</span> Open search</div>
+    <h1>Six colors. <em>One more number.</em></h1>
+    <p>Color 1 to 539 so that no <strong>x + y = z</strong> is all one color. Equal addends count.</p>
+   </div>
+   <div class="tools"><button id="import"><svg><use href="#i-upload"/></svg>Import</button><button id="export"><svg><use href="#i-download"/></svg>Export</button><button class="icon" id="share" title="Copy a link to this coloring" aria-label="Copy a link to this coloring"><svg><use href="#i-share"/></svg></button></div>
+ </div>
+ <noscript>This workbench needs JavaScript. The linked research and Lean sources remain available below.</noscript>
+ <div class="workspace">
+ <div class="panel board">
+   <div class="row boardTop">
+    <div class="switch" role="group" aria-label="Choose coloring"><button id="goal" aria-pressed="true">539 <span>Search</span></button><button id="ref" aria-pressed="false">538 <span>Reference</span></button></div>
+    <div class="tools compact">
+     <select id="filter" aria-label="Highlight cells"><option value="all">All cells</option><option value="bad">Conflicts</option><option value="diff">Changes</option><option value="codes">Color IDs</option></select>
+     <button class="icon" id="undo" aria-label="Undo" title="Undo"><svg><use href="#i-undo"/></svg></button>
+     <button class="icon" id="redo" aria-label="Redo" title="Redo"><svg class="flip"><use href="#i-undo"/></svg></button>
+     <button class="icon" id="reset" aria-label="Reset to starting coloring" title="Reset to starting coloring"><svg><use href="#i-reset"/></svg></button>
+    </div>
+   </div>
+   <div id="grid" role="group" aria-label="Number coloring. Arrow keys move between tiles. Press 1 to 6 to recolor." aria-describedby="help"></div>
+   <div id="counts" aria-label="Color class sizes"></div>
+   <div class="row legend" id="help"><span><b class="dot"></b> In a conflict</span><span><b class="ring"></b> Selected</span><span id="checkedPairs"></span></div>
+ </div>
+ <aside>
+  <section class="panel search" aria-label="Search controls">
+   <div class="row"><h2 id="runTitle">Search for 539</h2><span class="badge" id="badge">Ready</span></div>
+   <div class="metrics">
+    <div><span>Conflicts</span><strong id="score">–</strong></div>
+    <div><span id="bestLabel">Best seen</span><strong id="best">–</strong></div>
+    <div><span>Edits to 538</span><strong id="edits">–</strong></div>
+   </div>
+   <div id="live" hidden>
+    <div class="row"><span id="progressText"></span><span id="time"></span></div>
+    <progress max="1" value="0" aria-label="Search time" id="runtime"></progress>
+   </div>
+   <div id="action"><button id="run"><svg><use href="#i-play"/></svg><span>Run search</span></button><button id="options" class="icon" title="Search settings" aria-label="Search settings"><svg><use href="#i-sliders"/></svg></button></div>
+   <div class="row fine"><span id="status"></span><button class="plain" id="restore" hidden>Load best</button></div>
+   <div id="traces" hidden></div>
+  </section>
+  <section class="panel inspect">
+   <div class="row"><h2 id="inspectTitle">Conflict inspector</h2><div class="counter"><button class="icon" id="prev" aria-label="Previous conflict"><svg class="flip"><use href="#i-next"/></svg></button><span id="ordinal"></span><button class="icon" id="next" aria-label="Next conflict"><svg><use href="#i-next"/></svg></button></div></div>
+   <div id="equation"></div><p class="hint" id="why"></p>
+   <div class="edit">
+    <div class="row"><label for="jump" id="editLabel">Edit number</label><form id="jumpForm"><input id="jump" type="number" inputmode="numeric" min="1" max="539" required value="539"><button class="icon" aria-label="Select number"><svg><use href="#i-next"/></svg></button></form></div>
+    <div id="palette" role="group" aria-label="Choose a color to apply"></div>
+    <p class="hint" id="prediction">The number under each color is the total conflicts after that move.</p>
+   </div>
+  </section>
+  <div class="quick"><button id="sample" class="plain">Try a near miss ↗</button><button id="history" class="plain">Search history <span id="historyN"></span></button></div>
+ </aside>
+ </div>
+ <section id="notes">
+  <div class="row"><h2>Research notes</h2><a class="small" href="https://github.com/placeparks/lean-proofs/tree/main/SchurLab">View source ↗</a></div>
+  <div class="notebook">
+   <article><div class="eyebrow">01 / Reference</div>
+    <h3>Why start at 538?</h3>
+    <p>Adam McKenna found a six-coloring of 1 through 538 with zero conflicts. The lab checks all 72,361 unordered sums. The starting board adds 539 in color 3, the least costly single addition.</p>
+    <button id="verify" class="plain">Recheck 538 &amp; get Lean source →</button>
+   </article>
+   <article><div class="eyebrow">02 / Search limits</div>
+    <h3>How far must we move?</h3>
+    <p>Any solution must change at least <strong>51</strong> of McKenna’s first 538 entries. Our Lean proof counts disjoint groups of forced changes. A <a href="https://thecolony.ai/proving-ground/goals/schur-numbers/problems/schur_6_ge_539">separate research log</a> reports 65 using SAT certificates we haven’t replayed.</p>
+    <button id="bound" class="plain">Explore both Lean proofs →</button>
+   </article>
+   <article><div class="eyebrow">03 / Open question</div>
+    <h3>What would count?</h3>
+    <p>A valid coloring of all 539 numbers would establish <strong>S(6) ≥ 539</strong>. A failed search leaves the question open. Any zero-conflict candidate should be checked in Lean and independently reviewed before claiming a result.</p>
+    <a class="plain" href="https://thecolony.ai/proving-ground/goals/schur-numbers">See the open problem ↗</a>
+   </article>
+  </div>
+ </section>
+</main>
+<footer class="frame">
+ <div>SchurLab by <a href="/">Hannan Shoukat</a> · Developed with OpenAI Codex<br>Searches run on your device. Your colorings stay in this browser unless you share them.</div>
+ <div>Reference digits from <a href="https://doi.org/10.5281/zenodo.23937655">Adam McKenna, Figure 1</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a><br>Digits joined into one string. Extended and edited boards are modifications.</div>
+</footer>
+<div id="notify" role="status" aria-live="polite" hidden></div>
+<dialog id="popup" aria-labelledby="dt"><div class="row dh"><h2 id="dt"></h2><button class="icon" id="close" aria-label="Close"><svg><use href="#i-close"/></svg></button></div><div id="dc"></div></dialog>
+<script>
+'use strict';
+const LAB = /*DATA*/;
+</script>
+<script>/*CORE*/</script>
+<script>/*APP*/</script>
+</body>
+</html>

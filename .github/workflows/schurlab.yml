@@ -1,0 +1,48 @@
+name: SchurLab checks
+on:
+  push:
+    branches: [main]
+    paths: ['SchurLab/**', '.github/workflows/schurlab.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Check build, move costs, witness generation and reproducibility
+        run: |
+          set -euo pipefail
+          python3 -B SchurLab/build.py
+          python3 -B SchurLab/edit_bound.py
+          node --check SchurLab/app.js
+          node SchurLab/tests/check.test.cjs --export Schur538.lean
+          node SchurLab/tests/engine.test.cjs SchurLab/mckenna538.word --replay
+          node SchurLab/tests/near-bound.cjs
+          node - <<'JS'
+          const fs = require('node:fs')
+          const read = name => fs.readFileSync('SchurLab/' + name + '.word','utf8').trim()
+          fs.writeFileSync('run.json', JSON.stringify({
+            version:1, tool:'SchurLab', initial:read('mckenna538')+'3', word:read('near539'),
+            progress:[{mode:'restart',seed:42,steps:549642,best:2}]
+          }))
+          JS
+          node SchurLab/replay.cjs run.json
+      - name: Install Lean 4.19.0
+        working-directory: ${{ runner.temp }}
+        run: |
+          set -euo pipefail
+          curl -fsSL --retry 3 -o lean.tar.zst https://github.com/leanprover/lean4/releases/download/v4.19.0/lean-4.19.0-linux.tar.zst
+          tar --zstd -xf lean.tar.zst
+          echo "$RUNNER_TEMP/lean-4.19.0-linux/bin" >> "$GITHUB_PATH"
+      - name: Check the exported witness, template and both edit bounds
+        run: |
+          set -euo pipefail
+          for proof in Schur538.lean SchurLab/Lean/{Schur,Distance,Stronger}.lean
+          do
+            lean -DwarningAsError=true "$proof"
+          done

@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hannan Shoukat · Technology and mathematics</title>
+<meta name="description" content="Hannan Shoukat oversees technology at TCGPlaytest and studies discrete mathematics and number theory. Explore SchurLab, research papers and Lean proofs.">
+<meta name="theme-color" content="#f7f5ef">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23182926'/%3E%3Cpath d='M17 14v36M47 14v36M17 32h30' stroke='%23f9f6ed' stroke-width='7'/%3E%3Ccircle cx='32' cy='32' r='5' fill='%23ff8e59'/%3E%3C/svg%3E">
+<style>
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+:root{--paper:#f7f5ef;--ink:#182926;--muted:#535e57;--rule:#c9cfc4;--red:#a13818;--mint:#bde1c5;--orange:#ff986a;--serif:Georgia,'Times New Roman',serif}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 'Segoe UI',Arial,sans-serif}
+main,header,footer{width:min(1160px,89%);margin:auto}
+a{color:inherit;text-underline-offset:.21em;text-decoration-thickness:1px}
+a:hover{color:var(--red)}
+button,a{touch-action:manipulation}
+:focus-visible{outline:3px solid #db7433;outline-offset:5px}
+header,nav,.row,.links,.logo,footer{display:flex;align-items:center;justify-content:space-between;gap:1rem}
+header{padding:23px 0;border-bottom:1px solid var(--rule)}
+.logo{font:700 19px var(--serif);text-decoration:none;letter-spacing:-.04em;gap:.65rem}
+.logo svg{width:36px;height:36px}
+nav{gap:clamp(14px,3vw,38px);font-size:15px}
+nav a,.links a,.paper h3 a{text-decoration:none}nav a:hover,.links a:hover,.paper h3 a:hover{text-decoration:underline}
+.hero{display:grid;grid-template-columns:1.05fr 1fr;align-items:center;gap:6%;padding:clamp(58px,7vw,102px) 0}
+h1,h2,h3,p,figure{margin:0}
+h1,h2,h3{font-family:var(--serif);font-weight:400;text-wrap:balance}
+h1{font-size:clamp(80px,8.5vw,120px);line-height:.88;letter-spacing:-.064em;margin:26px 0 32px}
+h1 span{color:var(--red)}
+.label,.tiny,figcaption,.num{font:12px/1.5 'Consolas','Courier New',monospace;letter-spacing:.075em;text-transform:uppercase}
+.label{color:var(--muted);display:flex;align-items:center;gap:.65rem}
+.label:before{content:'';width:8px;height:8px;background:var(--red);border-radius:50%}
+.lead{max-width:480px;line-height:1.47;font-size:clamp(20px,1.7vw,25px);letter-spacing:-.026em}
+.links{justify-content:flex-start;font-size:15px;gap:24px;flex-wrap:wrap;margin-top:32px;font-weight:600}
+.links .contact{background:var(--ink);color:white;padding:12px 20px;border-radius:6px}
+.contact:hover{background:var(--red)}
+.experiment{background:var(--ink);color:#fffaf0;border-radius:15px;padding:clamp(22px,3vw,39px);box-shadow:0 8px 0 #dfe3d8}
+.experiment figcaption{display:flex;justify-content:space-between;color:var(--mint);gap:9px}
+.experiment h2{font-size:clamp(29px,2.9vw,42px);letter-spacing:-.035em;line-height:1.1;margin:17px 0 10px}
+.experiment p{color:#d6e0d9;font-size:15px;line-height:1.5}
+.board{display:grid;gap:9px;padding:26px 0}
+.group{display:grid;grid-template-columns:18px repeat(7,1fr);align-items:center;gap:clamp(3px,.6vw,8px);font:15px 'Consolas',monospace}
+.group b{font-weight:400}
+.group span{display:grid;place-items:center;aspect-ratio:1;border-radius:5px;background:#31443e;color:#fff9ea;border:1px solid #52635b}
+.group .placed{background:var(--mint);color:var(--ink);border-color:transparent}
+.group .pivot{background:var(--orange);color:#271b13;font-weight:bold;border-color:transparent}
+.controls{display:flex;align-items:center;justify-content:space-between;border-top:1px solid #4d6056;padding-top:19px;gap:12px}
+.switch{display:flex;gap:2px;border:1px solid #64776d;border-radius:7px;padding:3px}
+button{background:transparent;color:#fffaf0;font:600 15px/1 'Segoe UI',Arial,sans-serif;border:0;padding:12px 19px;border-radius:4px;cursor:pointer}
+button[aria-pressed=true]{color:var(--ink);background:#fffaf0}
+button:hover:not([aria-pressed=true]){background:#384d45}
+#outcome{margin-top:16px;color:#fffaf0;min-height:3em}
+.experiment a{display:inline-block;font-size:14px;color:var(--mint);margin-top:9px}
+.experiment a:hover{color:white}
+.section{display:grid;grid-template-columns:1fr 2.1fr;gap:6%;border-top:1px solid var(--ink);padding:48px 0 66px}
+.section h2{font-size:clamp(36px,4.1vw,56px);letter-spacing:-.055em;line-height:1.04}
+.section h3{font-size:clamp(24px,2.35vw,32px);line-height:1.15;letter-spacing:-.035em}
+.section p{max-width:65ch;margin-top:12px;color:var(--muted)}
+.section a{font-weight:500}
+.work p:first-of-type{margin-top:0;font-size:20px;color:var(--ink)}
+.education{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin-top:29px}
+.education div{padding-top:13px;border-top:1px solid var(--rule)}
+.education b,.education span{display:block}
+.education b{font-weight:600;font-size:16px}
+.education span{font-size:14px;color:var(--muted)}
+.paper{display:grid;grid-template-columns:30px 1fr;gap:14px;padding:27px 0;border-top:1px solid var(--rule)}
+.paper:first-child{border:0;padding-top:0}
+.num{color:var(--red);padding-top:6px}
+.paper .links{font-size:14px;margin:13px 0 0;gap:18px}
+.paper .links a{text-decoration:underline}
+.section .disclosure,.section .caption{font-size:14px}
+.section .disclosure{border-top:1px solid var(--rule);margin:0;padding-top:18px}
+footer{padding:28px 0 48px;border-top:1px solid var(--ink);flex-wrap:wrap}
+footer .links{margin:0}
+footer>a{font-family:var(--serif);font-size:clamp(21px,3vw,33px);letter-spacing:-.035em}
+@media(max-width:900px){
+ .hero{grid-template-columns:1fr;gap:40px}.hero h1{font-size:clamp(61px,10vw,91px)}.hero br{display:none}
+ .lead{max-width:620px}.experiment{max-width:640px}.group{grid-template-columns:20px repeat(7,minmax(0,52px));gap:8px}
+ .section{grid-template-columns:1fr;gap:31px;padding:38px 0 46px}.section p{max-width:none}
+}
+@media(max-width:540px){
+ header{padding:18px 0}.logo span{display:none}nav{gap:18px;font-size:14px}.hero{padding:41px 0}.hero h1{font-size:clamp(66px,16vw,82px);margin:20px 0 24px}.hero br{display:initial}
+ .group{gap:4px;grid-template-columns:15px repeat(7,minmax(0,1fr));font-size:13px}.controls{flex-wrap:wrap}.tiny,figcaption{font-size:10px}
+ .experiment{padding:20px 17px}.board{padding:21px 0}.experiment p{font-size:14px}button{padding:12px 16px}
+ .education{grid-template-columns:1fr;gap:16px}.links{gap:17px}.paper{gap:4px;grid-template-columns:26px 1fr}.paper .links{gap:14px}
+}
+</style>
+</head>
+<body>
+<header>
+  <a class="logo" href="#top" aria-label="Hannan Shoukat home">
+    <svg viewBox="0 0 38 38" aria-hidden="true"><rect x="1" y="1" width="36" height="36" rx="8" fill="#182926"/><path d="M11 9v20m16-20v20M11 19h16" stroke="#f7f5ef" stroke-width="3"/><circle cx="19" cy="19" r="3.1" fill="#ff986a"/></svg>
+    <span>Hannan Shoukat</span>
+  </a>
+  <nav aria-label="Main"><a href="#work">Work</a><a href="#papers">Research</a><a href="mailto:hannan@hannanshoukat.com">Contact ↗</a></nav>
+</header>
+<main id="top">
+  <section class="hero" aria-labelledby="name">
+    <div>
+      <div class="label">Lahore, Pakistan</div>
+      <h1 id="name">Hannan <br>Shoukat<span>.</span></h1>
+      <p class="lead">I oversee technology at <a href="https://www.tcgplaytest.com/">TCGPlaytest</a>. I also study problems in discrete mathematics and number theory, using Lean to check proofs.</p>
+      <div class="links"><a class="contact" href="#papers">Explore my research ↓</a><a href="/schur">Open SchurLab →</a></div>
+    </div>
+    <figure class="experiment" aria-labelledby="figtitle">
+      <figcaption><span>Try the construction</span><span>01 / Partitioning</span></figcaption>
+      <h2 id="figtitle">Where should item 13 go?</h2>
+      <p>Twelve items are split into three groups. Try placing the next one in A or C. Watch the gap between the largest and smallest group sizes.</p>
+      <div class="board" id="board" role="img" aria-label="Group A has 4 items, B has 3 and C has 6.">
+        <div class="group"><b>A</b><span>1</span><span>2</span><span class="placed">12</span><span class="pivot">13</span></div>
+        <div class="group"><b>B</b><span>3</span><span>9</span><span>11</span></div>
+        <div class="group"><b>C</b><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>10</span></div>
+      </div>
+      <div class="controls" hidden id="choices"><span class="tiny">Give item 13 to</span>
+        <div class="switch" role="group" aria-label="Choose a group for item 13"><button type="button" aria-pressed="true" data-place="A">A</button><button type="button" aria-pressed="false" data-place="C">C</button></div>
+      </div>
+      <p aria-live="polite" id="outcome">A gives counts of 4, 3 and 6. The gap stays at 3. Giving item 14 to B brings it down to 2.</p>
+      <a href="https://github.com/placeparks/lean-proofs/blob/main/ThreeWayAAB.md">Why a gap of three is optimal for this start ↗</a>
+      <noscript><p>Putting item 13 in C instead gives counts of 3, 3 and 7, a gap of 4.</p></noscript>
+    </figure>
+  </section>
+  <section class="section" id="work">
+    <h2>Work &amp; training</h2>
+    <div class="work">
+      <p>At <a href="https://www.tcgplaytest.com/">TCGPlaytest</a>, I’m responsible for the technology behind a custom trading card printing service.</p>
+      <p>I studied oil and gas engineering before pursuing a master’s in Total Quality Management. My work has taken me through infrastructure supply chains, healthcare and software quality assurance.</p>
+      <div class="education">
+        <div><b>Master’s in Total Quality Management</b><span>University of the Punjab</span></div>
+        <div><b>Oil and gas engineering</b><span>University of Engineering and Technology, Lahore</span></div>
+      </div>
+    </div>
+  </section>
+  <section class="section" id="papers">
+    <div><h2>Research</h2><p class="caption">Preprints and notes · 2026<br>Independent researcher</p><p class="caption"><a href="https://orcid.org/0009-0007-8885-691X">My ORCID record ↗</a></p></div>
+    <div>
+      <article class="paper"><span class="num">01</span><div>
+        <h3><a href="https://placeparks.github.io/lean-proofs/three-way.html">The Smallest Dominated Non-ANN Three-Way Partition Has 11 Items</a></h3>
+        <p>Can one way of splitting ordered weights into three groups always match or improve another? Under the paper’s reversal condition, eleven items are necessary and sufficient. I proved a midpoint constraint and proposed the item 13 move above.</p>
+        <div class="links"><a href="https://doi.org/10.5281/zenodo.25132088">Paper · v5</a><a href="https://github.com/placeparks/lean-proofs/blob/main/ThreeWay.md">Lean proof guide</a><a href="https://github.com/placeparks/lean-proofs/issues/2">Review thread</a></div>
+      </div></article>
+      <article class="paper"><span class="num">02</span><div>
+        <h3><a href="https://placeparks.github.io/lean-proofs/collatz-density.html">An exponent of 360 for localized Collatz density</a></h3>
+        <p>A diagonal construction gives a lower bound on the number of odd starts reaching 1 within two time limits. Lean checks the result. Rahil Banthia’s stronger exponent-32 bound also implies this count.</p>
+        <div class="links"><a href="https://doi.org/10.6084/m9.figshare.35306224">Paper · v2</a><a href="https://github.com/placeparks/lean-proofs/blob/main/Routing/Verification.md">Verification</a><a href="https://github.com/placeparks/lean-proofs/issues/3">Review thread</a></div>
+      </div></article>
+      <article class="paper"><span class="num">03</span><div>
+        <h3><a href="https://placeparks.github.io/lean-proofs/collatz-deadlines.html">Pointwise bounds for Collatz deadline losses</a></h3>
+        <p>How often does a parent orbit reach 1 by a deadline while its odd child misses the next one? The proposed estimates rely on three external results. Lean checks the finite steps.</p>
+        <div class="links"><a href="https://doi.org/10.6084/m9.figshare.35306227">Paper · v2</a><a href="https://github.com/placeparks/lean-proofs/issues/1">Review thread</a></div>
+      </div></article>
+      <article class="paper"><span class="num">04</span><div>
+        <h3><a href="https://placeparks.github.io/lean-proofs/research-notes.html">Odd runs, digit maps and prime signatures</a></h3>
+        <p>Six short notes on how arithmetic information can constrain a long sequence, from runs of odd inputs to progressions with fixed prime exponents.</p>
+        <div class="links"><a href="https://doi.org/10.6084/m9.figshare.35306230">Notes · v1</a><a href="https://placeparks.github.io/lean-proofs/research-notes.html">Proofs and sources</a></div>
+      </div></article>
+      <p class="disclosure">These works are unrefereed. I directed the research. OpenAI Codex developed arguments, wrote manuscripts and verification code, and ran checks. Each paper describes the contributions in detail. The Collatz conjecture remains open.</p>
+    </div>
+  </section>
+</main>
+<footer><a href="mailto:hannan@hannanshoukat.com">hannan@hannanshoukat.com</a><div class="links"><a href="https://www.tcgplaytest.com/">TCGPlaytest ↗</a><a href="https://github.com/placeparks/lean-proofs">Proofs on GitHub ↗</a><a href="https://placeparks.github.io/lean-proofs/">Paper archive ↗</a></div></footer>
+<script>
+const board=document.getElementById('board')
+const choices=document.getElementById('choices')
+const rows=Array.from(board.children)
+const pivot=board.querySelector('.pivot')
+function placeItem(letter){
+  rows[letter==='A'?0:2].append(pivot)
+  for(const b of choices.querySelectorAll('button')) b.setAttribute('aria-pressed',String(b.dataset.place===letter))
+  const counts=rows.map(row=>row.children.length-1)
+  const gap=Math.max(...counts)-Math.min(...counts)
+  const nextGap=Math.max(counts[0],counts[1]+1,counts[2])-Math.min(counts[0],counts[1]+1,counts[2])
+  board.setAttribute('aria-label','Group sizes A, B and C are '+counts.join(', ')+'. Item 13 is in '+letter+'.')
+  const prefix=letter+' gives counts of '+counts[0]+', '+counts[1]+' and '+counts[2]+'. The gap '
+  document.getElementById('outcome').textContent=prefix+(letter==='A'?'stays at ':'rises to ')+gap+'. Giving item 14 to B '+(nextGap===gap?'leaves it at ':'brings it down to ')+nextGap+'.'
+}
+for(const button of choices.querySelectorAll('button')) button.addEventListener('click',()=>placeItem(button.dataset.place))
+choices.hidden=false
+placeItem('A')
+</script>
+</body>
+</html>
