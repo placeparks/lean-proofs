@@ -10,8 +10,8 @@ the sum of absolute errors is at most 1/4, each label is nonnegative
 and every weight belongs to [1 - 1/A, 1 + 1/A]. The weighted sum lies
 between (1 - 1/A)s - (1 + 1/A)/4 and (1 + 1/A)(s + 1/4). We prove the
 integer inequalities that put these endpoints on the required sides
-of k + 3/2 after multiplying by 4A. The real-valued comparison giving
-the initial envelope and its probabilistic interpretation are in prose.
+of k + 3/2 after multiplying by 4A. RealWeights.lean proves the
+real-valued comparison. Product.lean supplies the probability model.
 -/
 
 namespace EqualMargins

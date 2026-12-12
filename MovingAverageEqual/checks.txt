@@ -12,6 +12,7 @@ Span 4 first crossover 16 guaranteed by 18
 Span 5 first crossover 22 guaranteed by 26
 Span 10 first crossover 58 guaranteed by 66
 Span 102 first crossover 754 guaranteed by 802
+
 Lean (version 4.19.0, x86_64-w64-windows-gnu, commit 6caaee842e94, Release)
 Checking Process.lean
 Checking Windows.lean
@@ -86,4 +87,72 @@ Checking Injection.lean
 'EqualGaps.prefix_ban' depends on axioms: [propext, Quot.sound]
 'EqualGaps.injective' depends on axioms: [propext, Quot.sound]
 'EqualGaps.all_forced' depends on axioms: [propext]
-Passed 17 Lean modules and 56 axiom reports.
+Checking Memory.lean
+'EqualProcess.start_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EqualProcess.memory_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking RealWeights.lean
+Checking Evolution.lean
+Checking Forget.lean
+Checking Split.lean
+Checking Comparison.lean
+Checking Constants.lean
+Checking Good.lean
+'EqualSmooth.run_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EqualSmooth.good_short' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EqualSmooth.good_ref' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EqualSmooth.good_long' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Reversal.lean
+'EqualSmooth.reversed_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking RealTail.lean
+'EqualLimit.finite_wait_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EqualLimit.finite_wait' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EqualLimit.mass_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EqualLimit.moment_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EqualLimit.mean_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking RealMean.lean
+'EqualSmooth.real_reversals' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EqualSmooth.Reverses.strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking RealPairs.lean
+'EqualRealPairs.p_eq_run' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EqualRealPairs.p_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EqualRealPairs.conditional_ceiling' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EqualRealPairs.p_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EqualRealPairs.ratio_ceiling' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EqualRealPairs.mean_ceiling' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EqualRealPairs.both' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EqualRealPairs.alarm_ceiling' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Noise.lean
+Checking NoiseLaw.lean
+Checking GaussianChart.lean
+'EqualSmooth.budget_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EqualSmooth.gaussian_reversals' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EqualSmooth.analytic_counterexamples' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EqualSmooth.equal_weight_gaussian' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Uniform.lean
+'EqualBounded.uniform_control' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EqualBounded.uniform_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EqualBounded.same_as_discrete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EqualBounded.perturb_noAtoms' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Coordinates.lean
+'EqualSmooth.normalized_weights' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EqualSmooth.normalized_pass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EqualSmooth.coordinate_effect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EqualSmooth.coordinate_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Pivotal.lean
+'EqualSmooth.rectangle_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EqualSmooth.pivotal' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Product.lean
+'EqualProduct.survives_iff_windows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EqualProduct.survival_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EqualProduct.box_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EqualRealPairs.measurable_passPairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EqualRealPairs.p_eq_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Alarm.lean
+'EqualProduct.alarm_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EqualProduct.alarm_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Boundary.lean
+'EqualSmooth.first_alarm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EqualSmooth.uniform_reversals' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EqualSmooth.two_ceiling' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EqualSmooth.boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed 38 Lean modules and 103 axiom reports.

@@ -14,6 +14,28 @@ Our [literature screen](Priority.md) found no earlier proof of the exact equal-w
 
 ## What Lean proves
 
+**The two inequalities hold at span two and both can fail at every larger span.** Start with [`EqualSmooth.boundary`](Boundary.lean). It uses finite product probabilities for independent readings. The preprint and archived release predate this formalization.
+
+| Span | Input and chart | Checked conclusion |
+|---|---|---|
+| $k=2$ | Any probability law on the real line, including atoms, and any sum limit with $0<p_1<1$ | Both ceilings hold. [RealPairs](RealPairs.lean) also proves the ratio ceiling whenever $p_1>0$ and the tail-sum ceiling whenever $p_2<p_1$. |
+| $k\ge3$ | One three-component Gaussian mixture for each span, with positive variance and a strictly positive real-analytic density | For **every** choice of fixed weights within $1/[8(k+1)]$ of one, every required later ratio exceeds the reference, and the finite mean waiting time exceeds the proposed ceiling. |
+| $k\ge3$ | The three discrete labels plus independent uniform noise on $[0,1/(4k)]$ | The resulting law is atomless. All survival probabilities agree with the discrete example. |
+
+Set $m=k-1$, let $p_n$ be the probability of passing the first $n$ complete windows, and write $D=\binom m2 10^{2-2m}$. For the Gaussian mixture, [RealMean](RealMean.lean) defines the conclusions in `Reverses`. For every $n\ge k$ the ratio $p_{n+1}/p_n$ exceeds $p_{m+1}/p_m$ by **more than $0.085D$**. The expected number of complete windows through the first alarm exceeds the proposed ceiling by **more than $0.085D\,p_{m+1}$**. All finite survival probabilities are positive. The alarm masses sum to one and their first moment converges.
+
+### How the real-valued proof works
+
+1. [Product](Product.lean) identifies both survival recursions with product measures on actual samples. [Alarm](Alarm.lean) proves that $p_n-p_{n+1}$ counts a first exceedance at window $n+1$. [RealTail](RealTail.lean) proves the tail-sum identity and the strict comparison for the mean.
+2. [RealWeights](RealWeights.lean) bounds changes in the window decision. [Coordinates](Coordinates.lean) verifies the normalized chart. [Pivotal](Pivotal.lean) proves that changing any chosen reading can switch a pass to a failure on a set of positive probability.
+3. [Memory](Memory.lean), [Constants](Constants.lean) and [Good](Good.lean) turn discrete counts into bounds after a run of small errors. [Uniform](Uniform.lean) treats bounded noise. [Noise](Noise.lean) and [NoiseLaw](NoiseLaw.lean) establish the Gaussian mixture, its density, the tail estimate and the integral comparisons.
+4. [Evolution](Evolution.lean) integrates one new draw at a time. [Forget](Forget.lean) and [Split](Split.lean) bound the effect of cutting the history at one reading. [Comparison](Comparison.lean) replaces at most $4m+1$ recent draws by draws restricted to small errors. This limits the loss independently of the total history length. [Reversal](Reversal.lean) transfers the gap to the noisy chart.
+5. [GaussianChart](GaussianChart.lean) supplies an explicit variance budget and proves that a positive variance satisfying it exists. It works for all the weights at that span, including the ordinary average. [Boundary](Boundary.lean) puts the two sides of the result together.
+
+The formal proof uses a recurrence for the discrete counts and a direct comparison of integrals for the noise estimate. These arguments replace parts of the placement and association arguments in the PDF. The theorem checks the mathematical conclusions. Independent human review and historical priority remain open.
+
+### Stronger discrete estimates
+
 **For every integer span $k\ge3$, the same discrete example violates both equations at that span.** Draw independently from twenty equally likely faces. One reads 0, nine read 1 and ten read $k+1$. Signal on a sum greater than $k+3/2$. Start counting at the first complete window. Set $m=k-1$ and let $p_n$ be the probability of passing all of the first $n$ windows, with $p_0=1$.
 
 [Conclusion.lean](Conclusion.lean) contains `EqualProcess.equal_weight_counterexamples`. Its only hypothesis on the span is $3\le k$. Two quantitative conclusions extend the checks in the original PDF.
@@ -38,11 +60,19 @@ The cutoff is sufficient at every span. At span three, `preceding_fails` checks 
 
 The formal model counts finite face strings and encodes limits using rational inequalities. `MeanExceeds` checks that the first-alarm probabilities sum to one, the first-moment partial sums are nondecreasing and Cauchy, and all sufficiently late partial sums strictly exceed the proposed bound. A single such partial sum gives a positive lower bound on the excess thereafter.
 
-**Scope.** [Pairs.lean](Pairs.lean) proves the conditional ceiling and every finite survival-sum ceiling at span two for an arbitrary nonempty list of natural-number faces sampled uniformly with replacement. Repeated readings are allowed. The span-two proof for arbitrary real laws, the real weight and noise comparison, and the Gaussian conditioning argument remain written mathematics. The Lean model uses integer counts directly and has no dependency on a measure-theory library. No claim of independent human review or historical priority follows from these checks.
+[Pairs.lean](Pairs.lean) also gives a standalone span-two proof for a nonempty list of natural-number faces sampled uniformly with replacement. Repeated readings are allowed.
 
 ## Reproduce the checks
 
-Use Python 3.10+ and the Lean 4.19.0 executable from the [pinned toolchain](../lean-toolchain). From this directory run
+Use Python 3.10+ and Lean 4.19.0 from the [pinned toolchain](../lean-toolchain). For the full verification, run these commands from this directory with Lean and Lake on the path. The [Lake configuration](lakefile.toml) pins Mathlib to v4.19.0.
+
+```sh
+lake update
+lake exe cache get
+lake env python -B check_lean.py --mathlib
+```
+
+For the discrete proof alone, Lean's standard library suffices. The last two commands run independent exact arithmetic checks.
 
 ```sh
 python -B check_lean.py
@@ -52,7 +82,7 @@ python -B verify.py
 
 The [driver](check_lean.py) compiles the sources in dependency order into a fresh temporary directory with warnings treated as errors. It checks the reported axioms against `propext`, `Classical.choice` and `Quot.sound`. It accepts `--lean /path/to/lean`. The [recorded output](checks.txt) includes the Python tests and the full Lean log. The [archived release](https://github.com/placeparks/lean-proofs/tree/arl-equal-v1/MovingAverageEqual) retains the original, narrower checks described in the PDF.
 
-### Proof guide
+### Discrete proof guide
 
 | Question | Source and statement |
 |---|---|
