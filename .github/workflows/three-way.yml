@@ -2,7 +2,7 @@ name: Three-way partition checks
 on:
   push:
     branches: [main]
-    paths: ['partition_*.py', 'ThreeWay*', '.github/workflows/three-way.yml']
+    paths: ['partition_*.py', 'ThreeWay*', 'Grid/prefix_audit.py', 'Grid/PrefixAudit.md', '.github/workflows/three-way.yml']
   workflow_dispatch:
 permissions:
   contents: read
@@ -18,6 +18,8 @@ jobs:
         run: |
           python3 partition_inputs.py
           python3 partition_extensions.py
+      - name: Check the exclusion through ten items using at most two prefixes
+        run: python3 -B Grid/prefix_audit.py
       - name: Reproduce both searches
         run: |
           python3 - <<'PY'

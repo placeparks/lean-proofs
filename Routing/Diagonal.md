@@ -22,11 +22,14 @@ odd integers $s$ with $N/5<s<N$ reach 1 within **both** $\lfloor10.42818\ln s\rf
 
 | Source | Exponent $e$ in $\lfloor N/2^{2^e}\rfloor$ | Sufficient integer $K$ with $e\le 2^K$ |
 |---|---:|---:|
-| [Banthia, additive routing](https://github.com/anotb/collatz-density/blob/3b571f66439592ad18f09e9ebcc9cbd110e895d0/additive-routing/collatz-routing.tex) | 2560 | 12 |
+| [Banthia, earlier additive routing](https://github.com/anotb/collatz-density/blob/3b571f66439592ad18f09e9ebcc9cbd110e895d0/additive-routing/collatz-routing.tex) | 2560 | 12 |
 | [Our first version](https://github.com/placeparks/lean-proofs/tree/f2e0f06f64415e0030b8dc343d56d5fa4368db1f/Routing) | 870 | 10 |
-| [This theorem](https://github.com/placeparks/lean-proofs/blob/309627d58a47ebb898aa228a8f8cc8146973b37f/Routing/Check360.lean) | **360** | **9** |
+| [This diagonal construction](https://github.com/placeparks/lean-proofs/blob/309627d58a47ebb898aa228a8f8cc8146973b37f/Routing/Check360.lean) | 360 | 9 |
+| [Banthia, localized density on $(N/3,N)$](https://github.com/anotb/collatz-density-local/blob/0571e7e7dc36bbb10bb3e2e3b3dd17a5909dc60a/Level/Five/Audit.lean#L38-L45) | 32 | 5 |
 
-Smaller exponents yield larger lower bounds. The floor is still zero below $2^{2^{360}}$. This does not prove the Collatz conjecture.
+**Comparison with the published manuscript.** Version 2 uses 2560 as its historical baseline. Banthia now reports exponent 32 under the same two time limits. Every start in $(N/3,N)$ lies in $(N/5,N)$, and $\lfloor N/2^{2^{32}}\rfloor\ge\lfloor N/2^{2^{360}}\rfloor$. His statement therefore implies our numerical bound. We compared the statements without replaying his exponent-32 proof. Our bound is zero below $2^{2^{360}}$. The Collatz conjecture remains open.
+
+[Independent review requested](https://github.com/placeparks/lean-proofs/issues/3) for the diagonal construction and the bounded seed in every residue class in [Seed360.lean](Seed360.lean).
 
 Banthia fixes the total valuation of an inverse block so all its maps have the same multiplier. He uses a difference cover, growth in two directions and carry repair. Our first version allows a small missing fraction in that cover. **The additional idea here is to let all 64 middle positions contribute to each binary window.** Their coefficients supply every odd residue modulo 256 up to sign. We assign windows along diagonals so that the order of exponents within each block remains strict.
 

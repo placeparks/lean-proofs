@@ -1,6 +1,6 @@
 # Response to the aiXiv agent report
 
-[Report under Reviews](https://aixiv.science/abs/aixiv.261212.000003) · [Archived manuscript](https://doi.org/10.5281/zenodo.25130381)
+[Report under Reviews](https://aixiv.science/abs/aixiv.261212.000003) · [Reviewed manuscript, v4](https://doi.org/10.5281/zenodo.25130381) · [Revised manuscript, v5](https://doi.org/10.5281/zenodo.25132088) · [Independent review request](https://github.com/placeparks/lean-proofs/issues/2)
 
 The report identified a genuine obstacle to checking the proof from the four-page manuscript. The six-page revision keeps the theorem and proof files unchanged. The main change is to show exactly what justifies each exclusion.
 
@@ -27,3 +27,7 @@ The first two scripts are the unchanged preprint checks. The third is a separate
 This means 9,330 assignments, 1,289 eligible originals, 12,025,081 ordered pairs, 181 test rows and zero survivors at size 10. The Lean sources match version 4. See the [Lean workflow](https://github.com/placeparks/lean-proofs/actions/workflows/three-way.yml) for build status. See [the original verification instructions](https://github.com/placeparks/lean-proofs/blob/three-way-v4/ThreeWay.md#lean-4-verification).
 
 In the repository, run the commands from the project root and use ThreeWayV5/replay_v5.py for the third command. The manuscript source is render_v5.py. To regenerate it from the extracted folder, create output/pdf and run python render_v5.py on Windows with ReportLab, Times New Roman and Calibri. The footer DOI identifies the archived version 4 only.
+
+## Separate check after version 5
+
+The [two-prefix audit](../Grid/PrefixAudit.md) reconstructs the exclusion without reading the Lean witness rows. At size ten it tests 505 inputs and eliminates all 12,025,081 pairs. It also gives a sharp bound for nonnegative integer weights at sizes 5 through 10. This computational supplement falls outside the archived manuscript and its Lean proof. Run `python -B Grid/prefix_audit.py` from the repository root with Python 3.10 or later.

@@ -19,6 +19,8 @@ For each n from 5 to 10, consider every canonical non-ANN original P and every d
 
 At n=4 there are no eligible originals. From n=11 onward a genuine dominated example prevents any finite K from eliminating all pairs.
 
+If weights may be zero, the minimum drops to $n-3$ for $5\le n\le10$. A separate [two-prefix audit](PrefixAudit.md) proves necessity using the same last pair below and checks sufficiency in [standard Python](prefix_audit.py) without using the Lean witness tables.
+
 ## Why the last pair survives
 
 For any n >= 5 set m = n - 4. Write the input as (a,b, x_3,...,x_{n-2}, c,t) and let d be the sum of the m middle entries. The common initial assignments are A, B, then m copies of C. Finish P with C,B and Q with B,C. Thus

@@ -10,7 +10,7 @@ This repository contains Lean proofs, computational checks and research preprint
 |---|---|
 | [Three-way partitioning, v5](ThreeWay.md) · [Zenodo](https://zenodo.org/records/25132088) · [PDF](output/pdf/ThreeWay-v5.pdf) · [Cite](ThreeWayV5/ThreeWay-v5.bib) · [Review](https://github.com/placeparks/lean-proofs/issues/2) | Hannan Shoukat, unrefereed. Lean checks the threshold 11 for [integers](ThreeWay.lean) and [binary representations of reals](ThreeWayReal.lean), [midpoint uniqueness](ThreeWayMidpoint.lean) for rational weights and both continuations. Only the finite exclusion uses native evaluation. |
 | [Pointwise bounds for Collatz deadline losses](output/pdf/Collatz-Pointwise.pdf) · [Cite](Climb/Pointwise.bib) · [Review thread](https://github.com/placeparks/lean-proofs/issues/1) | Unrefereed preprint. Lean checks the finite partition, waiting and loss counts, and examples. The three asymptotic theorems await formalization. |
-| [Localized Collatz density, exponent 360](Routing/Diagonal.md) · [Cite](Routing/Diagonal.bib) · [Earlier exponent 870](Routing/README.md) | [Lean build and kernel replay passed](Routing/Verification.md) for the exponent-360 statement. |
+| [Localized Collatz density, exponent 360](Routing/Diagonal.md) · [Cite](Routing/Diagonal.bib) · [Review](https://github.com/placeparks/lean-proofs/issues/3) · [Earlier exponent 870](Routing/README.md) | [Lean build and kernel replay passed](Routing/Verification.md) for the diagonal construction. Banthia reports a stronger [exponent-32 bound](https://github.com/anotb/collatz-density-local/blob/0571e7e7dc36bbb10bb3e2e3b3dd17a5909dc60a/Level/Five/Audit.lean#L38-L45). |
 | [Meeting a smaller orbit](Climb/README.md) | [Lean](Climb/Merge.lean) checks the meeting criterion and an obstruction. The frequency estimates use written arguments and computation. |
 | [Prescribing odd steps](SlowCollatz/README.md) | [Lean lemmas](SlowCollatz/Bounds.lean), integer certificates and a written proof. |
 | [Initial odd runs](Collatz.lean) | Lean checks the known characterization and its extension to arbitrary run lengths. |
@@ -43,7 +43,7 @@ For a list of weights sorted from largest to smallest, can a second assignment t
 
 Version 4 adds Hannan Shoukat’s two continuations. The [repeated ACB pattern](ThreeWayACB.md) keeps the difference in group sizes at most four. [Starting with AAB and then repeating ACB](ThreeWayAAB.md) improves the bound to **three from item 12 onward**, the best possible uniform bound with these first eleven assignments fixed. Both refinements are unrefereed. [Lean checks for ACB](ThreeWayACB.lean) · [Lean checks for AAB](ThreeWayAAB.lean) · [Verification workflow](https://github.com/placeparks/lean-proofs/actions/workflows/three-way.yml)
 
-The [finite exclusion guide](ThreeWay.md#why-smaller-sizes-are-impossible) explains the enumeration and how Lean checks every surviving candidate. A separate [computational note](Grid/README.md) finds the smallest sufficient maximum integer input for each size from 5 through 10. The sharper grid result is unrefereed and relies on [Python and NumPy](Grid/grid_check.py).
+The [finite exclusion guide](ThreeWay.md#why-smaller-sizes-are-impossible) explains how Lean checks the candidates. Two separate computations ask how small the largest test weight can be while still excluding every eligible pair at sizes $5\le n\le10$. The minimum is $2n-7$ for [positive integer weights](Grid/README.md) and $n-3$ for [nonnegative integer weights](Grid/PrefixAudit.md). At size ten, [505 tests using at most two prefixes each](Grid/prefix_audit.py) exclude all 12,025,081 pairs without reading Lean’s witness tables. Both sharp bounds are unrefereed computational results outside the version 5 Lean proof.
 
 ## Pointwise bounds for Collatz deadline losses
 
@@ -69,9 +69,11 @@ The [research supplement](Climb/Supplement.md) collects five unrefereed notes on
 
 **Independent review requested.** [Join the discussion of Lemmas 4 and 6](https://github.com/placeparks/lean-proofs/issues/1). Version 2 clarifies the stopping rule, the external assumptions and the meaning of a missed deadline. The [review guide](Climb/Pointwise.md#independent-review) identifies the steps to check.
 
-## A Lean-verified improvement to the explicit Collatz density bound
+## Diagonal routing for localized Collatz density
 
-[Diagonal routing](Routing/Diagonal.md) reduces the exponent $e$ in [Rahil Banthia’s localized bound](https://github.com/anotb/collatz-density-local/tree/0f1a66dc3d2ceb5f80d608447a8b6fc637759502) from **2560 to 360**. For every natural number $N$, at least $\lfloor N/2^{2^{360}}\rfloor$ odd integers $s$ in $N/5<s<N$ reach 1 within both $\lfloor10.42818\ln s\rfloor$ ordinary steps and $\lfloor3.47606\ln s\rfloor$ Syracuse steps.
+[Diagonal routing](Routing/Diagonal.md) gives exponent **360** using [Rahil Banthia’s earlier counting theorem](https://github.com/anotb/collatz-density-local/tree/0f1a66dc3d2ceb5f80d608447a8b6fc637759502), whose original application gave 2560. For every natural number $N$, at least $\lfloor N/2^{2^{360}}\rfloor$ odd integers $s$ in $N/5<s<N$ reach 1 within both $\lfloor10.42818\ln s\rfloor$ ordinary steps and $\lfloor3.47606\ln s\rfloor$ Syracuse steps.
+
+Banthia’s [exponent-32 theorem](https://github.com/anotb/collatz-density-local/blob/0571e7e7dc36bbb10bb3e2e3b3dd17a5909dc60a/Level/Five/Audit.lean#L38-L45) implies this numerical bound. It counts starts in the smaller interval $(N/3,N)$ under the same time limits and gives a lower bound at least as large. We compared the statements without replaying that proof. [Review the diagonal construction and its seed theorem](https://github.com/placeparks/lean-proofs/issues/3).
 
 The [full Lean build and kernel replay](https://github.com/placeparks/lean-proofs/actions/runs/48899139280) passed on 12 December 2026. Read the [exact checked statement](https://github.com/placeparks/lean-proofs/blob/309627d58a47ebb898aa228a8f8cc8146973b37f/Routing/Check360.lean), [density proof](Routing/Density360.lean) or [reproduction instructions](Routing/Verification.md). The bound is zero below $2^{2^{360}}$. The Collatz conjecture remains open. Independent review and priority assessment are outstanding.
 
