@@ -29,6 +29,10 @@ The papers are unrefereed and carry [CC BY 4.0](https://creativecommons.org/lice
 
 ## Three-way partitioning
 
+**Version 5** · [Revised manuscript](output/pdf/ThreeWay-v5.pdf) · [Response to the aiXiv agent report and verification instructions](ThreeWayV5/README.md) · [Citation](ThreeWayV5/ThreeWay-v5.bib)
+
+The revision explains the finite exclusion, adds worked examples and separates the integer and encoded-real results. The proofs are unchanged. The DOI below identifies the archived fourth edition.
+
 **The Smallest Dominated Non-ANN Three-Way Partition Has 11 Items**
 
 Hannan Shoukat · Zenodo preprint, version 4 · 12 December 2026 · [DOI 10.5281/zenodo.25130381](https://doi.org/10.5281/zenodo.25130381) · [PDF license, CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · [Code for this version](https://github.com/placeparks/lean-proofs/tree/three-way-v4)

@@ -1,5 +1,9 @@
 # The smallest dominated non-ANN three-way partition has 11 items
 
+**Version 5** · [Revised manuscript](output/pdf/ThreeWay-v5.pdf) · [Response to the aiXiv agent report and verification instructions](ThreeWayV5/README.md) · [Citation](ThreeWayV5/ThreeWay-v5.bib)
+
+The revision explains the finite exclusion, adds worked examples and separates the integer and encoded-real results. The proofs are unchanged. The DOI below identifies the archived fourth edition.
+
 [Hannan Shoukat](https://orcid.org/0009-0007-8885-691X) · 12 December 2026 · Version 4 · [DOI 10.5281/zenodo.25130381](https://doi.org/10.5281/zenodo.25130381) · [PDF](output/pdf/ThreeWay.pdf) · [BibTeX](ThreeWay.bib) · [Code](https://github.com/placeparks/lean-proofs/tree/three-way-v4) · [Review thread](https://github.com/placeparks/lean-proofs/issues/2)
 
 Unrefereed preprint. Shoukat proved that the midpoint weight is forced and proposed two ways to extend the eleven-item example while controlling group sizes. OpenAI Codex found the original example and helped derive, write and formalize the proofs. [Contributions and scope](#contributions-and-scope) · [PDF license](https://creativecommons.org/licenses/by/4.0/)
