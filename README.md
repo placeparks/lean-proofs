@@ -8,7 +8,7 @@ This repository contains Lean proofs, computational checks and research preprint
 
 | Result | Verification status |
 |---|---|
-| [Three-way partitioning, v4](ThreeWay.md) · [Zenodo](https://zenodo.org/records/25130381) · [PDF](output/pdf/ThreeWay.pdf) · [Cite](ThreeWay.bib) · [Review](https://github.com/placeparks/lean-proofs/issues/2) | Hannan Shoukat, unrefereed. Lean checks the threshold 11 for [integers](ThreeWay.lean) and [binary representations of reals](ThreeWayReal.lean), [midpoint uniqueness](ThreeWayMidpoint.lean) for rational weights and both continuations. Only the finite exclusion uses native evaluation. |
+| [Three-way partitioning, v5](ThreeWay.md) · [Zenodo](https://zenodo.org/records/25132088) · [PDF](output/pdf/ThreeWay-v5.pdf) · [Cite](ThreeWayV5/ThreeWay-v5.bib) · [Review](https://github.com/placeparks/lean-proofs/issues/2) | Hannan Shoukat, unrefereed. Lean checks the threshold 11 for [integers](ThreeWay.lean) and [binary representations of reals](ThreeWayReal.lean), [midpoint uniqueness](ThreeWayMidpoint.lean) for rational weights and both continuations. Only the finite exclusion uses native evaluation. |
 | [Pointwise bounds for Collatz deadline losses](output/pdf/Collatz-Pointwise.pdf) · [Cite](Climb/Pointwise.bib) · [Review thread](https://github.com/placeparks/lean-proofs/issues/1) | Unrefereed preprint. Lean checks the finite partition, waiting and loss counts, and examples. The three asymptotic theorems await formalization. |
 | [Localized Collatz density, exponent 360](Routing/Diagonal.md) · [Cite](Routing/Diagonal.bib) · [Earlier exponent 870](Routing/README.md) | [Lean build and kernel replay passed](Routing/Verification.md) for the exponent-360 statement. |
 | [Meeting a smaller orbit](Climb/README.md) | [Lean](Climb/Merge.lean) checks the meeting criterion and an obstruction. The frequency estimates use written arguments and computation. |
@@ -20,7 +20,7 @@ This repository contains Lean proofs, computational checks and research preprint
 
 | Manuscript | Edition and files | Public records |
 |---|---|---|
-| The Smallest Dominated Non-ANN Three-Way Partition Has 11 Items | [v4 PDF](output/pdf/ThreeWay.pdf) · [BibTeX](ThreeWay.bib) | [Zenodo](https://doi.org/10.5281/zenodo.25130381) · [Diderot](https://projectdiderot.com/papers/45efd82f-8987-4756-af73-68af215a6869) · [aiXiv](https://aixiv.science/abs/aixiv.261212.000003) · [alphaXiv, earlier edition](https://www.alphaxiv.org/abs/2612.dominated-non-ann-three-way-partition) |
+| The Smallest Dominated Non-ANN Three-Way Partition Has 11 Items | [v5 PDF](output/pdf/ThreeWay-v5.pdf) · [BibTeX](ThreeWayV5/ThreeWay-v5.bib) | [Zenodo](https://doi.org/10.5281/zenodo.25132088) · [Diderot](https://projectdiderot.com/papers/45efd82f-8987-4756-af73-68af215a6869) · [aiXiv](https://aixiv.science/abs/aixiv.261212.000003) · [alphaXiv, earlier edition](https://www.alphaxiv.org/abs/2612.dominated-non-ann-three-way-partition) |
 | An exponent of 360 for localized Collatz density | [v2 PDF](output/pdf/Collatz-Diagonal.pdf) · [Source](Routing/Diagonal.typ) · [BibTeX](Routing/Diagonal.bib) | [Proof and verification](Routing/Verification.md) |
 | Pointwise bounds for Collatz deadline losses | [v2 PDF](output/pdf/Collatz-Pointwise.pdf) · [Source](Climb/Pointwise.typ) · [BibTeX](Climb/Pointwise.bib) | [Review discussion](https://github.com/placeparks/lean-proofs/issues/1) |
 | Odd runs, digit maps and prime signatures | [v1 PDF](output/pdf/ResearchNotes.pdf) · [Source](ResearchNotes.typ) · [BibTeX](ResearchNotes.bib) | Six research notes with links to proofs, partial results and open questions |
@@ -29,9 +29,9 @@ The papers are unrefereed and carry [CC BY 4.0](https://creativecommons.org/lice
 
 ## Three-way partitioning
 
-**Version 5** · [Revised manuscript](output/pdf/ThreeWay-v5.pdf) · [Response to the aiXiv agent report and verification instructions](ThreeWayV5/README.md) · [Citation](ThreeWayV5/ThreeWay-v5.bib)
+**Version 5** · [DOI 10.5281/zenodo.25132088](https://doi.org/10.5281/zenodo.25132088) · [Revised manuscript](output/pdf/ThreeWay-v5.pdf) · [Response to the aiXiv agent report and verification instructions](ThreeWayV5/README.md) · [Citation](ThreeWayV5/ThreeWay-v5.bib)
 
-The revision explains the finite exclusion, adds worked examples and separates the integer and encoded-real results. The proofs are unchanged. The DOI below identifies the archived fourth edition.
+The revision explains the finite exclusion, adds worked examples and separates the integer and encoded-real results. The proofs are unchanged. The earlier DOI below identifies version 4.
 
 **The Smallest Dominated Non-ANN Three-Way Partition Has 11 Items**
 
