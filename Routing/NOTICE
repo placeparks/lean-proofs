@@ -7,7 +7,7 @@ The upstream code builds on work by Kenny Lau and Axiom Math.
 The pinned upstream dependency includes Axiom Math's Collatz definitions
 and its attribution files. Its license text matches LICENSE-APACHE-2.0.
 
-Adaptations and new proofs by @placeparks with OpenAI Codex assistance.
+Adaptations and new proofs by Hannan Shoukat with OpenAI Codex assistance.
 Changes include signed-power counting, diagonal assignment, a near-cover
 estimate, a clipped deficit, 66-step blocks, an elementary lifting proof
 and revised growth, iteration, height and clock estimates.

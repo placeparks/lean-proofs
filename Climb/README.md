@@ -1,6 +1,6 @@
 # Smaller Collatz sources during a long odd run
 
-[@placeparks](https://github.com/placeparks) · 12 December 2026 · Research note prepared with OpenAI Codex
+[Hannan Shoukat](https://orcid.org/0009-0007-8885-691X) · 12 December 2026 · Research note prepared with OpenAI Codex
 
 Can we prove Collatz by showing that the orbit of each integer $x>1$ meets the orbit of some smaller positive integer? Yes, if the meeting can occur at any time. Can we always find that meeting during the first uninterrupted run of odd steps, even if the smaller integer gets unlimited time? **No.** There are many exceptions even among starts with an initial rise of logarithmic length.
 

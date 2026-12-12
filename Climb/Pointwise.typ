@@ -1,4 +1,5 @@
-#set document(title: "Pointwise bounds for Collatz deadline losses", author: "placeparks")
+#set document(title: "Pointwise bounds for Collatz deadline losses", author: "Hannan Shoukat")
+#let orcid = "https://orcid.org/0009-0007-8885-691X"
 #let ink = rgb("#172A3C")
 #let mark = rgb("#00675D")
 #let fog = rgb("#EDF4F2")
@@ -6,7 +7,7 @@
 #let tag(body) = text(font: "Libertinus Serif", size: 9pt, weight: "bold", fill: mark, tracking: 0.6pt, body)
 #set page(paper: "a4", margin: (left: 23mm, right: 23mm, top: 24mm, bottom: 23mm),
   header: context if counter(page).get().first() > 1 [
-    #text(size: 9pt, fill: muted)[PLACEPARKS #h(1fr) POINTWISE BOUNDS FOR COLLATZ DEADLINE LOSSES]
+    #text(size: 9pt, fill: muted)[HANNAN SHOUKAT #h(1fr) POINTWISE BOUNDS FOR COLLATZ DEADLINE LOSSES]
     #v(-4pt)#line(length: 100%, stroke: 0.5pt + rgb("#B7C9C8"))
   ],
   footer: context [
@@ -26,7 +27,9 @@
 #v(8pt)
 #align(left)[#text(size:26pt,weight:"bold")[Pointwise bounds for Collatz \ deadline losses]]
 #v(1pt)
-#link("https://github.com/placeparks")[#text(size:13pt, weight:"bold")[placeparks]] #h(7pt) #text(size:10pt, fill:muted)[with OpenAI Codex assistance   /   unrefereed]
+#text(size:13pt, weight:"bold")[Hannan Shoukat] #h(8pt) #link(orcid)[#text(size:10pt)[ORCID 0009-0007-8885-691X]]
+#v(1pt)
+#text(size:10pt, fill:muted)[with OpenAI Codex assistance   /   unrefereed]
 
 #v(6pt)
 *Abstract.* How often does a number reach 1 by a given deadline while its odd child misses the next deadline? We obtain matching bounds at each sufficiently large binary level for deadlines within a fixed number of standard deviations of the central clock. A change of measure on adjacent parity sequences produces a large difference in the numbers of odd steps. A residue comparison then separates the two conditional success probabilities. We give bounds for widening windows and show that at late deadlines finite delays change the loss probability by $o(j^(-1/2))$ at level $j$. The proofs use the three inputs stated in §2.
@@ -184,7 +187,7 @@ After a meeting, the child needs at most $5j$ further steps if it meets the pare
 $ Pr(R_j triangle E_j)=o(j^(-1/2)). $
 The same reasoning works with any fixed multiplier at least 5. The argument leaves the frequency of permanent disagreements $E_j$ unknown. Even the rate $o(j^(-1/2))$ alone permits divergence after weighting by $1/sqrt(j)$. No conclusion on universal convergence follows.
 
-#th[Verification and provenance.] This is an unrefereed research preprint by #link("https://github.com/placeparks")[placeparks] with OpenAI Codex assistance in deriving and writing the arguments and producing the checks. The accompanying Lean 4.19 files check the finite prefix identities, fusion exclusions and meeting implications. The estimates in probability and the asymptotic conclusions are written arguments. Priority has not been established. The finite checks are in #raw("Pointwise.lean") and #raw("Delayed.lean").
+#th[Verification and provenance.] This is an unrefereed research preprint by #link(orcid)[Hannan Shoukat] with OpenAI Codex assistance in deriving and writing the arguments and producing the checks. The accompanying Lean 4.19 files check the finite prefix identities, fusion exclusions and meeting implications. The estimates in probability and the asymptotic conclusions are written arguments. Priority has not been established. The finite checks are in #raw("Pointwise.lean") and #raw("Delayed.lean").
 
 == References <sources>
 #set text(size: 10.55pt)

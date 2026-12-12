@@ -1,6 +1,6 @@
 # Long progressions with a fixed prime signature
 
-[@placeparks](https://github.com/placeparks) with OpenAI Codex · 12 December 2026
+[Hannan Shoukat](https://orcid.org/0009-0007-8885-691X) with OpenAI Codex · 12 December 2026
 
 A partial result on [Wasserman’s conjecture, OEIS A113459](https://oeis.org/A113459). The proof is mathematical prose. The last section assumes Dickson’s conjecture. We make no claim of priority.
 

@@ -1,6 +1,6 @@
 /- Copyright 2026 Rahil Banthia. Apache-2.0.
    Adapted from Level/Route/{Fiber,Slices,MaxFiber,Transfer,Threshold,Iteration}.
-   Modifications by @placeparks with OpenAI Codex assistance for the 66-step
+   Modifications by Hannan Shoukat with OpenAI Codex assistance for the 66-step
    clipped-deficit argument and the new precision thresholds. -/
 import Core360
 import Growth

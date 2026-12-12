@@ -1,0 +1,13 @@
+cff-version: 1.2.0
+message: "Please cite the individual paper when using a specific result. Use this record to cite the repository as a whole."
+type: software
+title: "Lean proofs and Collatz research"
+authors:
+  - given-names: "Hannan"
+    family-names: "Shoukat"
+    orcid: "https://orcid.org/0009-0007-8885-691X"
+repository-code: "https://github.com/placeparks/lean-proofs"
+abstract: >-
+  Lean proofs, computational checks, and research notes by Hannan Shoukat
+  with OpenAI Codex assistance. The individual papers and source files
+  identify prior results and credit the authors of adapted code.

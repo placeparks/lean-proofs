@@ -1,14 +1,16 @@
 # Lean proofs and Collatz research
 
-By [@placeparks](https://github.com/placeparks) with OpenAI Codex assistance · [Request a correction or share a review](https://github.com/placeparks/lean-proofs/issues/new)
+**Hannan Shoukat** · [ORCID 0009-0007-8885-691X](https://orcid.org/0009-0007-8885-691X) · [GitHub @placeparks](https://github.com/placeparks)
+
+Research and formalization with OpenAI Codex assistance. [Cite this repository](CITATION.cff) · [Request a correction or share a review](https://github.com/placeparks/lean-proofs/issues/new)
 
 This repository contains Lean proofs, computational checks and research preprints. **The Collatz conjecture remains open.** The table distinguishes the results Lean has checked from the arguments that still need mathematical review.
 
 | Result | Verification status |
 |---|---|
 | [Three-way partitioning](ThreeWay.md) · [Paper](output/pdf/ThreeWay.pdf) · [Cite](ThreeWay.bib) | Hannan Shoukat, unrefereed. Lean checks the threshold 11 for [integers](ThreeWay.lean) and [binary representations of reals](ThreeWayReal.lean). The finite check uses native evaluation. |
-| [Pointwise bounds for Collatz deadline losses](output/pdf/Collatz-Pointwise.pdf) · [Review thread](https://github.com/placeparks/lean-proofs/issues/1) | Unrefereed preprint. Lean checks the finite partition, waiting and loss counts, and examples. The three asymptotic theorems await formalization. |
-| [Localized Collatz density, exponent 360](Routing/Diagonal.md) · [Earlier exponent 870](Routing/README.md) | [Lean build and kernel replay passed](Routing/Verification.md) for the exponent-360 statement. |
+| [Pointwise bounds for Collatz deadline losses](output/pdf/Collatz-Pointwise.pdf) · [Cite](Climb/Pointwise.bib) · [Review thread](https://github.com/placeparks/lean-proofs/issues/1) | Unrefereed preprint. Lean checks the finite partition, waiting and loss counts, and examples. The three asymptotic theorems await formalization. |
+| [Localized Collatz density, exponent 360](Routing/Diagonal.md) · [Cite](Routing/Diagonal.bib) · [Earlier exponent 870](Routing/README.md) | [Lean build and kernel replay passed](Routing/Verification.md) for the exponent-360 statement. |
 | [Meeting a smaller orbit](Climb/README.md) | [Lean](Climb/Merge.lean) checks the meeting criterion and an obstruction. The frequency estimates use written arguments and computation. |
 | [Prescribing odd steps](SlowCollatz/README.md) | [Lean lemmas](SlowCollatz/Bounds.lean), integer certificates and a written proof. |
 | [Initial odd runs](Collatz.lean) | Lean checks the known characterization and its extension to arbitrary run lengths. |

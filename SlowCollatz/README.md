@@ -1,6 +1,6 @@
 # Prescribing odd steps in inverse Collatz paths
 
-[@placeparks](https://github.com/placeparks) · 12 December 2026 · Research note prepared with OpenAI Codex
+[Hannan Shoukat](https://orcid.org/0009-0007-8885-691X) · 12 December 2026 · Research note prepared with OpenAI Codex
 
 **How much can we prescribe about a Collatz trajectory that reaches 1 at an exact time?** We can specify a different desired frequency of odd steps at every position, anywhere from $1/3$ to $17/35$. For every length there are exponentially many starts that follow the specification to within 24 odd steps on **every interval** before a fixed eight-step ending.
 

@@ -1,6 +1,6 @@
 # How many multiples cover every digit?
 
-[@placeparks](https://github.com/placeparks) with OpenAI Codex · 12 December 2026
+[Hannan Shoukat](https://orcid.org/0009-0007-8885-691X) with OpenAI Codex · 12 December 2026
 
 A proposed answer to [pie’s MathOverflow question 510456](https://mathoverflow.net/questions/510456), also indexed by [Left to Solve](https://lefttosolve.com/p/mo-510456). [Python implementation](digit_cover.py) · [Independent tests](test_digit_cover.py)
 

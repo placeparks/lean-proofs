@@ -1,7 +1,7 @@
 /-
 Copyright 2026 Rahil Banthia, Apache-2.0.
 Portions adapted from Level/Route/{Packed,Magnitude,Combine,Carry}.lean.
-Modified by @placeparks with OpenAI Codex assistance for the 66-step
+Modified by Hannan Shoukat with OpenAI Codex assistance for the 66-step
 construction, diagonal arrays, and quantitative near coverage.
 -/
 import Core360

@@ -2,7 +2,9 @@
 
 **[Read the nine-page preprint](../output/pdf/Collatz-Pointwise.pdf)** · [Typesetting source](Pointwise.typ) · [Review discussion](https://github.com/placeparks/lean-proofs/issues/1) · [Run the Lean checks](verify_pointwise.py)
 
-Version 1 · 12 December 2026 · [@placeparks](https://github.com/placeparks) with OpenAI Codex assistance
+**Hannan Shoukat** · [ORCID 0009-0007-8885-691X](https://orcid.org/0009-0007-8885-691X) · [BibTeX](Pointwise.bib)
+
+Version 1 · 12 December 2026 · Prepared with OpenAI Codex assistance
 
 This is an unrefereed research preprint. Its probability estimates use the preprint inputs in §2. The analytic results have not been fully formalized. The Collatz conjecture remains open, and priority is unconfirmed.
 
@@ -24,7 +26,7 @@ The key step is to find prefixes of the two neighboring trajectories with a larg
 
 ## Independent review
 
-The [version 1 manuscript](https://github.com/placeparks/lean-proofs/blob/39c26cac82372488d5863ffe72f8cf90f02087cc/output/pdf/Collatz-Pointwise.pdf) is fixed at commit `39c26ca`. Two questions would benefit most from an independent check.
+The [original version 1 manuscript](https://github.com/placeparks/lean-proofs/blob/39c26cac82372488d5863ffe72f8cf90f02087cc/output/pdf/Collatz-Pointwise.pdf) is fixed at commit `39c26ca`. The current PDF gives the author's full name and ORCID. The mathematics and page numbers are unchanged. Two questions would benefit most from an independent check.
 
 1. **Pages 3–4, Lemma 4.** Does the uniform lifting estimate still apply after the translation that depends on the total number of divisions? Check the normalization of the odd progression and the averaging over totals. The cited estimate is joint in the total and residue.
 2. **Pages 6–7, Lemma 6.** Does changing the sign probabilities at mixed steps preserve the bound for shared waiting times? Check the likelihood ratio on the stopped prefixes and the return to the original finite sample.

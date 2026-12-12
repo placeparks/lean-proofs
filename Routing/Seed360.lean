@@ -1,5 +1,5 @@
 /- A routing theorem for the conductor in Banthia's Row B.
-   @placeparks, with OpenAI Codex assistance. Apache-2.0. -/
+   Hannan Shoukat, with OpenAI Codex assistance. Apache-2.0. -/
 import Cover360
 import Iterate360
 import Bridge360

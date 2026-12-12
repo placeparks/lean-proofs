@@ -1,6 +1,6 @@
 /-
 Copyright 2026 Rahil Banthia. Apache License, Version 2.0.
-Adapted by @placeparks with OpenAI Codex assistance from Level/Route/{Lead,
+Adapted by Hannan Shoukat with OpenAI Codex assistance from Level/Route/{Lead,
 Correction,Carry}.lean in anotb/collatz-density-local at 0f1a66dc3d2ceb5f80d608447a8b6fc637759502.
 The 66-step construction uses a direct ternary lifting proof and revised slots.
 -/
