@@ -36,6 +36,8 @@ For a list of weights sorted from largest to smallest, can a second assignment t
 
 Version 4 adds Hannan Shoukat’s two continuations. The [repeated ACB pattern](ThreeWayACB.md) keeps the difference in group sizes at most four. [Starting with AAB and then repeating ACB](ThreeWayAAB.md) improves the bound to **three from item 12 onward**, the best possible uniform bound with these first eleven assignments fixed. Both refinements are unrefereed. [Lean checks for ACB](ThreeWayACB.lean) · [Lean checks for AAB](ThreeWayAAB.lean) · [Verification workflow](https://github.com/placeparks/lean-proofs/actions/workflows/three-way.yml)
 
+The [finite exclusion guide](ThreeWay.md#why-smaller-sizes-are-impossible) explains the enumeration and how Lean checks every surviving candidate. A separate [computational note](Grid/README.md) finds the smallest sufficient maximum integer input for each size from 5 through 10. The sharper grid result is unrefereed and relies on [Python and NumPy](Grid/grid_check.py).
+
 ## Pointwise bounds for Collatz deadline losses
 
 [Read version 2](output/pdf/Collatz-Pointwise.pdf) · [Original version 1](https://github.com/placeparks/lean-proofs/tree/39c26cac82372488d5863ffe72f8cf90f02087cc) · [Typst source](Climb/Pointwise.typ) · [Reproduce the checks](Climb/Pointwise.md#scope-and-reproduction)
@@ -43,6 +45,8 @@ Version 4 adds Hannan Shoukat’s two continuations. The [repeated ACB pattern](
 How often does a number reach 1 on time while its odd child misses the next deadline? For example, 21 reaches 1 after six shortcut steps. Its child 41 takes 69. With deadlines of 19 and 24 steps, this pair counts as a loss even though both numbers converge.
 
 [Paper 275](https://rstation.ai/problems/collatz/papers/275/v1) gives a cumulative lower bound near the typical arrival time. Our proposed lower bound applies at **each sufficiently large binary level** $j$. Together with the upper bound, it gives a loss rate of order $1/\sqrt{j}$ under the deadline conditions in [Theorem 1](Climb/Pointwise.md#what-the-paper-proposes).
+
+The [research supplement](Climb/Supplement.md) collects five unrefereed notes on [nearby paths](Climb/Separation.md), [local disagreement](Climb/Windows.md), [late first hits](Climb/LateHits.md), [cumulative losses](Climb/SiblingLoss.md) and [delayed meetings](Climb/Delayed.md). It gives reproduction commands for the sample and distinguishes finite checks from conditional arguments.
 
 ### What Lean checks
 

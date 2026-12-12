@@ -8,6 +8,10 @@ Unrefereed preprint. Shoukat proved that the midpoint weight is forced and propo
 
 [The original conjecture](https://math.stackexchange.com/questions/5137610) already had [vengy’s 17-item counterexample](https://math.stackexchange.com/questions/5137610#comment11110453_5137610). The question reports computational checks through 12. We use the definition by range comparison over all inputs. The single-difference test discussed there is sufficient and can miss examples. Our competitor is ANN because $Y\ge Z$ throughout.
 
+[Zenodo](https://zenodo.org/records/25130381) · [Diderot revision](https://projectdiderot.com/papers/45efd82f-8987-4756-af73-68af215a6869) · [aiXiv review](https://aixiv.science/abs/aixiv.261212.000003) · [GitHub release](https://github.com/placeparks/lean-proofs/releases/tag/three-way-v4)
+
+The expanded finite-exclusion guide below explains the checks behind §4 of the archived manuscript. A separate [post-publication note](Grid/README.md) studies how large the integer test inputs must be. Its computational bound is outside the Lean theorem.
+
 ## Statement
 
 For $x_1\ge\cdots\ge x_n>0$, split the indices into three nonempty blocks ordered by first appearance. Write $J$ for the largest block sum minus the smallest. A partition is non-ANN if, for each earlier and later block, some allowed input makes the earlier sum smaller. A distinct partition dominates it if its $J$ is at most the original $J$ on every allowed input.
@@ -45,21 +49,49 @@ Consequently $Y\ge Z$, $X-Z\le U$, $Y-X\le V$ and $Y-Z\le V$. Since $Y\ge Z$, th
 
 ## Why smaller sizes are impossible
 
-Run [`python partition_inputs.py`](partition_inputs.py) with Python 3.10 or later and assertions enabled. The program enumerates every word starting in 0 with 1 appearing before 2 and all three symbols present. It keeps each original having a strict reversal for every pair on some prefix. The prefix decomposition proves this filter exact.
+These audit details expand §4 of version 4. The theorem, computations and published PDF are unchanged. For each ordered pair $(P,Q)$ that could satisfy the definition, it suffices to exhibit **one** positive ordered input $x$ with $J(Q,x)>J(P,x)$. Different pairs may use different inputs.
 
-For each original it starts with every distinct competitor and discards a competitor whenever its range is strictly larger on a sum of prefix indicators. These are integer test vectors. To remove trailing zeros multiply the vector by $2n+1$ and add one to every coordinate. Each range then differs from its scaled value by at most $n$, preserving the strict violation.
+### Which pairs must be tested?
 
-| Size | All partitions | Non-ANN originals | Surviving pairs |
-|---:|---:|---:|---:|
-|4|6|0|0|
-|5|25|1|0|
-|6|90|6|0|
-|7|301|25|0|
-|8|966|100|0|
-|9|3025|370|0|
-|10|9330|1289|0|
+Label blocks $0,1,2$ in order of first appearance. Every partition has exactly one such word. It starts with $0$, contains both $1$ and $2$, and the first $1$ precedes the first $2$. As a count check, inclusion–exclusion gives $M_n=(3^n-3\cdot 2^n+3)/6$ words. The numerator counts assignments using every label and each partition has six labelings.
 
-At size 10 the survivor counts after sums of one through seven prefixes are 874935, 74899, 8251, 1022, 109, 11 and 0. Only explicit violations are used. No assumption that these tests suffice in general is needed.
+Let $c_i(P,k)$ count occurrences of $i$ among the first $k$ letters. The difference between the sums of blocks $i$ and $j$ is
+
+$$
+\sum_{k=1}^n (x_k-x_{k+1})\big(c_i(P,k)-c_j(P,k)\big),\qquad x_{n+1}=0.
+$$
+
+A negative difference requires $c_i(P,k)<c_j(P,k)$ for some $k$. Conversely, let $e_k$ have ones in positions $1$ through $k$ and zeros elsewhere. On $(n+1)e_k+\mathbf{1}$ the difference is at most $-(n+1)+n<0$. Retain $P$ if this prefix test succeeds for **each** of $(0,1),(0,2),(1,2)$, possibly at different prefixes. If $E_n$ originals pass, the initial list contains $E_n(M_n-1)$ ordered pairs. The competitor $Q$ can be **any** other canonical word, including an ANN partition.
+
+### How a pair is excluded
+
+For $r=1,\ldots,9$ take the nondecreasing tuples $1\le k_1\le\cdots\le k_r\le n$, allowing repetitions. There are $\binom{n+r-1}{r}$ such tuples. For $u=e_{k_1}+\cdots+e_{k_r}$ the three block sums of a word $W$ are $s_i(W)=\sum_{t=1}^r c_i(W,k_t)$. Write $R(W)=\max_i s_i(W)-\min_i s_i(W)$. Keep exactly those remaining pairs with $R(Q)\le R(P)$, including ties.
+
+If a pair is removed, the integer gap $R(Q)-R(P)$ is at least one. The paper scales $u$ by $2n+1$ and adds one to each entry to obtain strictly positive weights. The Lean tables use the common factor $21\ge 2n+1$ throughout. For $x=21u+\mathbf{1}$ every block sum increases over its scaled value by the block size, between $0$ and $n$. Both the maximum and the minimum therefore increase by amounts in $[0,n]$. Thus $|J(W,x)-21R(W)|\le n$ and
+
+$$
+J(Q,x)-J(P,x)\ge 21-2n\ge 1 \qquad (4\le n\le10).
+$$
+
+**Example at size five.** Only $P=01221$ passes the reversal test. Of its 24 competitors, five survive all single prefixes. The input $e_2+e_4=(2,2,1,1,0)$ gives $P$ three sums of 2 and gives each of $01201,01202,01210,01212$ range 2. For the last competitor $01220$, use $e_1+e_5=(2,1,1,1,1)$. Its sums are $(3,1,2)$ against $(2,2,2)$ for $P$. The scaling above works for both inputs.
+
+### Reproducing the counts
+
+Run [`python partition_inputs.py`](partition_inputs.py) with Python 3.10 or later and assertions enabled. For $r=1,2$ each original stores its remaining competitors as a bit mask. The program groups words by range and removes the union of groups with strictly larger range than the original. From $r=3$ it lists the remaining pairs explicitly and performs the same comparison. A run can stop as soon as no pair remains.
+
+| Size $n$ | Words $M_n$ | Originals $E_n$ | Initial pairs | Test rows in Lean | Surviving pairs |
+|---:|---:|---:|---:|---:|---:|
+| 4 | 6 | 0 | 0 | 0 | 0 |
+| 5 | 25 | 1 | 24 | 6 | 0 |
+| 6 | 90 | 6 | 534 | 16 | 0 |
+| 7 | 301 | 25 | 7,500 | 31 | 0 |
+| 8 | 966 | 100 | 96,500 | 63 | 0 |
+| 9 | 3,025 | 370 | 1,118,880 | 106 | 0 |
+| 10 | 9,330 | 1,289 | 12,025,081 | 181 | 0 |
+
+At size 10 the numbers remaining after sums of one through seven prefixes are 874,935, 74,899, 8,251, 1,022, 109, 11 and 0. The script prints `Excluded all pairs at 10` when it empties the list during the last round. A surviving pair would be inconclusive. The argument succeeds because every pair has an explicit violation.
+
+For a shorter replay, [ThreeWay.lean](ThreeWay.lean) provides the positive test rows directly in `tests4` through `tests10`. Ignore the leading zero reserved for index 0. For each valid word compute its vector of ranges on these rows. The `check` function verifies for every eligible $P$ and every valid $Q$ that either the words coincide or at least one coordinate of the vector for $Q$ is strictly greater than the corresponding coordinate for $P$. The theorem `exclude` uses coverage of the word list, necessity of the reversal tests and validity of the retained inputs to rule out domination. This replay needs no assumption about how the rows were selected. The [Lean verification notes](#lean-4-verification) describe the use of native evaluation.
 
 ## Why the distinction matters
 

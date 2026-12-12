@@ -1,0 +1,55 @@
+n 4 partitions 6 originals 0 pairs 0
+n 5 partitions 25 originals 1 pairs 24
+ maximum 1 remaining 14
+ maximum 2 remaining 1
+least sufficient maximum 3 survivor at 2 ([0, 1, 2, 2, 1], [0, 1, 2, 1, 2])
+n 6 partitions 90 originals 6 pairs 534
+ maximum 1 remaining 384
+ maximum 2 remaining 77
+ maximum 3 remaining 4
+ maximum 4 remaining 1
+least sufficient maximum 5 survivor at 4 ([0, 1, 2, 2, 2, 1], [0, 1, 2, 2, 1, 2])
+n 7 partitions 301 originals 25 pairs 7500
+ maximum 1 remaining 4000
+ maximum 2 remaining 1003
+ maximum 3 remaining 180
+ maximum 4 remaining 14
+ maximum 5 remaining 3
+ maximum 6 remaining 1
+least sufficient maximum 7 survivor at 6 ([0, 1, 2, 2, 2, 2, 1], [0, 1, 2, 2, 2, 1, 2])
+n 8 partitions 966 originals 100 pairs 96500
+ maximum 1 remaining 46996
+ maximum 2 remaining 13004
+ maximum 3 remaining 2614
+ maximum 4 remaining 310
+ maximum 5 remaining 58
+ maximum 6 remaining 14
+ maximum 7 remaining 3
+ maximum 8 remaining 1
+least sufficient maximum 9 survivor at 8 ([0, 1, 2, 2, 2, 2, 2, 1], [0, 1, 2, 2, 2, 2, 1, 2])
+n 9 partitions 3025 originals 370 pairs 1118880
+ maximum 1 remaining 582282
+ maximum 2 remaining 147118
+ maximum 3 remaining 28741
+ maximum 4 remaining 6027
+ maximum 5 remaining 693
+ maximum 6 remaining 163
+ maximum 7 remaining 55
+ maximum 8 remaining 15
+ maximum 9 remaining 3
+ maximum 10 remaining 1
+least sufficient maximum 11 survivor at 10 ([0, 1, 2, 2, 2, 2, 2, 2, 1], [0, 1, 2, 2, 2, 2, 2, 1, 2])
+n 10 partitions 9330 originals 1289 pairs 12025081
+ maximum 1 remaining 5554876
+ maximum 2 remaining 1614300
+ maximum 3 remaining 401432
+ maximum 4 remaining 71714
+ maximum 5 remaining 11881
+ maximum 6 remaining 2666
+ maximum 7 remaining 428
+ maximum 8 remaining 166
+ maximum 9 remaining 58
+ maximum 10 remaining 16
+ maximum 11 remaining 3
+ maximum 12 remaining 1
+least sufficient maximum 13 survivor at 12 ([0, 1, 2, 2, 2, 2, 2, 2, 2, 1], [0, 1, 2, 2, 2, 2, 2, 2, 1, 2])
