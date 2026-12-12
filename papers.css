@@ -1,0 +1,112 @@
+/* Research pages · Hannan Shoukat */
+:root {
+  color-scheme: light;
+  --ink: #142c36;
+  --muted: #4a6066;
+  --teal: #006459;
+  --paper: #fcfbf7;
+  --line: #c7d3ce;
+  --tint: #e9f1ec;
+  --marker: #9a401b;
+  --display: Georgia, 'Times New Roman', serif;
+  --mono: 'SFMono-Regular', Consolas, 'Liberation Mono', monospace;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 1rem/1.55 system-ui, sans-serif; }
+main, footer, header { width: min(89%, 68rem); margin-inline: auto; }
+a { color: var(--teal); text-decoration-thickness: .07em; text-underline-offset: .22em; overflow-wrap: anywhere; }
+a:hover { color: var(--marker); }
+a:focus-visible { outline: .18rem solid var(--marker); outline-offset: .3rem; }
+.skip { position: absolute; top: -8rem; left: 1rem; padding: .5rem 1rem; background: var(--paper); }
+.skip:focus { top: .5rem; }
+header, .identity, nav, .actions, .byline, .section-title, footer { display: flex; align-items: center; flex-wrap: wrap; }
+header, footer, .section-title { justify-content: space-between; gap: .8rem; }
+header { padding: 1.35rem 0; border-bottom: 1px solid var(--line); }
+.identity { gap: .75rem; font: 1.45rem var(--display); letter-spacing: -.03em; color: var(--ink); }
+.identity, nav a { text-decoration: none; }
+nav, .actions, .byline { gap: .65rem 1.5rem; font-size: .93rem; }
+nav a:hover, a.title:hover, .identity:hover { text-decoration: underline; }
+h1, h2, h3, p, figure, ul, ol { margin: 0; }
+h1, h2, h3 { font-family: var(--display); font-weight: 400; line-height: 1.14; text-wrap: balance; }
+h1 { font-size: clamp(2.6rem, 6.3vw, 4.85rem); letter-spacing: -.048em; }
+h2 { font-size: 1.85rem; letter-spacing: -.026em; }
+h3 { font-size: clamp(1.55rem, 2.6vw, 2rem); letter-spacing: -.025em; }
+.kicker, .footnote, .counter, .number, figcaption { font: .81rem/1.55 var(--mono); letter-spacing: .035em; }
+.kicker { color: var(--teal); text-transform: uppercase; letter-spacing: .1em; font-weight: bold; }
+.hero, .columns { display: grid; gap: 5%; align-items: center; grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); }
+.hero { padding: clamp(2.3rem, 5.5vw, 4.4rem) 0; }
+.hero h1 { margin: .55rem 0 1.2rem; }
+.intro { max-width: 42ch; font: 1.35rem/1.45 var(--display); }
+.hero figure { width: 100%; max-width: 27rem; justify-self: end; }
+.hero svg { width: 100%; display: block; }
+figcaption { color: var(--muted); font-size: .78rem; text-align: center; margin-top: .45rem; }
+.section-title { border-bottom: 2px solid var(--ink); padding-bottom: .8rem; }
+.counter, .footnote, .byline { color: var(--muted); }
+.entries { padding: 0; list-style: none; }
+.entry { padding: 1.8rem 0; border-bottom: 1px solid var(--line); display: grid; grid-template-columns: 2.9rem minmax(0, 1fr) 12.4rem; gap: 1.2rem; }
+.number { color: var(--marker); font-size: 1.02rem; padding-top: .18rem; }
+.title { color: var(--ink); text-decoration: none; }
+.entry p { max-width: 66ch; margin-top: .65rem; }
+.entry .actions { margin-top: .8rem; gap: .55rem 1.3rem; }
+.entry .status { margin: .55rem 0 0; font-size: .92rem; color: var(--muted); }
+.entry .footnote { font-size: .81rem; }
+.supplements { margin-top: 3.7rem; }
+.supplements .columns { grid-template-columns: 1fr 1fr; align-items: start; margin-top: 1.5rem; }
+.supplements h3 { font-size: 1.37rem; }
+.supplements p { margin-top: .6rem; max-width: 47ch; }
+.scope { color: var(--ink); background: var(--tint); padding: 1.3rem 1.5rem; border-left: .2rem solid var(--teal); margin-top: 2rem; }
+.scope p + p { margin-top: .65rem; }
+footer { margin-top: 3rem; padding: 1.25rem 0 2.2rem; font-size: .86rem; color: var(--muted); border-top: 1px solid var(--line); }
+.paper { max-width: 61rem; }
+.mast { padding: clamp(2rem, 4.5vw, 3.3rem) 0 1.9rem; border-bottom: 1px solid var(--line); }
+.mast h1 { margin: .75rem 0 1.3rem; max-width: 32ch; font-size: clamp(2.1rem, 5.05vw, 3.85rem); letter-spacing: -.04em; }
+.byline strong { font-size: 1rem; color: var(--ink); }
+.mast .actions { margin-top: 1.4rem; }
+.primary { padding: .58rem 1.05rem; color: white; background: var(--teal); font-weight: 600; text-decoration: none; border-radius: .2rem; }
+.primary:hover { color: white; background: var(--ink); }
+.paper .columns { grid-template-columns: minmax(0, 1fr) minmax(14rem, 29%); gap: 6%; align-items: start; padding-top: 2rem; }
+article h2 { font-size: 1.65rem; margin-bottom: .7rem; }
+article section + section { margin-top: 2rem; }
+article p + p { margin-top: .8rem; }
+.abstract { font: 1.235rem/1.57 var(--display); }
+aside { padding-left: 1.5rem; border-left: 1px solid var(--line); }
+aside h2 { margin-bottom: .8rem; font-size: 1.4rem; }
+aside p { font-size: .92rem; }
+aside ul { padding: 0; list-style: none; }
+aside li { padding: .45rem 0; }
+aside a { font-size: .93rem; }
+aside section + section { margin-top: 1.65rem; }
+.cite { padding-top: 1.4rem; border-top: 1px solid var(--line); }
+.cite p { overflow-wrap: anywhere; }
+sup { line-height: 0; }
+@media(max-width: 51rem) {
+  .hero { grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); }
+  .entry { grid-template-columns: 1.8rem minmax(0, 1fr); gap: .8rem; }
+  .entry > div:last-child { grid-column: 2; }
+  .entry .status { margin-top: .2rem; }
+  .paper .columns { grid-template-columns: minmax(0, 1fr); gap: 2rem; }
+  aside { padding: 1.5rem 0 0; border-top: 1px solid var(--line); border-left: none; }
+}
+@media(max-width: 40rem) {
+  header { align-items: start; flex-direction: column; padding: 1rem 0; }
+  nav { gap: .5rem 1.25rem; }
+  .hero, .supplements .columns { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
+  .hero figure { max-width: 22rem; justify-self: center; }
+  .intro { font-size: 1.17rem; }
+  .counter { font-size: .75rem; }
+  .entry .actions, .byline, .mast .actions { gap: .55rem 1rem; }
+  .entry .actions { font-size: .88rem; }
+  .entry { padding: 1.35rem 0; gap: .7rem; grid-template-columns: 1.4rem minmax(0, 1fr); }
+  .number { font-size: .86rem; }
+  .scope { padding: 1rem; }
+  .abstract { font-size: 1.16rem; }
+}
+@media print {
+  body { background: white; font-size: 11pt; }
+  header, .skip, .actions, .hero figure { display: none; }
+  .paper .columns, .hero { display: block; }
+  .entry, section { break-inside: avoid; }
+  aside { margin-top: 1rem; }
+  h1, .mast h1 { font-size: 26pt; }
+  a { color: inherit; }
+}

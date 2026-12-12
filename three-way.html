@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Smallest Dominated Non-ANN Three-Way Partition Has 11 Items · Hannan Shoukat</title>
+  <meta name="author" content="Hannan Shoukat">
+  <meta name="description" content="Eleven items suffice for one partition to dominate another on every ordered input, even when each pair of blocks in the original can reverse its order.">
+  <link rel="canonical" href="https://placeparks.github.io/lean-proofs/three-way.html">
+  <link rel="icon" href="blocks.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="papers.css">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://placeparks.github.io/lean-proofs/three-way.html">
+  <meta property="og:title" content="The Smallest Dominated Non-ANN Three-Way Partition Has 11 Items · Hannan Shoukat">
+  <meta property="og:description" content="Eleven items suffice for one partition to dominate another on every ordered input, even when each pair of blocks in the original can reverse its order.">
+  <meta name="citation_title" content="The Smallest Dominated Non-ANN Three-Way Partition Has 11 Items">
+  <meta name="citation_author" content="Hannan Shoukat">
+  <meta name="citation_author_orcid" content="https://orcid.org/0009-0007-8885-691X">
+  <meta name="citation_publication_date" content="2026/12/12">
+  <meta name="citation_language" content="en">
+  <meta name="citation_abstract_html_url" content="https://placeparks.github.io/lean-proofs/three-way.html">
+  <meta name="citation_pdf_url" content="https://placeparks.github.io/lean-proofs/pdf/ThreeWay-v5.pdf">
+  <meta name="citation_doi" content="10.5281/zenodo.25132088">
+  <link rel="alternate" href="pdf/ThreeWay-v5.pdf" type="application/pdf" title="Full manuscript">
+  <link rel="alternate" href="cite/ThreeWay-v5.bib" type="application/x-bibtex" title="BibTeX citation">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ScholarlyArticle",
+  "headline": "The Smallest Dominated Non-ANN Three-Way Partition Has 11 Items",
+  "name": "The Smallest Dominated Non-ANN Three-Way Partition Has 11 Items",
+  "abstract": "Fix two assignments of ordered positive weights to three blocks. Can the second always have at most the spread of the first even though each earlier block of the first can weigh less than each later one? We prove that this is possible exactly from eleven items onward. A linear bound with a uniquely determined midpoint weight certifies the construction. A finite list of integer witnesses excludes every smaller candidate. For the fixed eleven-item start, we also determine the best uniform bound on the difference in block sizes from item twelve onward.",
+  "author": {
+    "@type": "Person",
+    "name": "Hannan Shoukat",
+    "sameAs": "https://orcid.org/0009-0007-8885-691X"
+  },
+  "datePublished": "2026-12-12",
+  "version": "5",
+  "inLanguage": "en",
+  "url": "https://placeparks.github.io/lean-proofs/three-way.html",
+  "sameAs": "https://doi.org/10.5281/zenodo.25132088",
+  "identifier": "10.5281/zenodo.25132088",
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "encoding": {
+    "@type": "MediaObject",
+    "encodingFormat": "application/pdf",
+    "contentUrl": "https://placeparks.github.io/lean-proofs/pdf/ThreeWay-v5.pdf"
+  }
+}
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header>
+    <a class="identity" href="index.html"><img src="blocks.svg" alt="" width="31" height="31">Hannan Shoukat</a>
+    <nav aria-label="Research links">
+      <a href="index.html#papers">Papers</a>
+      <a href="index.html#supplements">Supplements</a>
+      <a href="https://orcid.org/0009-0007-8885-691X">ORCID</a>
+      <a href="https://github.com/placeparks/lean-proofs">GitHub</a>
+    </nav>
+  </header>
+  <main class="paper" id="main">
+    <div class="mast">
+      <p class="kicker">Discrete mathematics · Preprint · Version 5</p>
+      <h1>The Smallest Dominated Non-ANN Three-Way Partition Has 11 Items</h1>
+      <div class="byline">
+        <strong>Hannan Shoukat</strong>
+        <time datetime="2026-12-12">12 December 2026</time>
+        <span>Unrefereed</span>
+        <span>With OpenAI Codex assistance</span>
+      </div>
+      <div class="actions">
+        <a class="primary" href="pdf/ThreeWay-v5.pdf">Read PDF · 6 pages</a>
+        <a href="https://doi.org/10.5281/zenodo.25132088">Zenodo record</a>
+        <a href="cite/ThreeWay-v5.bib" download>Download BibTeX</a>
+      </div>
+    </div>
+    <div class="columns">
+      <article aria-label="Paper details">
+        <section>
+          <h2>Abstract</h2>
+          <p class="abstract">Fix two assignments of ordered positive weights to three blocks. Can the second always have at most the spread of the first even though each earlier block of the first can weigh less than each later one? We prove that this is possible exactly from eleven items onward. A linear bound with a uniquely determined midpoint weight certifies the construction. A finite list of integer witnesses excludes every smaller candidate. For the fixed eleven-item start, we also determine the best uniform bound on the difference in block sizes from item twelve onward.</p>
+        </section>
+        <section>
+          <h2>Scope and verification</h2>
+          <p>F. Cameron’s <a href="https://math.stackexchange.com/questions/5137610">original discussion</a> already contained a 17-item counterexample from vengy. The preprint establishes the threshold at 11. For its fixed first eleven assignments, appending AAB and then repeating ACB keeps the gap in group sizes at most three from item 12 onward. No extension of that start can improve this uniform bound.</p>
+          <p>Lean 4.19.0 checks integer weights, a binary representation of positive real weights, the rational midpoint results and both balanced extensions. The finite exclusion relies on native evaluation. The interpretation of the binary encoding and the treatment of real coefficients use written arguments.</p>
+          <p>Version 5 expands the examples and the finite exclusion. The DOI in the PDF footer points to the <a href="https://doi.org/10.5281/zenodo.25130381">archived version 4</a>. The citation below identifies the revised manuscript.</p>
+        </section>
+        <section>
+          <h2>Contributions and AI disclosure</h2>
+          <p>Hannan Shoukat supplied the continuous-transfer argument, proved Proposition 1 and proposed ACB and the AAB opening after comparing placements of item 13. He computed the improved counts at 13 and 14. OpenAI Codex found the eleven-item example, developed the threshold proof, supplied prefix data, posed the balance questions, derived Proposition 2 and the general proof and lower bound for Proposition 3, and wrote the programs, Lean files and manuscript.</p>
+        </section>
+        <section class="cite">
+          <h2>Citation</h2>
+          <p>Shoukat, Hannan (2026). <cite>The Smallest Dominated Non-ANN Three-Way Partition Has 11 Items</cite>. Preprint, version 5. Zenodo. <a href="https://doi.org/10.5281/zenodo.25132088">https://doi.org/10.5281/zenodo.25132088</a></p>
+        </section>
+      </article>
+      <aside aria-label="Supporting material">
+        <section>
+          <h2>Other editions</h2>
+          <ul>
+            <li><a href="https://projectdiderot.com/papers/026eba85-ae91-47ce-b845-631fdf9e4ae5">Diderot</a></li>
+            <li><a href="https://www.alphaxiv.org/abs/2612.dominated-non-ann-three-way-partition">alphaXiv AI Track</a></li>
+            <li><a href="https://aixiv.science/abs/aixiv.261212.000003">aiXiv automated review</a></li>
+          </ul>
+        </section>
+        <section>
+          <h2>Proofs and sources</h2>
+          <ul>
+            <li><a href="https://github.com/placeparks/lean-proofs/blob/main/ThreeWay.md">Proof and exclusion tables</a></li>
+            <li><a href="https://github.com/placeparks/lean-proofs/blob/main/ThreeWay.lean">Integer threshold</a></li>
+            <li><a href="https://github.com/placeparks/lean-proofs/blob/main/ThreeWayReal.lean">Binary real inputs</a></li>
+            <li><a href="https://github.com/placeparks/lean-proofs/blob/main/ThreeWayMidpoint.lean">Midpoint bounds</a></li>
+            <li><a href="https://github.com/placeparks/lean-proofs/blob/main/ThreeWayACB.lean">Repeating ACB</a></li>
+            <li><a href="https://github.com/placeparks/lean-proofs/blob/main/ThreeWayAAB.lean">The AAB opening</a></li>
+            <li><a href="https://github.com/placeparks/lean-proofs/blob/main/ThreeWayV5/README.md">Version 5 replay guide</a></li>
+            <li><a href="https://github.com/placeparks/lean-proofs/blob/main/Grid/README.md">Test grid supplement</a></li>
+            <li><a href="https://github.com/placeparks/lean-proofs/issues/2">Review discussion</a></li>
+          </ul>
+        </section>
+        <section>
+          <h2>Reuse</h2>
+          <p>The manuscript prose is available under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Code and third-party materials retain their own terms.</p>
+        </section>
+      </aside>
+    </div>
+  </main>
+  <footer>
+    <span>Hannan Shoukat · <a href="https://orcid.org/0009-0007-8885-691X">ORCID 0009-0007-8885-691X</a></span>
+    <a href="https://github.com/placeparks/lean-proofs/issues/new">Suggest a correction</a>
+  </footer>
+</body>
+</html>

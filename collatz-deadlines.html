@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pointwise bounds for Collatz deadline losses · Hannan Shoukat</title>
+  <meta name="author" content="Hannan Shoukat">
+  <meta name="description" content="How often does a parent reach 1 on time while its odd child misses the next deadline? Three external estimates underpin proposed bounds at each large binary level.">
+  <link rel="canonical" href="https://placeparks.github.io/lean-proofs/collatz-deadlines.html">
+  <link rel="icon" href="blocks.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="papers.css">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://placeparks.github.io/lean-proofs/collatz-deadlines.html">
+  <meta property="og:title" content="Pointwise bounds for Collatz deadline losses · Hannan Shoukat">
+  <meta property="og:description" content="How often does a parent reach 1 on time while its odd child misses the next deadline? Three external estimates underpin proposed bounds at each large binary level.">
+  <meta name="citation_title" content="Pointwise bounds for Collatz deadline losses">
+  <meta name="citation_author" content="Hannan Shoukat">
+  <meta name="citation_author_orcid" content="https://orcid.org/0009-0007-8885-691X">
+  <meta name="citation_publication_date" content="2026/12/12">
+  <meta name="citation_language" content="en">
+  <meta name="citation_abstract_html_url" content="https://placeparks.github.io/lean-proofs/collatz-deadlines.html">
+  <meta name="citation_pdf_url" content="https://placeparks.github.io/lean-proofs/pdf/Collatz-Pointwise.pdf">
+  <meta name="citation_doi" content="10.6084/m9.figshare.35306227">
+  <link rel="alternate" href="pdf/Collatz-Pointwise.pdf" type="application/pdf" title="Full manuscript">
+  <link rel="alternate" href="cite/Pointwise.bib" type="application/x-bibtex" title="BibTeX citation">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ScholarlyArticle",
+  "headline": "Pointwise bounds for Collatz deadline losses",
+  "name": "Pointwise bounds for Collatz deadline losses",
+  "abstract": "How often does a number reach 1 by a given deadline while its odd child misses the next deadline? Assuming the three estimates in §2, we obtain matching bounds at each sufficiently large binary level for deadlines within a fixed number of standard deviations of the central clock. A change of measure on adjacent parity sequences produces a large difference in the numbers of odd steps. A residue comparison then separates the two conditional success probabilities. We give bounds for widening windows and show that at late deadlines finite delays change the loss probability by o(j^(−1/2)) at level j.",
+  "author": {
+    "@type": "Person",
+    "name": "Hannan Shoukat",
+    "sameAs": "https://orcid.org/0009-0007-8885-691X"
+  },
+  "datePublished": "2026-12-12",
+  "version": "2",
+  "inLanguage": "en",
+  "url": "https://placeparks.github.io/lean-proofs/collatz-deadlines.html",
+  "sameAs": "https://doi.org/10.6084/m9.figshare.35306227",
+  "identifier": "10.6084/m9.figshare.35306227",
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "encoding": {
+    "@type": "MediaObject",
+    "encodingFormat": "application/pdf",
+    "contentUrl": "https://placeparks.github.io/lean-proofs/pdf/Collatz-Pointwise.pdf"
+  }
+}
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header>
+    <a class="identity" href="index.html"><img src="blocks.svg" alt="" width="31" height="31">Hannan Shoukat</a>
+    <nav aria-label="Research links">
+      <a href="index.html#papers">Papers</a>
+      <a href="index.html#supplements">Supplements</a>
+      <a href="https://orcid.org/0009-0007-8885-691X">ORCID</a>
+      <a href="https://github.com/placeparks/lean-proofs">GitHub</a>
+    </nav>
+  </header>
+  <main class="paper" id="main">
+    <div class="mast">
+      <p class="kicker">Number theory · Preprint · Version 2</p>
+      <h1>Pointwise bounds for Collatz deadline losses</h1>
+      <div class="byline">
+        <strong>Hannan Shoukat</strong>
+        <time datetime="2026-12-12">12 December 2026</time>
+        <span>Unrefereed</span>
+        <span>With OpenAI Codex assistance</span>
+      </div>
+      <div class="actions">
+        <a class="primary" href="pdf/Collatz-Pointwise.pdf">Read PDF · 9 pages</a>
+        <a href="https://doi.org/10.6084/m9.figshare.35306227">Figshare record</a>
+        <a href="cite/Pointwise.bib" download>Download BibTeX</a>
+      </div>
+    </div>
+    <div class="columns">
+      <article aria-label="Paper details">
+        <section>
+          <h2>Abstract</h2>
+          <p class="abstract">How often does a number reach 1 by a given deadline while its odd child misses the next deadline? Assuming the three estimates in §2, we obtain matching bounds at each sufficiently large binary level for deadlines within a fixed number of standard deviations of the central clock. A change of measure on adjacent parity sequences produces a large difference in the numbers of odd steps. A residue comparison then separates the two conditional success probabilities. We give bounds for widening windows and show that at late deadlines finite delays change the loss probability by <i>o</i>(<i>j</i><sup>−1/2</sup>) at level <i>j</i>.</p>
+        </section>
+        <section>
+          <h2>Scope and verification</h2>
+          <p>For central deadlines satisfying Theorem 1, the proposed probability has order 1/√<i>j</i> at each sufficiently large level <i>j</i>. Missing a deadline allows a later arrival at 1. The Collatz conjecture remains open.</p>
+          <p>The paper treats joint mixing, counted synchronization and positive density as hypotheses. Lean 4.19.0 checks the finite identities, partitions, waiting and loss counts, meeting implications and examples. The three asymptotic theorems and their external inputs remain outside these formal checks. Independent review of Lemmas 4 and 6 is especially welcome.</p>
+        </section>
+        <section>
+          <h2>Contributions and AI disclosure</h2>
+          <p>Hannan Shoukat is the author of the preprint. OpenAI Codex helped derive the proposed results and proofs, wrote the manuscript and Lean formalizations, and ran automated checks. These checks provide no independent validation of the analytic arguments or external inputs.</p>
+        </section>
+        <section class="cite">
+          <h2>Citation</h2>
+          <p>Shoukat, Hannan (2026). <cite>Pointwise bounds for Collatz deadline losses</cite>. Preprint, version 2. Figshare. <a href="https://doi.org/10.6084/m9.figshare.35306227">https://doi.org/10.6084/m9.figshare.35306227</a></p>
+        </section>
+      </article>
+      <aside aria-label="Supporting material">
+        <section>
+          <h2>Other editions</h2>
+          <ul>
+            <li><a href="https://projectdiderot.com/papers/9675019e-cf23-4241-bff4-151e80b04261">Diderot</a></li>
+            <li><a href="https://www.alphaxiv.org/abs/2612.collatz-deadline-losses">alphaXiv AI Track</a></li>
+          </ul>
+        </section>
+        <section>
+          <h2>Proofs and sources</h2>
+          <ul>
+            <li><a href="https://github.com/placeparks/lean-proofs/blob/main/Climb/Pointwise.md">Reading and review guide</a></li>
+            <li><a href="https://github.com/placeparks/lean-proofs/blob/main/Climb/Pointwise.lean">Finite identities</a></li>
+            <li><a href="https://github.com/placeparks/lean-proofs/blob/main/Climb/Shared.lean">Waiting bounds</a></li>
+            <li><a href="https://github.com/placeparks/lean-proofs/blob/main/Climb/Stopped.lean">Stopped partitions</a></li>
+            <li><a href="https://github.com/placeparks/lean-proofs/blob/main/Climb/LossCount.lean">Counting inequality</a></li>
+            <li><a href="https://github.com/placeparks/lean-proofs/blob/main/Climb/Delayed.lean">Delayed meetings</a></li>
+            <li><a href="https://github.com/placeparks/lean-proofs/blob/main/Climb/Supplement.md">Five supplementary notes</a></li>
+            <li><a href="https://github.com/placeparks/lean-proofs/issues/1">Review of Lemmas 4 and 6</a></li>
+            <li><a href="https://github.com/placeparks/lean-proofs/blob/main/Climb/Pointwise.typ">Manuscript source</a></li>
+          </ul>
+        </section>
+        <section>
+          <h2>Reuse</h2>
+          <p>The manuscript prose is available under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Code and third-party materials retain their own terms.</p>
+        </section>
+      </aside>
+    </div>
+  </main>
+  <footer>
+    <span>Hannan Shoukat · <a href="https://orcid.org/0009-0007-8885-691X">ORCID 0009-0007-8885-691X</a></span>
+    <a href="https://github.com/placeparks/lean-proofs/issues/new">Suggest a correction</a>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>An exponent of 360 for localized Collatz density · Hannan Shoukat</title>
+  <meta name="author" content="Hannan Shoukat">
+  <meta name="description" content="A count of odd starting values that reach 1 within two simultaneous time limits. A diagonal construction reduces the exponent in the density bound from 2,560 to 360.">
+  <link rel="canonical" href="https://placeparks.github.io/lean-proofs/collatz-density.html">
+  <link rel="icon" href="blocks.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="papers.css">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://placeparks.github.io/lean-proofs/collatz-density.html">
+  <meta property="og:title" content="An exponent of 360 for localized Collatz density · Hannan Shoukat">
+  <meta property="og:description" content="A count of odd starting values that reach 1 within two simultaneous time limits. A diagonal construction reduces the exponent in the density bound from 2,560 to 360.">
+  <meta name="citation_title" content="An exponent of 360 for localized Collatz density">
+  <meta name="citation_author" content="Hannan Shoukat">
+  <meta name="citation_author_orcid" content="https://orcid.org/0009-0007-8885-691X">
+  <meta name="citation_publication_date" content="2026/12/12">
+  <meta name="citation_language" content="en">
+  <meta name="citation_abstract_html_url" content="https://placeparks.github.io/lean-proofs/collatz-density.html">
+  <meta name="citation_pdf_url" content="https://placeparks.github.io/lean-proofs/pdf/Collatz-Diagonal.pdf">
+  <meta name="citation_doi" content="10.6084/m9.figshare.35306224">
+  <link rel="alternate" href="pdf/Collatz-Diagonal.pdf" type="application/pdf" title="Full manuscript">
+  <link rel="alternate" href="cite/Diagonal.bib" type="application/x-bibtex" title="BibTeX citation">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ScholarlyArticle",
+  "headline": "An exponent of 360 for localized Collatz density",
+  "name": "An exponent of 360 for localized Collatz density",
+  "abstract": "We improve the explicit lower bound on the number of odd starts in (N/5, N) that reach 1 within two simultaneous time limits. The argument adapts Rahil Banthia’s additive routing method. A signed expansion lets all 64 middle positions in an inverse block contribute to each binary window. A diagonal arrangement keeps the exponents in order. A growth estimate then converts a difference set that misses a small fraction of the residues into a route to every required target. The final count uses Banthia’s localized counting theorem.",
+  "author": {
+    "@type": "Person",
+    "name": "Hannan Shoukat",
+    "sameAs": "https://orcid.org/0009-0007-8885-691X"
+  },
+  "datePublished": "2026-12-12",
+  "version": "2",
+  "inLanguage": "en",
+  "url": "https://placeparks.github.io/lean-proofs/collatz-density.html",
+  "sameAs": "https://doi.org/10.6084/m9.figshare.35306224",
+  "identifier": "10.6084/m9.figshare.35306224",
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "encoding": {
+    "@type": "MediaObject",
+    "encodingFormat": "application/pdf",
+    "contentUrl": "https://placeparks.github.io/lean-proofs/pdf/Collatz-Diagonal.pdf"
+  }
+}
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header>
+    <a class="identity" href="index.html"><img src="blocks.svg" alt="" width="31" height="31">Hannan Shoukat</a>
+    <nav aria-label="Research links">
+      <a href="index.html#papers">Papers</a>
+      <a href="index.html#supplements">Supplements</a>
+      <a href="https://orcid.org/0009-0007-8885-691X">ORCID</a>
+      <a href="https://github.com/placeparks/lean-proofs">GitHub</a>
+    </nav>
+  </header>
+  <main class="paper" id="main">
+    <div class="mast">
+      <p class="kicker">Number theory · Preprint · Version 2</p>
+      <h1>An exponent of 360 for localized Collatz density</h1>
+      <div class="byline">
+        <strong>Hannan Shoukat</strong>
+        <time datetime="2026-12-12">12 December 2026</time>
+        <span>Unrefereed</span>
+        <span>With OpenAI Codex assistance</span>
+      </div>
+      <div class="actions">
+        <a class="primary" href="pdf/Collatz-Diagonal.pdf">Read PDF · 6 pages</a>
+        <a href="https://doi.org/10.6084/m9.figshare.35306224">Figshare record</a>
+        <a href="cite/Diagonal.bib" download>Download BibTeX</a>
+      </div>
+    </div>
+    <div class="columns">
+      <article aria-label="Paper details">
+        <section>
+          <h2>Abstract</h2>
+          <p class="abstract">We improve the explicit lower bound on the number of odd starts in (<i>N</i>/5, <i>N</i>) that reach 1 within two simultaneous time limits. The argument adapts Rahil Banthia’s additive routing method. A signed expansion lets all 64 middle positions in an inverse block contribute to each binary window. A diagonal arrangement keeps the exponents in order. A growth estimate then converts a difference set that misses a small fraction of the residues into a route to every required target. The final count uses Banthia’s localized counting theorem.</p>
+        </section>
+        <section>
+          <h2>Scope and verification</h2>
+          <p>For every natural number <i>N</i>, at least ⌊<i>N</i>/2<sup>2<sup>360</sup></sup>⌋ odd starts <i>s</i> in (<i>N</i>/5, <i>N</i>) reach 1 within both ⌊10.42818 ln <i>s</i>⌋ ordinary steps and ⌊3.47606 ln <i>s</i>⌋ Syracuse steps. The floor is zero below 2<sup>2<sup>360</sup></sup>. The bound says nothing about an individual start outside the counted set. The Collatz conjecture remains open.</p>
+          <p>The Lean 4.35.0-rc2 build passed on 12 December 2026. Lean replayed the final three modules in its kernel. The checked statement uses propositional extensionality, classical choice and quotient soundness.</p>
+        </section>
+        <section>
+          <h2>Contributions and AI disclosure</h2>
+          <p>Hannan Shoukat directed the project. OpenAI Codex developed the exponent-360 bound and proof, wrote the manuscript and code, and ran the automated checks. The argument adapts Rahil Banthia’s additive routing and localized counting theorem. The upstream formal development builds on work by Kenny Lau and Axiom Math.</p>
+        </section>
+        <section class="cite">
+          <h2>Citation</h2>
+          <p>Shoukat, Hannan (2026). <cite>An exponent of 360 for localized Collatz density</cite>. Preprint, version 2. Figshare. <a href="https://doi.org/10.6084/m9.figshare.35306224">https://doi.org/10.6084/m9.figshare.35306224</a></p>
+        </section>
+      </article>
+      <aside aria-label="Supporting material">
+        <section>
+          <h2>Other editions</h2>
+          <ul>
+            <li><a href="https://projectdiderot.com/papers/893335af-8749-4790-93db-7da743098100">Diderot</a></li>
+            <li><a href="https://www.alphaxiv.org/abs/2612.diagonal-routing-collatz-density">alphaXiv AI Track</a></li>
+          </ul>
+        </section>
+        <section>
+          <h2>Proofs and sources</h2>
+          <ul>
+            <li><a href="https://github.com/placeparks/lean-proofs/blob/main/Routing/Diagonal.md">Density argument</a></li>
+            <li><a href="https://github.com/placeparks/lean-proofs/blob/309627d58a47ebb898aa228a8f8cc8146973b37f/Routing/Check360.lean">Exact Lean statement</a></li>
+            <li><a href="https://github.com/placeparks/lean-proofs/blob/main/Routing/Density360.lean">Formal proof</a></li>
+            <li><a href="https://github.com/placeparks/lean-proofs/blob/main/Routing/Verification.md">Reproduction guide</a></li>
+            <li><a href="https://github.com/placeparks/lean-proofs/actions/runs/48899139280">Build and kernel replay</a></li>
+            <li><a href="https://github.com/anotb/collatz-density-local/tree/0f1a66dc3d2ceb5f80d608447a8b6fc637759502">Upstream source</a></li>
+            <li><a href="https://github.com/placeparks/lean-proofs/blob/main/Routing/NOTICE">Code attribution</a></li>
+            <li><a href="https://github.com/placeparks/lean-proofs/blob/main/Routing/Diagonal.typ">Manuscript source</a></li>
+          </ul>
+        </section>
+        <section>
+          <h2>Reuse</h2>
+          <p>The manuscript prose is available under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Code and third-party materials retain their own terms.</p>
+        </section>
+      </aside>
+    </div>
+  </main>
+  <footer>
+    <span>Hannan Shoukat · <a href="https://orcid.org/0009-0007-8885-691X">ORCID 0009-0007-8885-691X</a></span>
+    <a href="https://github.com/placeparks/lean-proofs/issues/new">Suggest a correction</a>
+  </footer>
+</body>
+</html>

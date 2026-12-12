@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mathematics research · Hannan Shoukat</title>
+  <meta name="author" content="Hannan Shoukat">
+  <meta name="description" content="Research by Hannan Shoukat on partitioning, the Collatz map, digit maps and prime signatures, with preprints, Lean proofs and reproducible computations.">
+  <link rel="canonical" href="https://placeparks.github.io/lean-proofs/">
+  <link rel="icon" href="blocks.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="papers.css">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://placeparks.github.io/lean-proofs/">
+  <meta property="og:title" content="Mathematics research · Hannan Shoukat">
+  <meta property="og:description" content="Research by Hannan Shoukat on partitioning, the Collatz map, digit maps and prime signatures, with preprints, Lean proofs and reproducible computations.">
+
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header>
+    <a class="identity" href="index.html"><img src="blocks.svg" alt="" width="31" height="31">Hannan Shoukat</a>
+    <nav aria-label="Research links">
+      <a href="#papers">Papers</a>
+      <a href="#supplements">Supplements</a>
+      <a href="https://orcid.org/0009-0007-8885-691X">ORCID</a>
+      <a href="https://github.com/placeparks/lean-proofs">GitHub</a>
+    </nav>
+  </header>
+  <main id="main">
+    <div class="hero">
+      <div>
+        <p class="kicker">Discrete mathematics &amp; number theory</p>
+        <h1>Research papers</h1>
+        <p class="intro">How small can a counterexample be? How quickly can a Collatz orbit reach 1? These papers pair written arguments with Lean proofs and reproducible computations.</p>
+      </div>
+      <figure>
+        <svg role="img" viewBox="0 0 380 166" aria-labelledby="path-title path-desc">
+          <title id="path-title">The shortcut Collatz orbit starting at seven</title>
+          <desc id="path-desc">Each step halves an even number or maps an odd number n to (3n + 1) divided by two. The values are 7, 11, 17, 26, 13, 20, 10, 5, 8, 4, 2, 1.</desc>
+          <path d="M10 52h360M10 102h360M10 152h360" fill="none" stroke="#c7d3ce" stroke-dasharray="2 4"/>
+          <polyline points="24,117 54,97 84,67 114,22 144,87 174,52 204,102 234,127 264,112 294,132 324,142 354,147" fill="none" stroke="#006459" stroke-width="2.25" stroke-linejoin="round"/>
+          <g stroke="#fcfbf7" stroke-width="1.8">
+            <circle cx="24" cy="117" r="5.6" fill="#9a401b"/>
+            <circle cx="54" cy="97" r="4.3" fill="#006459"/>
+            <circle cx="84" cy="67" r="4.3" fill="#006459"/>
+            <circle cx="114" cy="22" r="4.3" fill="#006459"/>
+            <circle cx="144" cy="87" r="4.3" fill="#006459"/>
+            <circle cx="174" cy="52" r="4.3" fill="#006459"/>
+            <circle cx="204" cy="102" r="4.3" fill="#006459"/>
+            <circle cx="234" cy="127" r="4.3" fill="#006459"/>
+            <circle cx="264" cy="112" r="4.3" fill="#006459"/>
+            <circle cx="294" cy="132" r="4.3" fill="#006459"/>
+            <circle cx="324" cy="142" r="4.3" fill="#006459"/>
+            <circle cx="354" cy="147" r="5.6" fill="#9a401b"/>
+          </g>
+          <g fill="#142c36" text-anchor="middle" font-size="14" font-family="monospace">
+            <text x="22" y="104">7</text><text x="114" y="12">26</text>
+            <text x="174" y="39">20</text><text x="358" y="134">1</text>
+          </g>
+        </svg>
+        <figcaption>The shortcut Collatz orbit of 7 in eleven steps</figcaption>
+      </figure>
+    </div>
+    <section id="papers" aria-labelledby="papers-title">
+      <div class="section-title">
+        <h2 id="papers-title">Manuscripts</h2>
+        <span class="counter">Unrefereed · <time datetime="2026-12-12">12 December 2026</time></span>
+      </div>
+      <ol class="entries">
+        <li class="entry">
+          <span class="number" aria-hidden="true">01</span>
+          <div>
+            <h3><a class="title" href="three-way.html">The Smallest Dominated Non-ANN Three-Way Partition Has 11 Items</a></h3>
+            <p>Eleven items suffice for one partition to dominate another on every ordered input, even when each pair of blocks in the original can reverse its order.</p>
+            <div class="actions" role="group" aria-label="Links for The Smallest Dominated Non-ANN Three-Way Partition Has 11 Items">
+              <a href="three-way.html">Abstract and proofs</a>
+              <a href="pdf/ThreeWay-v5.pdf">PDF</a>
+              <a href="https://doi.org/10.5281/zenodo.25132088">Zenodo</a>
+              <a href="cite/ThreeWay-v5.bib" download>BibTeX</a>
+            </div>
+          </div>
+          <div>
+            <div class="footnote">Version 5 · 6 pages</div>
+            <p class="status">Lean checks the threshold, midpoint bounds and extensions.</p>
+          </div>
+        </li>
+        <li class="entry">
+          <span class="number" aria-hidden="true">02</span>
+          <div>
+            <h3><a class="title" href="collatz-density.html">An exponent of 360 for localized Collatz density</a></h3>
+            <p>A count of odd starting values that reach 1 within two simultaneous time limits. A diagonal construction reduces the exponent in the density bound from 2,560 to 360.</p>
+            <div class="actions" role="group" aria-label="Links for An exponent of 360 for localized Collatz density">
+              <a href="collatz-density.html">Abstract and proofs</a>
+              <a href="pdf/Collatz-Diagonal.pdf">PDF</a>
+              <a href="https://doi.org/10.6084/m9.figshare.35306224">Figshare</a>
+              <a href="cite/Diagonal.bib" download>BibTeX</a>
+            </div>
+          </div>
+          <div>
+            <div class="footnote">Version 2 · 6 pages</div>
+            <p class="status">The full Lean build and kernel replay passed.</p>
+          </div>
+        </li>
+        <li class="entry">
+          <span class="number" aria-hidden="true">03</span>
+          <div>
+            <h3><a class="title" href="collatz-deadlines.html">Pointwise bounds for Collatz deadline losses</a></h3>
+            <p>How often does a parent reach 1 on time while its odd child misses the next deadline? Three external estimates underpin proposed bounds at each large binary level.</p>
+            <div class="actions" role="group" aria-label="Links for Pointwise bounds for Collatz deadline losses">
+              <a href="collatz-deadlines.html">Abstract and proofs</a>
+              <a href="pdf/Collatz-Pointwise.pdf">PDF</a>
+              <a href="https://doi.org/10.6084/m9.figshare.35306227">Figshare</a>
+              <a href="cite/Pointwise.bib" download>BibTeX</a>
+            </div>
+          </div>
+          <div>
+            <div class="footnote">Version 2 · 9 pages</div>
+            <p class="status">Lean checks finite steps. The asymptotic claims are conditional.</p>
+          </div>
+        </li>
+        <li class="entry">
+          <span class="number" aria-hidden="true">04</span>
+          <div>
+            <h3><a class="title" href="research-notes.html">Odd runs, digit maps and prime signatures</a></h3>
+            <p>Six notes examine when Collatz paths meet, how to prescribe odd steps, how multiples cover digits and what constrains long arithmetic progressions.</p>
+            <div class="actions" role="group" aria-label="Links for Odd runs, digit maps and prime signatures">
+              <a href="research-notes.html">Abstract and proofs</a>
+              <a href="pdf/ResearchNotes.pdf">PDF</a>
+              <a href="https://doi.org/10.6084/m9.figshare.35306230">Figshare</a>
+              <a href="cite/ResearchNotes.bib" download>BibTeX</a>
+            </div>
+          </div>
+          <div>
+            <div class="footnote">Version 1 · 5 pages</div>
+            <p class="status">Selected Lean proofs, finite checks and written arguments.</p>
+          </div>
+        </li>
+      </ol>
+    </section>
+    <section class="supplements" id="supplements" aria-labelledby="supplements-title">
+      <div class="section-title">
+        <h2 id="supplements-title">Research supplements</h2>
+        <span class="counter">Unrefereed · GitHub</span>
+      </div>
+      <div class="columns">
+        <div>
+          <h3><a href="https://github.com/placeparks/lean-proofs/blob/main/Grid/README.md">How large must integer test inputs be?</a></h3>
+          <p>For five to ten items, a Python and NumPy computation finds the smallest maximum weight needed to exclude every candidate pair. This separate calculation goes beyond the Lean threshold proof.</p>
+        </div>
+        <div>
+          <h3><a href="https://github.com/placeparks/lean-proofs/blob/main/Climb/Supplement.md">Collatz deadline losses and meetings</a></h3>
+          <p>Five notes examine nearby paths, local disagreement, late arrivals, cumulative losses and delayed meetings. The guide distinguishes the sample results from the conditional arguments.</p>
+        </div>
+      </div>
+    </section>
+    <section class="scope" aria-label="Authorship, verification and reuse">
+      <p>Hannan Shoukat directed the research. OpenAI Codex helped develop arguments, write the manuscripts and build the verification code. Each paper details the contributions and the scope of its checks. The Collatz conjecture remains open.</p>
+      <p>The papers’ prose is available under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Code and third-party material retain their own terms.</p>
+    </section>
+  </main>
+  <footer>
+    <span>Hannan Shoukat · <a href="https://orcid.org/0009-0007-8885-691X">ORCID 0009-0007-8885-691X</a></span>
+    <a href="https://github.com/placeparks/lean-proofs/issues/new">Suggest a correction</a>
+  </footer>
+</body>
+</html>
