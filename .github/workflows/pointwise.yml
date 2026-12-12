@@ -30,11 +30,4 @@ jobs:
         run: |
           set -euo pipefail
           grep -Fx 'leanprover/lean4:v4.19.0' lean-toolchain
-          lean --version
-          for file in Climb/Pointwise.lean Climb/LossCount.lean Climb/Delayed.lean; do
-            lean -DwarningAsError=true "$file" | tee "$RUNNER_TEMP/axioms.log"
-            grep -q 'axioms' "$RUNNER_TEMP/axioms.log"
-            if grep -Fq 'sorryAx' "$RUNNER_TEMP/axioms.log"; then
-              exit 1
-            fi
-          done
+          python3 Climb/verify_pointwise.py

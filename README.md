@@ -6,7 +6,7 @@ This repository contains Lean proofs, computational checks and research preprint
 
 | Result | Verification status |
 |---|---|
-| [Pointwise bounds for Collatz deadline losses](output/pdf/Collatz-Pointwise.pdf) · [Proof guide](Climb/Pointwise.md) | Unrefereed preprint. Lean checks finite identities, counting and an example. The three asymptotic theorems await formalization. |
+| [Pointwise bounds for Collatz deadline losses](output/pdf/Collatz-Pointwise.pdf) · [Review thread](https://github.com/placeparks/lean-proofs/issues/1) | Unrefereed preprint. Lean checks the finite partition, waiting and loss counts, and examples. The three asymptotic theorems await formalization. |
 | [Localized Collatz density, exponent 360](Routing/Diagonal.md) · [Earlier exponent 870](Routing/README.md) | [Lean build and kernel replay passed](Routing/Verification.md) for the exponent-360 statement. |
 | [Meeting a smaller orbit](Climb/README.md) | [Lean](Climb/Merge.lean) checks the meeting criterion and an obstruction. The frequency estimates use written arguments and computation. |
 | [Prescribing odd steps](SlowCollatz/README.md) | [Lean lemmas](SlowCollatz/Bounds.lean), integer certificates and a written proof. |
@@ -26,12 +26,14 @@ How often does a number reach 1 on time while its odd child misses the next dead
 [![README and finite Lean checks](https://github.com/placeparks/lean-proofs/actions/workflows/pointwise.yml/badge.svg?branch=main)](https://github.com/placeparks/lean-proofs/actions/workflows/pointwise.yml)
 
 - [Pointwise.lean](Climb/Pointwise.lean) proves the binary shift and parity identities, early meeting exclusions and the exact four losses among sixteen parents at level 4.
-- [LossCount.lean](Climb/LossCount.lean) proves the counting step in §7. Given enough selected starts and a success-rate gap in each class, it bounds total losses without assuming independence.
+- [Shared.lean](Climb/Shared.lean) bounds how many choices of the next bits keep both paths on the same parity sequence in §6.
+- [Cylinders.lean](Climb/Cylinders.lean) and [Stopped.lean](Climb/Stopped.lean) partition the parents by the first qualifying gap in odd counts. Lean checks coverage, no duplicates, and the exact size of each selected class.
+- [LossCount.lean](Climb/LossCount.lean) supplies the counting inequality used by `Stopped.level_loss`. The selected fraction and each class's success-rate gap remain explicit hypotheses.
 - [Delayed.lean](Climb/Delayed.lean) proves the finite meeting implications in §9.
 
-**Next formal milestone.** Prove that stopping at the first specified gap in odd counts partitions the starts into disjoint classes, then apply `LossCount.loss_bound` to those classes. The analytic estimates that give their sizes and success rates remain separate proof obligations.
+**Next formal milestone.** Turn the finite count in `Shared.prefix_wait` into a bound on the expected waiting time under the changed sign probabilities in Lemma 6. See the [formalization roadmap](Climb/Pointwise.md#formalization-roadmap) for the remaining estimates.
 
-**Independent review requested.** The [review guide](Climb/Pointwise.md#independent-review) identifies the two most useful checks, including where the proof conditions on a rare event. [Open an issue](https://github.com/placeparks/lean-proofs/issues/new) with the section, the step you checked and any concern or relevant prior work.
+**Independent review requested.** [Join the discussion of Lemmas 4 and 6](https://github.com/placeparks/lean-proofs/issues/1). The [review guide](Climb/Pointwise.md#independent-review) identifies the steps to check and clarifies the stopping convention in version 1.
 
 ## A Lean-verified improvement to the explicit Collatz density bound
 
@@ -105,4 +107,4 @@ Run `lean PrimeSignature.lean` to check the arithmetic lemmas and `python prime_
 
 ## Keeping this index current
 
-Link each new research note or PDF here when publishing it. Update the verification status when a proof changes. The [repository check](.github/workflows/pointwise.yml) flags missing publication links and broken local file links in this index and the preprint guide. It also checks the three finite preprint files with Lean 4.19.0. The [exponent-360 build](Routing/Verification.md) uses a separate toolchain and workflow.
+Link each new research note or PDF here when publishing it. Update the verification status when a proof changes. The [repository check](.github/workflows/pointwise.yml) flags missing publication links and broken local file links in this index and the preprint guide. It also runs the [finite proof checks](Climb/verify_pointwise.py) with Lean 4.19.0. The [exponent-360 build](Routing/Verification.md) uses a separate toolchain and workflow.

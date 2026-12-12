@@ -1,6 +1,6 @@
 # Pointwise bounds for Collatz deadline losses
 
-**[Read the nine-page preprint](../output/pdf/Collatz-Pointwise.pdf)** · [Typesetting source](Pointwise.typ) · [Finite checks](Pointwise.lean) · [Counting proof](LossCount.lean) · [Meeting implications](Delayed.lean)
+**[Read the nine-page preprint](../output/pdf/Collatz-Pointwise.pdf)** · [Typesetting source](Pointwise.typ) · [Review discussion](https://github.com/placeparks/lean-proofs/issues/1) · [Run the Lean checks](verify_pointwise.py)
 
 Version 1 · 12 December 2026 · [@placeparks](https://github.com/placeparks) with OpenAI Codex assistance
 
@@ -29,28 +29,36 @@ The [version 1 manuscript](https://github.com/placeparks/lean-proofs/blob/39c26c
 1. **Pages 3–4, Lemma 4.** Does the uniform lifting estimate still apply after the translation that depends on the total number of divisions? Check the normalization of the odd progression and the averaging over totals. The cited estimate is joint in the total and residue.
 2. **Pages 6–7, Lemma 6.** Does changing the sign probabilities at mixed steps preserve the bound for shared waiting times? Check the likelihood ratio on the stopped prefixes and the return to the original finite sample.
 
-For a formal review, [`LossCount.loss_bound`](LossCount.lean) is the bridge between a partition of the population and the final counting inequality. Its hypotheses require a lower bound for the selected fraction and for each selected class's success-rate gap. The lemma accepts both as inputs.
+**Two clarifications for version 1.** In §6 the stopping time is the first **positive** time the gap reaches 0 or $L$. The gap is 0 at time zero and 1 after the first step. The lower bound in §7 applies even under universal convergence. Without assuming convergence, a miss includes any child that never reaches 1. The proof does not give a separate lower bound for losses where both starts eventually reach 1.
 
-[Share a review or correction](https://github.com/placeparks/lean-proofs/issues/new). Please identify the version and section, the exact inference you checked, and any counterexample or earlier reference. A successful build alone does not establish that the formal statements capture the intended mathematics.
+[Share a review or correction in issue #1](https://github.com/placeparks/lean-proofs/issues/1). Please identify the version and section, the exact inference you checked, and any counterexample or earlier reference. A successful build alone does not establish that the formal statements capture the intended mathematics.
 
 ## Formalization roadmap
 
 | Step | Status |
 |---|---|
-| Prefix translations, parity, exclusions, level-4 test and §9 meeting implications | Checked in Lean |
-| §7 finite counting inequality for a supplied partition | Checked in Lean after v1 |
-| Construct the partition by stopping at the first count gap | Next. Prove disjointness and coverage, with the unselected starts in the remainder. |
-| Derive the class mass and success gap | Open. Formalize the waiting-time bound and change of measure in §§6–7, then the clock transfer in §§3–5. |
+| Prefix translations, parity, exclusions, level-4 test and §9 meeting implications | Checked in [Pointwise.lean](Pointwise.lean) and [Delayed.lean](Delayed.lean). |
+| §7 finite counting inequality for a supplied partition | Checked in [LossCount.lean](LossCount.lean). |
+| Construct the partition and use it to bound losses | Checked in [Cylinders.lean](Cylinders.lean) and [Stopped.lean](Stopped.lean). |
+| Count the extensions that keep the two parities equal | Checked in [Shared.lean](Shared.lean), including the bound from the power of two dividing the slope difference. |
+| Bound the expected wait at a fixed gap | Next. Show that a shared prefix of length $l$ has weight $2^{-l}$ under the changed law. Sum the tail probabilities and bound the power of two dividing $3^d-1$. |
+| Derive the selected mass and success gap | Open. Prove the stopped-walk estimates and change of measure in §§6–7, then the clock transfer in §§3–5. |
 | Assemble Theorems 1–3 | Open. State each external estimate as an explicit hypothesis until it has its own checked proof. |
+
+### What the finite proofs establish
+
+The files added after v1 use $d=t-1$ for a stop at positive time $t$ in `Stopped`. The cutoff is $f+1$ with $f\le j$. A selected class first reaches gap $L$ before returning to 0, with $2|S_t|\le L$. The remaining starts go into a separate list. `partition` and `no_duplicates` show that these lists cover the level exactly once. `selected_iff` characterizes membership, and `selected_row` gives the exact class size $2^{j-d}$.
+
+`Stopped.level_loss` gives the lower bound $(a/b)(p/q)$ on the loss fraction for positive denominators if the selected fraction is at least $a/b$ and the parent success rate exceeds the child success rate by at least $p/q$ in every selected class. It constructs the partition internally. In `level_four_lower` the eight selected parents all pass and five of their children pass. This forces at least three losses among all sixteen parents. The separate exact count is four.
+
+In `Shared`, $d$ denotes the positive odd-count gap. Given $3^d-1=2^v w$ with $w$ odd, `prefix_wait` proves that at most $\min(2^l,2^v)$ of the $2^l$ extensions keep both parity sequences equal for the next $l$ steps. Weighting these extensions under the changed law remains open in Lean.
 
 ## Scope and reproduction
 
-[Pointwise.lean](Pointwise.lean), [LossCount.lean](LossCount.lean) and [Delayed.lean](Delayed.lean) use Lean 4.19.0 and its standard library. [GitHub Actions](https://github.com/placeparks/lean-proofs/actions/workflows/pointwise.yml) runs the same finite checks. From the repository root run
+The six files use Lean 4.19.0 and its standard library. The [verification script](verify_pointwise.py) builds them in dependency order in a temporary directory, treats warnings as errors and checks the printed axiom reports. [GitHub Actions](https://github.com/placeparks/lean-proofs/actions/workflows/pointwise.yml) runs the same check. From the repository root with Python 3 and Lean on the path, run
 
 ```sh
-lean -DwarningAsError=true Climb/Pointwise.lean
-lean -DwarningAsError=true Climb/LossCount.lean
-lean -DwarningAsError=true Climb/Delayed.lean
+python3 Climb/verify_pointwise.py
 ```
 
 To rebuild the PDF with Typst 0.15.2 run
