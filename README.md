@@ -8,7 +8,7 @@ This repository contains Lean proofs, computational checks and research preprint
 
 | Result | Verification status |
 |---|---|
-| [Three-way partitioning, v4](ThreeWay.md) · [Paper](output/pdf/ThreeWay.pdf) · [Cite](ThreeWay.bib) · [Review](https://github.com/placeparks/lean-proofs/issues/2) | Hannan Shoukat, unrefereed. Lean checks the threshold 11 for [integers](ThreeWay.lean) and [binary representations of reals](ThreeWayReal.lean), [midpoint uniqueness](ThreeWayMidpoint.lean) for rational weights and both continuations. Only the finite exclusion uses native evaluation. |
+| [Three-way partitioning, v4](ThreeWay.md) · [Zenodo](https://zenodo.org/records/25130381) · [PDF](output/pdf/ThreeWay.pdf) · [Cite](ThreeWay.bib) · [Review](https://github.com/placeparks/lean-proofs/issues/2) | Hannan Shoukat, unrefereed. Lean checks the threshold 11 for [integers](ThreeWay.lean) and [binary representations of reals](ThreeWayReal.lean), [midpoint uniqueness](ThreeWayMidpoint.lean) for rational weights and both continuations. Only the finite exclusion uses native evaluation. |
 | [Pointwise bounds for Collatz deadline losses](output/pdf/Collatz-Pointwise.pdf) · [Cite](Climb/Pointwise.bib) · [Review thread](https://github.com/placeparks/lean-proofs/issues/1) | Unrefereed preprint. Lean checks the finite partition, waiting and loss counts, and examples. The three asymptotic theorems await formalization. |
 | [Localized Collatz density, exponent 360](Routing/Diagonal.md) · [Cite](Routing/Diagonal.bib) · [Earlier exponent 870](Routing/README.md) | [Lean build and kernel replay passed](Routing/Verification.md) for the exponent-360 statement. |
 | [Meeting a smaller orbit](Climb/README.md) | [Lean](Climb/Merge.lean) checks the meeting criterion and an obstruction. The frequency estimates use written arguments and computation. |
@@ -17,6 +17,10 @@ This repository contains Lean proofs, computational checks and research preprint
 | [Covering digits](DigitCover.md) · [Digit cubes](DigitCubes.lean) · [Prime signatures](PrimeSignature.md) | Written and computational results with selected Lean proofs. The digit-cube and progression questions remain open. |
 
 ## Three-way partitioning
+
+**The Smallest Dominated Non-ANN Three-Way Partition Has 11 Items**
+
+Hannan Shoukat · Zenodo preprint, version 4 · 12 December 2026 · [DOI 10.5281/zenodo.25130381](https://doi.org/10.5281/zenodo.25130381) · [PDF license, CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · [Code for this version](https://github.com/placeparks/lean-proofs/tree/three-way-v4)
 
 For a list of weights sorted from largest to smallest, can a second assignment to three groups always do at least as well as the first? This paper compares the difference between the largest and smallest sums for **every** allowed list. Eleven items suffice for the first assignment to allow all three order reversals and still be dominated.
 
