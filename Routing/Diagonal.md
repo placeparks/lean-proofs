@@ -1,5 +1,7 @@
 # An exponent of 360 for localized Collatz density
 
+[DOI 10.6084/m9.figshare.35306224](https://doi.org/10.6084/m9.figshare.35306224) · [Diderot](https://projectdiderot.com/papers/893335af-8749-4790-93db-7da743098100) · [alphaXiv](https://www.alphaxiv.org/abs/2612.diagonal-routing-collatz-density)
+
 **Hannan Shoukat** · [ORCID 0009-0007-8885-691X](https://orcid.org/0009-0007-8885-691X) · [BibTeX](Diagonal.bib)
 
 Research preprint, version 2 · 12 December 2026 · [PDF](../output/pdf/Collatz-Diagonal.pdf) · [Typst source](Diagonal.typ) · [CC BY 4.0 for the paper](https://creativecommons.org/licenses/by/4.0/)

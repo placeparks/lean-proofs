@@ -1,6 +1,6 @@
 # Lean proofs and Collatz research
 
-**Hannan Shoukat** · [ORCID 0009-0007-8885-691X](https://orcid.org/0009-0007-8885-691X) · [GitHub @placeparks](https://github.com/placeparks)
+**Hannan Shoukat** · [ORCID 0009-0007-8885-691X](https://orcid.org/0009-0007-8885-691X) · [GitHub @placeparks](https://github.com/placeparks) · [Research papers](https://placeparks.github.io/lean-proofs/)
 
 Research and formalization with OpenAI Codex assistance. [Cite this repository](CITATION.cff) · [Request a correction or share a review](https://github.com/placeparks/lean-proofs/issues/new)
 
@@ -20,10 +20,12 @@ This repository contains Lean proofs, computational checks and research preprint
 
 | Manuscript | Edition and files | Public records |
 |---|---|---|
-| The Smallest Dominated Non-ANN Three-Way Partition Has 11 Items | [v5 PDF](output/pdf/ThreeWay-v5.pdf) · [BibTeX](ThreeWayV5/ThreeWay-v5.bib) | [Zenodo](https://doi.org/10.5281/zenodo.25132088) · [Diderot](https://projectdiderot.com/papers/45efd82f-8987-4756-af73-68af215a6869) · [aiXiv](https://aixiv.science/abs/aixiv.261212.000003) · [alphaXiv, earlier edition](https://www.alphaxiv.org/abs/2612.dominated-non-ann-three-way-partition) |
-| An exponent of 360 for localized Collatz density | [v2 PDF](output/pdf/Collatz-Diagonal.pdf) · [Source](Routing/Diagonal.typ) · [BibTeX](Routing/Diagonal.bib) | [Proof and verification](Routing/Verification.md) |
-| Pointwise bounds for Collatz deadline losses | [v2 PDF](output/pdf/Collatz-Pointwise.pdf) · [Source](Climb/Pointwise.typ) · [BibTeX](Climb/Pointwise.bib) | [Review discussion](https://github.com/placeparks/lean-proofs/issues/1) |
-| Odd runs, digit maps and prime signatures | [v1 PDF](output/pdf/ResearchNotes.pdf) · [Source](ResearchNotes.typ) · [BibTeX](ResearchNotes.bib) | Six research notes with links to proofs, partial results and open questions |
+| [The Smallest Dominated Non-ANN Three-Way Partition Has 11 Items](https://placeparks.github.io/lean-proofs/three-way.html) | [v5 PDF](output/pdf/ThreeWay-v5.pdf) · [BibTeX](ThreeWayV5/ThreeWay-v5.bib) | [Zenodo](https://doi.org/10.5281/zenodo.25132088) · [Diderot](https://projectdiderot.com/papers/026eba85-ae91-47ce-b845-631fdf9e4ae5) · [alphaXiv](https://www.alphaxiv.org/abs/2612.dominated-non-ann-three-way-partition) · [aiXiv automated review](https://aixiv.science/abs/aixiv.261212.000003) |
+| [An exponent of 360 for localized Collatz density](https://placeparks.github.io/lean-proofs/collatz-density.html) | [v2 PDF](output/pdf/Collatz-Diagonal.pdf) · [Source](Routing/Diagonal.typ) · [BibTeX](Routing/Diagonal.bib) | [Figshare](https://doi.org/10.6084/m9.figshare.35306224) · [Diderot](https://projectdiderot.com/papers/893335af-8749-4790-93db-7da743098100) · [alphaXiv](https://www.alphaxiv.org/abs/2612.diagonal-routing-collatz-density) |
+| [Pointwise bounds for Collatz deadline losses](https://placeparks.github.io/lean-proofs/collatz-deadlines.html) | [v2 PDF](output/pdf/Collatz-Pointwise.pdf) · [Source](Climb/Pointwise.typ) · [BibTeX](Climb/Pointwise.bib) | [Figshare](https://doi.org/10.6084/m9.figshare.35306227) · [Diderot](https://projectdiderot.com/papers/9675019e-cf23-4241-bff4-151e80b04261) · [alphaXiv](https://www.alphaxiv.org/abs/2612.collatz-deadline-losses) |
+| [Odd runs, digit maps and prime signatures](https://placeparks.github.io/lean-proofs/research-notes.html) | [v1 PDF](output/pdf/ResearchNotes.pdf) · [Source](ResearchNotes.typ) · [BibTeX](ResearchNotes.bib) | [Figshare](https://doi.org/10.6084/m9.figshare.35306230) · [Diderot](https://projectdiderot.com/papers/26fb5c23-e86b-4704-bdd9-1c396a607a80) · [alphaXiv](https://www.alphaxiv.org/abs/2612.collatz-odd-runs-digit-maps) |
+
+[Download the two Collatz papers and the six-note digest](https://github.com/placeparks/lean-proofs/releases/tag/collatz-papers-2026-12) · [Partition paper and review materials](https://github.com/placeparks/lean-proofs/releases/tag/three-way-v5)
 
 The papers are unrefereed and carry [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Each describes the work done by OpenAI Codex. Code retains its existing terms and [upstream notices](Routing/NOTICE). Version numbers above refer to the manuscripts. Individual platforms may number their uploads differently.
 
@@ -35,7 +37,7 @@ The revision explains the finite exclusion, adds worked examples and separates t
 
 **The Smallest Dominated Non-ANN Three-Way Partition Has 11 Items**
 
-Hannan Shoukat · Zenodo preprint, version 4 · 12 December 2026 · [DOI 10.5281/zenodo.25130381](https://doi.org/10.5281/zenodo.25130381) · [PDF license, CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · [Code for this version](https://github.com/placeparks/lean-proofs/tree/three-way-v4)
+Hannan Shoukat · [Earlier unrefereed PDF, version 4](output/pdf/ThreeWay.pdf) · 12 December 2026 · [DOI 10.5281/zenodo.25130381](https://doi.org/10.5281/zenodo.25130381) · [PDF license, CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · [Code for this version](https://github.com/placeparks/lean-proofs/tree/three-way-v4)
 
 For a list of weights sorted from largest to smallest, can a second assignment to three groups always do at least as well as the first? This paper compares the difference between the largest and smallest sums for **every** allowed list. Eleven items suffice for the first assignment to allow all three order reversals and still be dominated.
 

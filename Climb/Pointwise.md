@@ -1,5 +1,7 @@
 # Pointwise bounds for Collatz deadline losses
 
+[DOI 10.6084/m9.figshare.35306227](https://doi.org/10.6084/m9.figshare.35306227) · [Diderot](https://projectdiderot.com/papers/9675019e-cf23-4241-bff4-151e80b04261) · [alphaXiv](https://www.alphaxiv.org/abs/2612.collatz-deadline-losses)
+
 **[Read the nine-page preprint](../output/pdf/Collatz-Pointwise.pdf)** · [Typesetting source](Pointwise.typ) · [Review discussion](https://github.com/placeparks/lean-proofs/issues/1) · [Run the Lean checks](verify_pointwise.py)
 
 **Hannan Shoukat** · [ORCID 0009-0007-8885-691X](https://orcid.org/0009-0007-8885-691X) · [BibTeX](Pointwise.bib)
