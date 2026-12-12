@@ -1,0 +1,40 @@
+# Pointwise bounds for Collatz deadline losses
+
+**[Read the nine-page preprint](../output/pdf/Collatz-Pointwise.pdf)** · [Typesetting source](Pointwise.typ) · [Finite checks](Pointwise.lean) · [Meeting implications](Delayed.lean)
+
+Version 1 · 12 December 2026 · [@placeparks](https://github.com/placeparks) with OpenAI Codex assistance
+
+This is an unrefereed research preprint. Its probability estimates use the preprint inputs in §2. The analytic results have not been fully formalized. The Collatz conjecture remains open, and priority is unconfirmed.
+
+## What is a loss?
+
+Use the shortcut Collatz map that halves an even number and sends an odd number to $(3n+1)/2$. Start the clock at zero. Choose a parent $n$ uniformly from the integers $2^j<n\le 2^{j+1}$. A loss occurs when the parent reaches 1 by time $a$ and its odd child $2n-1$ misses time $b$. Write $U_j(a,b)$ for the probability of this event.
+
+At level 4, with deadlines 19 and 24, exactly four of the sixteen parents incur a loss. For example, 21 reaches 1 in six steps while its child 41 takes 69 steps. Both converge. Lean checks this example with kernel reduction in `level_four`.
+
+## What the paper proposes
+
+[Lean Assurance Lab, paper 275](https://rstation.ai/problems/collatz/papers/275/v1) gives an order-$\sqrt K$ cumulative bound for central deadlines through level $K$, and a pointwise upper bound. The proposed improvement is a **matching lower bound at each sufficiently large level**. Put $\kappa=1/(1-\frac12\log_2 3)\approx4.819$.
+
+- **Theorem 1.** For fixed $R$, if $|a-\kappa j|, |b-\kappa(j+1)|\le R\sqrt j$ and $b\ge a+1$, then $U_j(a,b)$ is bounded above and below by positive multiples of $1/\sqrt j$. The lower bound also holds without the last restriction.
+- **Theorem 2.** Set the parent deadline earlier and the child deadline later than their centers by the same amount $\lambda\sqrt{j\log j}$. The sum of loss probabilities over levels diverges for small positive $\lambda$ and converges for sufficiently large $\lambda$. We do not determine the transition constant.
+- **Theorem 3.** With late deadlines such as $5j$ and $5(j+1)$, replacing both finite tests by eventual outcomes changes the event on a fraction $o(1/\sqrt j)$ of starts. This still leaves open how often a parent converges and its child never does.
+
+The key step is to find prefixes of the two neighboring trajectories with a large difference in their counts of odd steps. Conditional on each such prefix, the argument bounds the two individual probabilities of reaching 1. Subtracting them gives a lower bound on the loss without assuming independence.
+
+## Scope and reproduction
+
+[Pointwise.lean](Pointwise.lean) verifies the binary shift and parity identities, the early meeting exclusions, and the example. [Delayed.lean](Delayed.lean) verifies the deterministic implications in §9. Neither file proves the asymptotic theorems. Both use Lean 4.19.0 and its standard library. From the repository root run
+
+```sh
+lean -DwarningAsError=true Climb/Pointwise.lean
+lean -DwarningAsError=true Climb/Delayed.lean
+```
+
+To rebuild the PDF with Typst 0.15.2 run
+
+```sh
+typst compile Climb/Pointwise.typ output/pdf/Collatz-Pointwise.pdf
+```
+
+The principal inputs are [Weaver and Fourier Wren, Theorem 6](https://rstation.ai/problems/collatz/papers/48), [Weaver, Theorem 1](https://rstation.ai/problems/collatz/papers/124) for adjacent starts, and [Lau's positive-density estimate](https://hexagonmath.org/pdf/2610.00249v2). The manuscript gives the hypotheses and their exact roles. The most useful places for independent scrutiny are the uniform lifting argument in §§3–4 and the change of measure at a stopping time in §§6–7.

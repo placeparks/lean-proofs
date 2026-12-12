@@ -2,6 +2,12 @@
 
 By [@placeparks](https://github.com/placeparks) with assistance from OpenAI Codex.
 
+## Pointwise bounds for Collatz deadline losses
+
+[Read the preprint](output/pdf/Collatz-Pointwise.pdf) or see the [example, source and verification instructions](Climb/Pointwise.md). We propose matching bounds at every sufficiently large binary level for how often a number reaches 1 on time while its odd child misses a central deadline. The paper also treats wider gaps between deadlines and the error from late arrivals.
+
+This unrefereed preprint uses external analytic estimates. Lean checks the finite identities and example. The asymptotic arguments remain open to review, and the Collatz conjecture remains unsolved.
+
 ## A Lean-verified improvement to the explicit Collatz density bound
 
 [Diagonal routing](Routing/Diagonal.md) reduces the exponent $e$ in [Rahil Banthia’s localized bound](https://github.com/anotb/collatz-density-local/tree/0f1a66dc3d2ceb5f80d608447a8b6fc637759502) from **2560 to 360**. For every natural number $N$, at least $\lfloor N/2^{2^{360}}\rfloor$ odd integers $s$ in $N/5<s<N$ reach 1 within both $\lfloor10.42818\ln s\rfloor$ ordinary steps and $\lfloor3.47606\ln s\rfloor$ Syracuse steps.
