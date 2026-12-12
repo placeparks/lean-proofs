@@ -58,17 +58,24 @@ figcaption { color: var(--muted); font-size: .78rem; text-align: center; margin-
 .scope p + p { margin-top: .65rem; }
 footer { margin-top: 3rem; padding: 1.25rem 0 2.2rem; font-size: .86rem; color: var(--muted); border-top: 1px solid var(--line); }
 .paper { max-width: 61rem; }
-.mast { padding: clamp(2rem, 4.5vw, 3.3rem) 0 1.9rem; border-bottom: 1px solid var(--line); }
-.mast h1 { margin: .75rem 0 1.3rem; max-width: 32ch; font-size: clamp(2.1rem, 5.05vw, 3.85rem); letter-spacing: -.04em; }
-.byline strong { font-size: 1rem; color: var(--ink); }
-.mast .actions { margin-top: 1.4rem; }
+.mast { padding: clamp(1.3rem, 3vw, 2.2rem) 0 1.65rem; border-bottom: 1px solid var(--line); }
+.mast h1 { margin: .5rem 0 .75rem; max-width: 37ch; font-size: clamp(2rem, 4.5vw, 3.45rem); letter-spacing: -.04em; }
+.byline strong { font-size: 1.08rem; color: var(--ink); }
+.byline strong a { color: inherit; text-decoration-color: var(--line); }
+.byline strong a:hover { color: var(--marker); text-decoration-color: currentColor; }
+.summary { margin-top: 1.3rem; }
+.summary h2 { font-size: 1.55rem; margin-bottom: .4rem; }
+.mast .actions { margin-top: 1.2rem; }
 .primary { padding: .58rem 1.05rem; color: white; background: var(--teal); font-weight: 600; text-decoration: none; border-radius: .2rem; }
 .primary:hover { color: white; background: var(--ink); }
 .paper .columns { grid-template-columns: minmax(0, 1fr) minmax(14rem, 29%); gap: 6%; align-items: start; padding-top: 2rem; }
 article h2 { font-size: 1.65rem; margin-bottom: .7rem; }
 article section + section { margin-top: 2rem; }
 article p + p { margin-top: .8rem; }
-.abstract { font: 1.235rem/1.57 var(--display); }
+.abstract { max-width: 84ch; font: 1.19rem/1.5 var(--display); }
+.references ol { padding-left: 1.55rem; font-size: .94rem; }
+.references li + li { margin-top: .65rem; }
+.references li::marker { font: .85rem var(--mono); color: var(--muted); }
 aside { padding-left: 1.5rem; border-left: 1px solid var(--line); }
 aside h2 { margin-bottom: .8rem; font-size: 1.4rem; }
 aside p { font-size: .92rem; }
@@ -99,7 +106,13 @@ sup { line-height: 0; }
   .entry { padding: 1.35rem 0; gap: .7rem; grid-template-columns: 1.4rem minmax(0, 1fr); }
   .number { font-size: .86rem; }
   .scope { padding: 1rem; }
-  .abstract { font-size: 1.16rem; }
+  .mast { padding: 1rem 0 1.25rem; }
+  .mast h1 { font-size: clamp(1.78rem, 6.7vw, 2.05rem); }
+  .byline { gap: .2rem 1rem; font-size: .84rem; }
+  .byline strong { font-size: 1rem; }
+  .summary { margin-top: .95rem; }
+  .summary h2 { font-size: 1.32rem; }
+  .abstract { font-size: 1.075rem; line-height: 1.43; }
 }
 @media print {
   body { background: white; font-size: 11pt; }

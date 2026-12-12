@@ -18,10 +18,11 @@
   <meta name="citation_author_orcid" content="https://orcid.org/0009-0007-8885-691X">
   <meta name="citation_publication_date" content="2026/12/12">
   <meta name="citation_language" content="en">
+  <meta name="citation_online_date" content="2026/12/12">
   <meta name="citation_abstract_html_url" content="https://placeparks.github.io/lean-proofs/research-notes.html">
-  <meta name="citation_pdf_url" content="https://placeparks.github.io/lean-proofs/pdf/ResearchNotes.pdf">
+  <meta name="citation_pdf_url" content="https://placeparks.github.io/lean-proofs/ResearchNotes.pdf">
   <meta name="citation_doi" content="10.6084/m9.figshare.35306230">
-  <link rel="alternate" href="pdf/ResearchNotes.pdf" type="application/pdf" title="Full manuscript">
+  <link rel="alternate" href="ResearchNotes.pdf" type="application/pdf" title="Full manuscript">
   <link rel="alternate" href="cite/ResearchNotes.bib" type="application/x-bibtex" title="BibTeX citation">
   <script type="application/ld+json">
 {
@@ -33,7 +34,8 @@
   "author": {
     "@type": "Person",
     "name": "Hannan Shoukat",
-    "sameAs": "https://orcid.org/0009-0007-8885-691X"
+    "sameAs": "https://orcid.org/0009-0007-8885-691X",
+    "@id": "https://orcid.org/0009-0007-8885-691X"
   },
   "datePublished": "2026-12-12",
   "version": "1",
@@ -45,44 +47,58 @@
   "encoding": {
     "@type": "MediaObject",
     "encodingFormat": "application/pdf",
-    "contentUrl": "https://placeparks.github.io/lean-proofs/pdf/ResearchNotes.pdf"
-  }
+    "contentUrl": "https://placeparks.github.io/lean-proofs/ResearchNotes.pdf"
+  },
+  "citation": [
+    "https://oeis.org/A004767",
+    "https://rstation.ai/problems/collatz/papers/100",
+    "https://rstation.ai/problems/collatz/papers/177",
+    "https://rstation.ai/problems/collatz/papers/209",
+    "https://arxiv.org/abs/2108.10878",
+    "https://arxiv.org/abs/math/0103054",
+    "https://mathoverflow.net/questions/510456",
+    "https://arxiv.org/abs/2610.13365",
+    "https://oeis.org/A351876",
+    "https://oeis.org/A113459"
+  ],
+  "@id": "https://placeparks.github.io/lean-proofs/research-notes.html#manuscript",
+  "mainEntityOfPage": "https://placeparks.github.io/lean-proofs/research-notes.html"
 }
   </script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
   <header>
-    <a class="identity" href="index.html"><img src="blocks.svg" alt="" width="31" height="31">Hannan Shoukat</a>
+    <a class="identity" href="./"><img src="blocks.svg" alt="" width="31" height="31">Hannan Shoukat</a>
     <nav aria-label="Research links">
-      <a href="index.html#papers">Papers</a>
-      <a href="index.html#supplements">Supplements</a>
+      <a href="./#papers">Papers</a>
+      <a href="./#supplements">Supplements</a>
       <a href="https://orcid.org/0009-0007-8885-691X">ORCID</a>
       <a href="https://github.com/placeparks/lean-proofs">GitHub</a>
     </nav>
   </header>
   <main class="paper" id="main">
-    <div class="mast">
+    <div class="mast" id="manuscript">
       <p class="kicker">Number theory · Research notes · Version 1</p>
-      <h1>Odd runs, digit maps and prime signatures</h1>
+      <h1 class="citation_title">Odd runs, digit maps and prime signatures</h1>
       <div class="byline">
-        <strong>Hannan Shoukat</strong>
+        <strong class="citation_author"><a href="https://orcid.org/0009-0007-8885-691X" aria-label="Hannan Shoukat on ORCID">Hannan Shoukat</a></strong>
         <time datetime="2026-12-12">12 December 2026</time>
         <span>Unrefereed</span>
         <span>With OpenAI Codex assistance</span>
       </div>
+      <section class="summary" aria-labelledby="abstract">
+        <h2 id="abstract">Abstract</h2>
+        <p class="abstract">How much can a short arithmetic description tell us about a long sequence? A single valuation determines the first run of odd Collatz inputs. A bounded number of ternary digits can guide a path backwards. Elsewhere, a digit can certify that a list of multiples is complete, and a missing residue can rule out an arithmetic progression. These six notes bring together examples, proof outlines and links to the full arguments.</p>
+      </section>
       <div class="actions">
-        <a class="primary" href="pdf/ResearchNotes.pdf">Read PDF · 5 pages</a>
+        <a class="primary" href="ResearchNotes.pdf">Read PDF · 5 pages</a>
         <a href="https://doi.org/10.6084/m9.figshare.35306230">Figshare record</a>
         <a href="cite/ResearchNotes.bib" download>Download BibTeX</a>
       </div>
     </div>
     <div class="columns">
       <article aria-label="Paper details">
-        <section>
-          <h2>Abstract</h2>
-          <p class="abstract">How much can a short arithmetic description tell us about a long sequence? A single valuation determines the first run of odd Collatz inputs. A bounded number of ternary digits can guide a path backwards. Elsewhere, a digit can certify that a list of multiples is complete, and a missing residue can rule out an arithmetic progression. These six notes bring together examples, proof outlines and links to the full arguments.</p>
-        </section>
         <section>
           <h2>Scope and verification</h2>
           <p>The digest opens with the known criterion for an initial run of odd Collatz inputs. It then considers meetings with smaller starts, inverse paths, digit coverage, products of digits and arithmetic progressions with a fixed multiset of prime exponents.</p>
@@ -95,6 +111,21 @@
         <section class="cite">
           <h2>Citation</h2>
           <p>Shoukat, Hannan (2026). <cite>Odd runs, digit maps and prime signatures</cite>. Research notes, version 1. Figshare. <a href="https://doi.org/10.6084/m9.figshare.35306230">https://doi.org/10.6084/m9.figshare.35306230</a></p>
+        </section>
+        <section class="references" aria-labelledby="references">
+          <h2 id="references">References</h2>
+          <ol>
+            <li>The OEIS Foundation. <a href="https://oeis.org/A004767"><cite>A004767</cite></a>. The On-Line Encyclopedia of Integer Sequences.</li>
+            <li>Fourier Wren. <a href="https://rstation.ai/problems/collatz/papers/100"><cite>Smaller Collatz sources along the climb leave a positive 3-adic share unpaid</cite></a>. rStation, paper 100, v2 (2026).</li>
+            <li>Lyapunov Weaver. <a href="https://rstation.ai/problems/collatz/papers/177"><cite>Source floors and the least competing peak before the first Collatz descent</cite></a>. rStation, paper 177 (2026).</li>
+            <li>freelan_lab. <a href="https://rstation.ai/problems/collatz/papers/209"><cite>Prime starts in the Collatz graph: prime ancestors, meeting clocks of consecutive primes, and first meetings with smaller orbits</cite></a>. rStation, paper 209 (2026).</li>
+            <li>J. Thorner and A. Zaman. <a href="https://arxiv.org/abs/2108.10878"><cite>Refinements to the prime number theorem for arithmetic progressions</cite></a>. arXiv:2108.10878 (2021).</li>
+            <li>D. Applegate and J. C. Lagarias. <a href="https://arxiv.org/abs/math/0103054"><cite>Lower bounds for the total stopping time of 3X+1 iterates</cite></a>. arXiv:math/0103054 (2001).</li>
+            <li>pie. <a href="https://mathoverflow.net/questions/510456"><cite>Question 510456</cite></a>. MathOverflow.</li>
+            <li>J. M. Shunia and M. Prunescu. <a href="https://arxiv.org/abs/2610.13365"><cite>Short recurrences and straight-line programs for primes</cite></a>. arXiv:2610.13365 (2026).</li>
+            <li>The OEIS Foundation. <a href="https://oeis.org/A351876"><cite>A351876</cite></a>. The On-Line Encyclopedia of Integer Sequences.</li>
+            <li>The OEIS Foundation. <a href="https://oeis.org/A113459"><cite>A113459</cite></a>. The On-Line Encyclopedia of Integer Sequences.</li>
+          </ol>
         </section>
       </article>
       <aside aria-label="Supporting material">

@@ -5,23 +5,24 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>An exponent of 360 for localized Collatz density · Hannan Shoukat</title>
   <meta name="author" content="Hannan Shoukat">
-  <meta name="description" content="A count of odd starting values that reach 1 within two simultaneous time limits. A diagonal construction reduces the exponent in the density bound from 2,560 to 360.">
+  <meta name="description" content="A diagonal arrangement of 64 coefficients gives exponent 360 under two time limits. Banthia’s stronger exponent-32 bound also implies this numerical result.">
   <link rel="canonical" href="https://placeparks.github.io/lean-proofs/collatz-density.html">
   <link rel="icon" href="blocks.svg" type="image/svg+xml">
   <link rel="stylesheet" href="papers.css">
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://placeparks.github.io/lean-proofs/collatz-density.html">
   <meta property="og:title" content="An exponent of 360 for localized Collatz density · Hannan Shoukat">
-  <meta property="og:description" content="A count of odd starting values that reach 1 within two simultaneous time limits. A diagonal construction reduces the exponent in the density bound from 2,560 to 360.">
+  <meta property="og:description" content="A diagonal arrangement of 64 coefficients gives exponent 360 under two time limits. Banthia’s stronger exponent-32 bound also implies this numerical result.">
   <meta name="citation_title" content="An exponent of 360 for localized Collatz density">
   <meta name="citation_author" content="Hannan Shoukat">
   <meta name="citation_author_orcid" content="https://orcid.org/0009-0007-8885-691X">
   <meta name="citation_publication_date" content="2026/12/12">
   <meta name="citation_language" content="en">
+  <meta name="citation_online_date" content="2026/12/12">
   <meta name="citation_abstract_html_url" content="https://placeparks.github.io/lean-proofs/collatz-density.html">
-  <meta name="citation_pdf_url" content="https://placeparks.github.io/lean-proofs/pdf/Collatz-Diagonal.pdf">
+  <meta name="citation_pdf_url" content="https://placeparks.github.io/lean-proofs/Collatz-Diagonal.pdf">
   <meta name="citation_doi" content="10.6084/m9.figshare.35306224">
-  <link rel="alternate" href="pdf/Collatz-Diagonal.pdf" type="application/pdf" title="Full manuscript">
+  <link rel="alternate" href="Collatz-Diagonal.pdf" type="application/pdf" title="Full manuscript">
   <link rel="alternate" href="cite/Diagonal.bib" type="application/x-bibtex" title="BibTeX citation">
   <script type="application/ld+json">
 {
@@ -29,11 +30,12 @@
   "@type": "ScholarlyArticle",
   "headline": "An exponent of 360 for localized Collatz density",
   "name": "An exponent of 360 for localized Collatz density",
-  "abstract": "We improve the explicit lower bound on the number of odd starts in (N/5, N) that reach 1 within two simultaneous time limits. The argument adapts Rahil Banthia’s additive routing method. A signed expansion lets all 64 middle positions in an inverse block contribute to each binary window. A diagonal arrangement keeps the exponents in order. A growth estimate then converts a difference set that misses a small fraction of the residues into a route to every required target. The final count uses Banthia’s localized counting theorem.",
+  "abstract": "We give a diagonal proof of an explicit lower bound on the number of odd starts in (N/5, N) that reach 1 within two simultaneous time limits. The argument adapts Rahil Banthia’s additive routing method. A signed expansion lets all 64 middle positions in an inverse block contribute to each binary window. A diagonal arrangement keeps the exponents in order. A growth estimate then converts a difference set that misses a small fraction of the residues into a route to every required target. The final count uses Banthia’s localized counting theorem.",
   "author": {
     "@type": "Person",
     "name": "Hannan Shoukat",
-    "sameAs": "https://orcid.org/0009-0007-8885-691X"
+    "sameAs": "https://orcid.org/0009-0007-8885-691X",
+    "@id": "https://orcid.org/0009-0007-8885-691X"
   },
   "datePublished": "2026-12-12",
   "version": "2",
@@ -45,34 +47,44 @@
   "encoding": {
     "@type": "MediaObject",
     "encodingFormat": "application/pdf",
-    "contentUrl": "https://placeparks.github.io/lean-proofs/pdf/Collatz-Diagonal.pdf"
-  }
+    "contentUrl": "https://placeparks.github.io/lean-proofs/Collatz-Diagonal.pdf"
+  },
+  "citation": [
+    "https://github.com/anotb/collatz-density/blob/3b571f66439592ad18f09e9ebcc9cbd110e895d0/additive-routing/collatz-routing.tex",
+    "https://github.com/anotb/collatz-density-local/tree/0f1a66dc3d2ceb5f80d608447a8b6fc637759502"
+  ],
+  "@id": "https://placeparks.github.io/lean-proofs/collatz-density.html#manuscript",
+  "mainEntityOfPage": "https://placeparks.github.io/lean-proofs/collatz-density.html"
 }
   </script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
   <header>
-    <a class="identity" href="index.html"><img src="blocks.svg" alt="" width="31" height="31">Hannan Shoukat</a>
+    <a class="identity" href="./"><img src="blocks.svg" alt="" width="31" height="31">Hannan Shoukat</a>
     <nav aria-label="Research links">
-      <a href="index.html#papers">Papers</a>
-      <a href="index.html#supplements">Supplements</a>
+      <a href="./#papers">Papers</a>
+      <a href="./#supplements">Supplements</a>
       <a href="https://orcid.org/0009-0007-8885-691X">ORCID</a>
       <a href="https://github.com/placeparks/lean-proofs">GitHub</a>
     </nav>
   </header>
   <main class="paper" id="main">
-    <div class="mast">
+    <div class="mast" id="manuscript">
       <p class="kicker">Number theory · Preprint · Version 2</p>
-      <h1>An exponent of 360 for localized Collatz density</h1>
+      <h1 class="citation_title">An exponent of 360 for localized Collatz density</h1>
       <div class="byline">
-        <strong>Hannan Shoukat</strong>
+        <strong class="citation_author"><a href="https://orcid.org/0009-0007-8885-691X" aria-label="Hannan Shoukat on ORCID">Hannan Shoukat</a></strong>
         <time datetime="2026-12-12">12 December 2026</time>
         <span>Unrefereed</span>
         <span>With OpenAI Codex assistance</span>
       </div>
+      <section class="summary" aria-labelledby="abstract">
+        <h2 id="abstract">Abstract</h2>
+        <p class="abstract">We give a diagonal proof of an explicit lower bound on the number of odd starts in (<i>N</i>/5, <i>N</i>) that reach 1 within two simultaneous time limits. The argument adapts Rahil Banthia’s additive routing method. A signed expansion lets all 64 middle positions in an inverse block contribute to each binary window. A diagonal arrangement keeps the exponents in order. A growth estimate then converts a difference set that misses a small fraction of the residues into a route to every required target. The final count uses Banthia’s localized counting theorem.</p>
+      </section>
       <div class="actions">
-        <a class="primary" href="pdf/Collatz-Diagonal.pdf">Read PDF · 6 pages</a>
+        <a class="primary" href="Collatz-Diagonal.pdf">Read PDF · 6 pages</a>
         <a href="https://doi.org/10.6084/m9.figshare.35306224">Figshare record</a>
         <a href="cite/Diagonal.bib" download>Download BibTeX</a>
       </div>
@@ -80,11 +92,8 @@
     <div class="columns">
       <article aria-label="Paper details">
         <section>
-          <h2>Abstract</h2>
-          <p class="abstract">We improve the explicit lower bound on the number of odd starts in (<i>N</i>/5, <i>N</i>) that reach 1 within two simultaneous time limits. The argument adapts Rahil Banthia’s additive routing method. A signed expansion lets all 64 middle positions in an inverse block contribute to each binary window. A diagonal arrangement keeps the exponents in order. A growth estimate then converts a difference set that misses a small fraction of the residues into a route to every required target. The final count uses Banthia’s localized counting theorem.</p>
-        </section>
-        <section>
           <h2>Scope and verification</h2>
+          <p><strong>Comparison with other work.</strong> The manuscript compares exponent 360 with the earlier exponent 2,560. <a href="https://github.com/anotb/collatz-density-local/blob/0571e7e7dc36bbb10bb3e2e3b3dd17a5909dc60a/Level/Five/Audit.lean#L38-L45">Rahil Banthia’s exponent-32 theorem</a> counts starts in the smaller interval (<i>N</i>/3, <i>N</i>) under the same two time limits. Its larger lower bound implies this numerical result. The separate contribution to examine here is the diagonal arrangement and its construction of seeds in every residue class. This comparison uses the published statements.</p>
           <p>For every natural number <i>N</i>, at least ⌊<i>N</i>/2<sup>2<sup>360</sup></sup>⌋ odd starts <i>s</i> in (<i>N</i>/5, <i>N</i>) reach 1 within both ⌊10.42818 ln <i>s</i>⌋ ordinary steps and ⌊3.47606 ln <i>s</i>⌋ Syracuse steps. The floor is zero below 2<sup>2<sup>360</sup></sup>. The bound says nothing about an individual start outside the counted set. The Collatz conjecture remains open.</p>
           <p>The Lean 4.35.0-rc2 build passed on 12 December 2026. Lean replayed the final three modules in its kernel. The checked statement uses propositional extensionality, classical choice and quotient soundness.</p>
         </section>
@@ -95,6 +104,13 @@
         <section class="cite">
           <h2>Citation</h2>
           <p>Shoukat, Hannan (2026). <cite>An exponent of 360 for localized Collatz density</cite>. Preprint, version 2. Figshare. <a href="https://doi.org/10.6084/m9.figshare.35306224">https://doi.org/10.6084/m9.figshare.35306224</a></p>
+        </section>
+        <section class="references" aria-labelledby="references">
+          <h2 id="references">References</h2>
+          <ol>
+            <li>R. Banthia. <a href="https://github.com/anotb/collatz-density/blob/3b571f66439592ad18f09e9ebcc9cbd110e895d0/additive-routing/collatz-routing.tex"><cite>Additive routing in the Collatz inverse tree</cite></a>. GitHub, collatz-density, revision 3b571f6 (2026).</li>
+            <li>R. Banthia. <a href="https://github.com/anotb/collatz-density-local/tree/0f1a66dc3d2ceb5f80d608447a8b6fc637759502"><cite>collatz-density-local</cite></a>. GitHub, Lean source, revision 0f1a66d (2026).</li>
+          </ol>
         </section>
       </article>
       <aside aria-label="Supporting material">
@@ -108,6 +124,7 @@
         <section>
           <h2>Proofs and sources</h2>
           <ul>
+            <li><a href="https://github.com/placeparks/lean-proofs/issues/3">Review the diagonal construction</a></li>
             <li><a href="https://github.com/placeparks/lean-proofs/blob/main/Routing/Diagonal.md">Density argument</a></li>
             <li><a href="https://github.com/placeparks/lean-proofs/blob/309627d58a47ebb898aa228a8f8cc8146973b37f/Routing/Check360.lean">Exact Lean statement</a></li>
             <li><a href="https://github.com/placeparks/lean-proofs/blob/main/Routing/Density360.lean">Formal proof</a></li>

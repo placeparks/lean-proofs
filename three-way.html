@@ -18,10 +18,11 @@
   <meta name="citation_author_orcid" content="https://orcid.org/0009-0007-8885-691X">
   <meta name="citation_publication_date" content="2026/12/12">
   <meta name="citation_language" content="en">
+  <meta name="citation_online_date" content="2026/12/12">
   <meta name="citation_abstract_html_url" content="https://placeparks.github.io/lean-proofs/three-way.html">
-  <meta name="citation_pdf_url" content="https://placeparks.github.io/lean-proofs/pdf/ThreeWay-v5.pdf">
+  <meta name="citation_pdf_url" content="https://placeparks.github.io/lean-proofs/ThreeWay-v5.pdf">
   <meta name="citation_doi" content="10.5281/zenodo.25132088">
-  <link rel="alternate" href="pdf/ThreeWay-v5.pdf" type="application/pdf" title="Full manuscript">
+  <link rel="alternate" href="ThreeWay-v5.pdf" type="application/pdf" title="Full manuscript">
   <link rel="alternate" href="cite/ThreeWay-v5.bib" type="application/x-bibtex" title="BibTeX citation">
   <script type="application/ld+json">
 {
@@ -33,7 +34,8 @@
   "author": {
     "@type": "Person",
     "name": "Hannan Shoukat",
-    "sameAs": "https://orcid.org/0009-0007-8885-691X"
+    "sameAs": "https://orcid.org/0009-0007-8885-691X",
+    "@id": "https://orcid.org/0009-0007-8885-691X"
   },
   "datePublished": "2026-12-12",
   "version": "5",
@@ -45,44 +47,51 @@
   "encoding": {
     "@type": "MediaObject",
     "encodingFormat": "application/pdf",
-    "contentUrl": "https://placeparks.github.io/lean-proofs/pdf/ThreeWay-v5.pdf"
-  }
+    "contentUrl": "https://placeparks.github.io/lean-proofs/ThreeWay-v5.pdf"
+  },
+  "citation": [
+    "https://math.stackexchange.com/questions/5137610/a-conjecture-concerning-three-way-number-partitioning",
+    "https://doi.org/10.5591/978-1-57735-516-8/IJCAI11-122",
+    "https://arxiv.org/abs/2201.05113"
+  ],
+  "@id": "https://placeparks.github.io/lean-proofs/three-way.html#manuscript",
+  "mainEntityOfPage": "https://placeparks.github.io/lean-proofs/three-way.html"
 }
   </script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
   <header>
-    <a class="identity" href="index.html"><img src="blocks.svg" alt="" width="31" height="31">Hannan Shoukat</a>
+    <a class="identity" href="./"><img src="blocks.svg" alt="" width="31" height="31">Hannan Shoukat</a>
     <nav aria-label="Research links">
-      <a href="index.html#papers">Papers</a>
-      <a href="index.html#supplements">Supplements</a>
+      <a href="./#papers">Papers</a>
+      <a href="./#supplements">Supplements</a>
       <a href="https://orcid.org/0009-0007-8885-691X">ORCID</a>
       <a href="https://github.com/placeparks/lean-proofs">GitHub</a>
     </nav>
   </header>
   <main class="paper" id="main">
-    <div class="mast">
+    <div class="mast" id="manuscript">
       <p class="kicker">Discrete mathematics · Preprint · Version 5</p>
-      <h1>The Smallest Dominated Non-ANN Three-Way Partition Has 11 Items</h1>
+      <h1 class="citation_title">The Smallest Dominated Non-ANN Three-Way Partition Has 11 Items</h1>
       <div class="byline">
-        <strong>Hannan Shoukat</strong>
+        <strong class="citation_author"><a href="https://orcid.org/0009-0007-8885-691X" aria-label="Hannan Shoukat on ORCID">Hannan Shoukat</a></strong>
         <time datetime="2026-12-12">12 December 2026</time>
         <span>Unrefereed</span>
         <span>With OpenAI Codex assistance</span>
       </div>
+      <section class="summary" aria-labelledby="abstract">
+        <h2 id="abstract">Abstract</h2>
+        <p class="abstract">Fix two assignments of ordered positive weights to three blocks. Can the second always have at most the spread of the first even though each earlier block of the first can weigh less than each later one? We prove that this is possible exactly from eleven items onward. A linear bound with a uniquely determined midpoint weight certifies the construction. A finite list of integer witnesses excludes every smaller candidate. For the fixed eleven-item start, we also determine the best uniform bound on the difference in block sizes from item twelve onward.</p>
+      </section>
       <div class="actions">
-        <a class="primary" href="pdf/ThreeWay-v5.pdf">Read PDF · 6 pages</a>
+        <a class="primary" href="ThreeWay-v5.pdf">Read PDF · 6 pages</a>
         <a href="https://doi.org/10.5281/zenodo.25132088">Zenodo record</a>
         <a href="cite/ThreeWay-v5.bib" download>Download BibTeX</a>
       </div>
     </div>
     <div class="columns">
       <article aria-label="Paper details">
-        <section>
-          <h2>Abstract</h2>
-          <p class="abstract">Fix two assignments of ordered positive weights to three blocks. Can the second always have at most the spread of the first even though each earlier block of the first can weigh less than each later one? We prove that this is possible exactly from eleven items onward. A linear bound with a uniquely determined midpoint weight certifies the construction. A finite list of integer witnesses excludes every smaller candidate. For the fixed eleven-item start, we also determine the best uniform bound on the difference in block sizes from item twelve onward.</p>
-        </section>
         <section>
           <h2>Scope and verification</h2>
           <p>F. Cameron’s <a href="https://math.stackexchange.com/questions/5137610">original discussion</a> already contained a 17-item counterexample from vengy. The preprint establishes the threshold at 11. For its fixed first eleven assignments, appending AAB and then repeating ACB keeps the gap in group sizes at most three from item 12 onward. No extension of that start can improve this uniform bound.</p>
@@ -96,6 +105,14 @@
         <section class="cite">
           <h2>Citation</h2>
           <p>Shoukat, Hannan (2026). <cite>The Smallest Dominated Non-ANN Three-Way Partition Has 11 Items</cite>. Preprint, version 5. Zenodo. <a href="https://doi.org/10.5281/zenodo.25132088">https://doi.org/10.5281/zenodo.25132088</a></p>
+        </section>
+        <section class="references" aria-labelledby="references">
+          <h2 id="references">References</h2>
+          <ol>
+            <li>F. Cameron. <a href="https://math.stackexchange.com/questions/5137610/a-conjecture-concerning-three-way-number-partitioning"><cite>A conjecture concerning three-way number partitioning</cite></a>. Mathematics Stack Exchange, question 5137610 (2026).</li>
+            <li>J. Zhang, K. Mouratidis and H. Pang. <a href="https://doi.org/10.5591/978-1-57735-516-8/IJCAI11-122"><cite>Heuristic algorithms for balanced multi-way number partitioning</cite></a>. Proceedings of the Twenty-Second International Joint Conference on Artificial Intelligence, pp. 693–697 (2011).</li>
+            <li>L. Epstein, A. Lassota, A. Levin, M. Maack and L. Rohwedder. <a href="https://arxiv.org/abs/2201.05113"><cite>Cardinality constrained scheduling in online models</cite></a>. arXiv:2201.05113 (2022).</li>
+          </ol>
         </section>
       </article>
       <aside aria-label="Supporting material">
@@ -118,6 +135,7 @@
             <li><a href="https://github.com/placeparks/lean-proofs/blob/main/ThreeWayAAB.lean">The AAB opening</a></li>
             <li><a href="https://github.com/placeparks/lean-proofs/blob/main/ThreeWayV5/README.md">Version 5 replay guide</a></li>
             <li><a href="https://github.com/placeparks/lean-proofs/blob/main/Grid/README.md">Test grid supplement</a></li>
+            <li><a href="https://github.com/placeparks/lean-proofs/blob/main/Grid/PrefixAudit.md">Two-prefix check after version 5</a></li>
             <li><a href="https://github.com/placeparks/lean-proofs/issues/2">Review discussion</a></li>
           </ul>
         </section>
