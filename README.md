@@ -8,7 +8,7 @@ This repository contains Lean proofs, computational checks and research preprint
 
 | Result | Verification status |
 |---|---|
-| [Three-way partitioning](ThreeWay.md) · [Paper](output/pdf/ThreeWay.pdf) · [Cite](ThreeWay.bib) | Hannan Shoukat, unrefereed. Lean checks the threshold 11 for [integers](ThreeWay.lean) and [binary representations of reals](ThreeWayReal.lean). The finite check uses native evaluation. |
+| [Three-way partitioning, v3](ThreeWay.md) · [Review](https://github.com/placeparks/lean-proofs/issues/2) · [Paper](output/pdf/ThreeWay.pdf) · [Cite](ThreeWay.bib) | Hannan Shoukat, unrefereed. Lean checks the threshold 11 for [integers](ThreeWay.lean) and [binary representations of reals](ThreeWayReal.lean). The finite check uses native evaluation. [Midpoint uniqueness](ThreeWayMidpoint.lean) uses kernel checking for rational weights. |
 | [Pointwise bounds for Collatz deadline losses](output/pdf/Collatz-Pointwise.pdf) · [Cite](Climb/Pointwise.bib) · [Review thread](https://github.com/placeparks/lean-proofs/issues/1) | Unrefereed preprint. Lean checks the finite partition, waiting and loss counts, and examples. The three asymptotic theorems await formalization. |
 | [Localized Collatz density, exponent 360](Routing/Diagonal.md) · [Cite](Routing/Diagonal.bib) · [Earlier exponent 870](Routing/README.md) | [Lean build and kernel replay passed](Routing/Verification.md) for the exponent-360 statement. |
 | [Meeting a smaller orbit](Climb/README.md) | [Lean](Climb/Merge.lean) checks the meeting criterion and an obstruction. The frequency estimates use written arguments and computation. |

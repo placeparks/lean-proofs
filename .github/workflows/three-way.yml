@@ -38,5 +38,9 @@ jobs:
           export LEAN_PATH=.
           lean -DwarningAsError=true -o ThreeWay.olean ThreeWay.lean | tee integer.log
           lean -DwarningAsError=true ThreeWayReal.lean | tee real.log
+          lean -DwarningAsError=true ThreeWayMidpoint.lean | tee midpoint.log
+          grep -Fx "'ThreeWay.Midpoint.tightRows' depends on axioms: [propext]" midpoint.log
+          grep -Fx "'ThreeWay.Midpoint.uniqueWeight' depends on axioms: [propext, Quot.sound]" midpoint.log
+          grep -Fx "'ThreeWay.Midpoint.rigidity' depends on axioms: [propext, Classical.choice, Quot.sound]" midpoint.log
           grep -F "'ThreeWay.threshold' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]" integer.log
           grep -F "'ThreeWay.realThreshold' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]" real.log
