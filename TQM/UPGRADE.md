@@ -4,6 +4,10 @@
 
 [Operating characteristics](figures/figure-1-power.pdf) · [Inspection capacity](figures/figure-2-capacity.pdf) · [Error bounds](figures/figure-3-error.pdf) · [Lean theorem](EndToEnd.lean) · [Build record](lean-checks.txt)
 
+## Technical review update
+
+The [closer comparison](review/causal-literature.md) gives 53.49% unrestricted power for an adapted score benchmark against 53.71% for the proposed rule. The [real-data study](validation/README.md) finds no consistent ranking. An [audit counterexample](review/model-referee.md) shows that a budget refusal can be reversed with probability 32.07% even though the reporting theorem holds. A [separate proof](review/Refusal.lean) establishes a minimum inspection capacity under a stronger requirement.
+
 ## Finding
 
 In a constructed 400-unit cohort, 40 defects would be prevented by the intervention, 40 would persist and the remaining 320 units would stay clean. With complete reporting and enough inspection capacity, the probability of recognizing that improvement increases from **23.5362% to 53.7111%**. The gain is 30.1749 percentage points. The new procedure can still miss almost half of these genuine improvements.

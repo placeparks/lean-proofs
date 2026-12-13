@@ -1,0 +1,10 @@
+Lean (version 4.19.0, x86_64-w64-windows-gnu, commit 6caaee842e94, Release)
+lean -j2 -DwarningAsError=true TQM/review/Refusal.lean
+'TQM.Refusal.hidden_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TQM.Refusal.last_credit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TQM.Refusal.necessary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TQM.Refusal.two_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TQM.Refusal.cutoff40' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TQM.Refusal.minimum171' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TQM.Refusal.boundary174' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TQM.Refusal.minimum172' depends on axioms: [propext, Classical.choice, Quot.sound]

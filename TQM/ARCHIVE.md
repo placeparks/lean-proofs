@@ -4,9 +4,13 @@ Hannan Shoukat · [ORCID 0009-0007-8885-691X](https://orcid.org/0009-0007-8885-6
 
 This is an unrefereed research record. The release publication times document public disclosure on GitHub. Local creation times, hashes and commit dates cannot establish historical priority. No claim of priority, outside endorsement or field effectiveness is made. OpenAI Codex provided the mathematical development, code, analysis and writing under Hannan Shoukat's research direction.
 
+## [Benchmark and review supplement](https://github.com/placeparks/lean-proofs/releases/tag/tqm-archive-v0.2)
+
+This revision adds the [internal referee report](review/model-referee.md), [prior-art assessment](review/README.md), [inspection-limit proof](review/Refusal.lean), [benchmark analysis](validation/README.md), [replication](validation/replication.md) and [two-page brief](validation/TQM-review.pdf). The decision rules and fixed draws are unchanged. The term review in the filenames describes technical checks by Codex. No external human reviewer is credited. Check the release record for the server publication time and the downloadable files for checksums.
+
 ## [Initial disclosure](https://github.com/placeparks/lean-proofs/releases/tag/tqm-archive-v0.1)
 
-The two attached ZIP files are the unchanged local snapshots from before the follow-up technical review. Both are disclosed together. The repository also includes a dated warning and a local [analysis plan](validation/protocol.md) with fixed draws. The plan was written before fetching the data. This release follows the download and precedes evaluating the outcomes. This is an exploratory study.
+GitHub recorded publication of v0.1 at 11:45:38 UTC on 13 December 2026, or 16:45:38 in Pakistan. The two attached ZIP files are the unchanged local snapshots from before the follow-up technical review. Both are disclosed together. The repository also includes a dated warning and a local [analysis plan](validation/protocol.md) with fixed draws. The plan was written before fetching the data. The initial release followed the download and preceded evaluating the outcomes. This is an exploratory study.
 
 | File | SHA-256 |
 |---|---|

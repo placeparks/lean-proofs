@@ -1,6 +1,6 @@
 # Novelty screen
 
-This screen concerns the original proposal. The [finite-cohort upgrade](UPGRADE.md) has no established priority claim. Its comparative power result concerns the original product benchmark only.
+[Updated review, stronger alternatives and search log](review/README.md) · This screen concerns the original proposal. The [finite-cohort upgrade](UPGRADE.md) has no established priority claim. Its comparative power result concerns the original product benchmark only.
 
 **13 December 2026 · Targeted search, provisional conclusions**
 

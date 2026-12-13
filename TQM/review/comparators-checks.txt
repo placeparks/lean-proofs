@@ -1,0 +1,41 @@
+raw_score max allowance (1, 0, 4) 6.956250000% FAILED
+  count pairs v2 alone / comparator alone 62 2 examples [(36, 18), (69, 40)] [(4, 0), (18, 7)]
+  0%, 20%, 30%, 40%, 50%, 60%, 70%, 80% reduction
+  0.484142% 4.544629% 12.272922% 28.290232% 53.493450% 80.556662% 96.696650% 99.892423%
+  full-report false credit at witness 2/32
+
+guarded_score max allowance (6, 0, 24) 4.926560203% valid
+  count pairs v2 alone / comparator alone 62 1 examples [(36, 18), (69, 40)] [(18, 7)]
+  0%, 20%, 30%, 40%, 50%, 60%, 70%, 80% reduction
+  0.484142% 4.544629% 12.272922% 28.290232% 53.493450% 80.556662% 96.696650% 99.892423%
+  cap 80 power 5.577559% mean 3.886081
+  cap 120 power 24.045968% mean 22.632119
+  cap 127 power 27.320175% mean 26.698315
+  cap 400 power 53.493450% mean 67.381964
+
+guarded_mid max allowance (3, 0, 12) 4.915255737% valid
+  count pairs v2 alone / comparator alone 57 0 examples [(36, 18), (69, 40)] []
+  0%, 20%, 30%, 40%, 50%, 60%, 70%, 80% reduction
+  0.484142% 4.544629% 12.272922% 28.290232% 53.493450% 80.556662% 96.696650% 99.892423%
+  cap 80 power 5.577559% mean 3.886081
+  cap 120 power 24.045968% mean 22.632119
+  cap 127 power 27.320175% mean 26.698315
+  cap 400 power 53.493450% mean 67.381964
+
+conditional max allowance (75, 0, 300) 4.190599136% valid
+  count pairs v2 alone / comparator alone 241 0 examples [(5, 0), (7, 1)] []
+  0%, 20%, 30%, 40%, 50%, 60%, 70%, 80% reduction
+  0.243408% 3.679691% 10.301110% 24.708108% 48.832445% 76.651310% 95.142666% 99.819102%
+  cap 80 power 4.369177% mean 3.073063
+  cap 120 power 20.613947% mean 19.609531
+  cap 127 power 23.630723% mean 23.356185
+  cap 400 power 48.832445% mean 62.598072
+
+wins max allowance (70, 0, 280) 4.951878031% valid
+  count pairs v2 alone / comparator alone 0 0 examples [] []
+  0%, 20%, 30%, 40%, 50%, 60%, 70%, 80% reduction
+  0.484142% 4.544629% 12.272922% 28.290780% 53.711099% 81.624600% 96.770648% 99.892423%
+  cap 80 power 5.577559% mean 3.886081
+  cap 120 power 24.046308% mean 22.632512
+  cap 127 power 27.321199% mean 26.699562
+  cap 400 power 53.711099% mean 67.756563

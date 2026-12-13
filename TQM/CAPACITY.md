@@ -7,6 +7,8 @@ rollout on average. Unrestricted v1 reaches 23.5362% at 26.7419 checks.
 The result depends on available capacity. At a common cap of 80 checks,
 v1 has higher power.
 
+The [technical review](review/README.md) examines what happens when a reporter conceals an error after a truthful log would exceed the cap. The existing reporting guarantee covers only failures of the complete-data statistical screen. See also the [comparison against a recalibrated score](review/causal-literature.md).
+
 ## Exact comparison
 
 Forty units benefit, 40 would have a defect under either process, 320

@@ -1,0 +1,33 @@
+source feature duplicates 0
+train count 1541 test count 400
+within train/test extra copies 0 0
+test vectors seen in training 0
+constant steel columns 0
+ties at centroid minimum, 5th/6th distance, vote maximum 0 0 30
+assignment credit, v1 and v2 17.7420315659% 51.1493216637%
+cap 127 stages [] pass False checks 0 conditional 0 0
+cap 400 stages [] pass False checks 0 conditional 0 0
+cap 127 stages [45, 65, 86, 106, 117, 124] pass False checks 124 conditional 47702767165258367671/270269298598218789631146 0.000176500873065
+cap 400 stages [45, 65, 86, 106, 117, 124, 132, 138, 141, 145, 146, 147, 148, 149, 150, 151, 152, 154] pass False checks 124 conditional 41501407449942129219091/235134289780450346979097020 0.000176500873134
+assignment credit, v1 and v2 0.0052633246% 0.1043261744%
+cap 127 stages [] pass False checks 0 conditional 0 0
+cap 400 stages [] pass False checks 0 conditional 0 0
+cap 127 stages [75, 117] pass False checks 35 conditional 527/14674477638363522705 3.59126922939e-17
+cap 400 stages [75, 117, 131, 138, 140, 141, 142, 144] pass False checks 35 conditional 527/14674477638363522705 3.59126922939e-17
+source feature duplicates 0
+train count 3823 test count 400
+within train/test extra copies 0 0
+test vectors seen in training 0
+ties at centroid minimum, 5th/6th distance, vote maximum 0 12 0
+assignment credit, v1 and v2 88.5766310988% 99.8580986326%
+cap 127 stages [105] pass True checks 105 conditional 1 1
+cap 400 stages [105, 171, 190, 195, 196, 197, 198, 199] pass True checks 105 conditional 1 1
+cap 127 stages [87] pass False checks 127 conditional 8740/47369 0.184508856003
+cap 400 stages [87, 128, 157, 174, 189, 194, 198, 199, 200, 201, 203] pass True checks 157 conditional 1 1
+assignment credit, v1 and v2 0.0412041180% 0.8047180016%
+cap 127 stages [] pass False checks 0 conditional 0 0
+cap 400 stages [] pass False checks 0 conditional 0 0
+cap 127 stages [] pass False checks 0 conditional 0 0
+cap 400 stages [160, 188, 194] pass False checks 16 conditional 1015/708870402906 1.43185552089e-09
+PASS 800 paired predictions, 4 complete assignment distributions,
+16 audit schedules, observed decisions, inspection counts and exact conditional probabilities.

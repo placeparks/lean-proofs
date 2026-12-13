@@ -4,6 +4,12 @@
 
 [Version history and limitations](ARCHIVE.md) · **Scope of the 5% reporting bound.** It applies when the complete-data screen fails. Incomplete logging can reverse a capacity-related refusal with probability above 5%, even under this design. See the [32.07% example](ARCHIVE.md#qualification-identified-in-technical-review).
 
+## Review and benchmark results
+
+[Two-page brief](validation/TQM-review.pdf) · [Real-data evaluation](validation/README.md) · [Technical review and prior work](review/README.md) · [Additional Lean proof](review/Refusal.lean) · [Research archive v0.2](https://github.com/placeparks/lean-proofs/releases/tag/tqm-archive-v0.2)
+
+Two implementations matched the paired predictions on 800 archived cases. The stored assignment missed the steel classification improvement. The digit task passed with full logs. Simulated omissions increased its inspection requirement from 105 to 157. A recalibrated conventional score almost matched the main design in the original synthetic study and led in one capped benchmark. These results do not establish a workplace benefit or methodological priority. External human review is pending.
+
 A quality team should be able to ask two different questions about a corrective action.
 
 1. When the change prevents too few defects, how often would our experiment still give it credit?

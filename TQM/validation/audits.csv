@@ -1,0 +1,17 @@
+task,case,report,cap,treated,control_errors,treated_errors,charged,M,hidden,true_screen,thresholds,decision,checks,misses_seen,pass_numerator,pass_denominator,conditional_probability
+steel,change,full,127,185,81,54,54,131,0,0,,insufficient evidence,0,0,0,1,0.0
+steel,change,full,all,185,81,54,54,131,0,0,,insufficient evidence,0,0,0,1,0.0
+steel,change,stress,127,185,81,54,31,154,23,0,45 65 86 106 117 124 132 138 141 145 146 147 148 149 150 151 152 154,insufficient evidence,124,18,47702767165258367671,270269298598218789631146,0.00017650087306502802
+steel,change,stress,all,185,81,54,31,154,23,0,45 65 86 106 117 124 132 138 141 145 146 147 148 149 150 151 152 154,insufficient evidence,124,18,41501407449942129219091,235134289780450346979097020,0.00017650087313378596
+steel,no_change,full,127,185,81,81,81,104,0,0,,insufficient evidence,0,0,0,1,0.0
+steel,no_change,full,all,185,81,81,81,104,0,0,,insufficient evidence,0,0,0,1,0.0
+steel,no_change,stress,127,185,81,81,41,144,40,0,75 117 131 138 140 141 142 144,insufficient evidence,35,8,527,14674477638363522705,3.59126922938819e-17
+steel,no_change,stress,all,185,81,81,41,144,40,0,75 117 131 138 140 141 142 144,insufficient evidence,35,8,527,14674477638363522705,3.59126922938819e-17
+digits,change,full,127,204,25,4,4,200,0,1,105 171 190 195 196 197 198 199,passes research test,105,0,1,1,1.0
+digits,change,full,all,204,25,4,4,200,0,1,105 171 190 195 196 197 198 199,passes research test,105,0,1,1,1.0
+digits,change,stress,127,204,25,4,1,203,3,1,87 128 157 174 189 194 198 199 200 201 203,"capacity exhausted, no credit",127,2,8740,47369,0.18450885600287106
+digits,change,stress,all,204,25,4,1,203,3,1,87 128 157 174 189 194 198 199 200 201 203,passes research test,157,2,1,1,1.0
+digits,no_change,full,127,204,25,20,20,184,0,0,,insufficient evidence,0,0,0,1,0.0
+digits,no_change,full,all,204,25,20,20,184,0,0,,insufficient evidence,0,0,0,1,0.0
+digits,no_change,stress,127,204,25,20,9,195,11,0,160 188 194,"capacity insufficient, skip audit and withhold credit",0,0,0,1,0.0
+digits,no_change,stress,all,204,25,20,9,195,11,0,160 188 194,insufficient evidence,16,3,1015,708870402906,1.431855520894973e-09
