@@ -1,0 +1,112 @@
+Lean (version 4.19.0, x86_64-w64-windows-gnu, commit 6caaee842e94, Release)
+Fresh project objects. Warnings are errors. Mathlib v4.19.0 required.
+
+Clean.lean  sha256 1ba814173402b1b32e476890e8a40ecad86c1c077f17a338b21b4be3f07118ee
+'TQM.Clean.mem_words' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TQM.Clean.card_words' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TQM.Clean.clean_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TQM.Clean.feasible_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TQM.Clean.strict_guard' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Evidence.lean  sha256 ddca1620acd370e3d9ff7a253af46b580a3abfbf979ec72df7c97c03d6d12466
+'TQM.null_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TQM.mean_evidence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TQM.calibration_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TQM.tilt_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TQM.budget_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TQM.conservative_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TQM.capped_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TQM.guard_at_assignment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TQM.guarded_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TQM.default_tilt' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Stages.lean  sha256 963c4dcb5ef5ea5ac652fc4d569e3c0c554a0f871a35c8241bda002ee87729fd
+'TQM.Stages.hit_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TQM.Stages.accept_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TQM.Stages.counts_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TQM.Stages.count_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TQM.Stages.fits_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Permutation.lean  sha256 26c2316fa9a3221738fd62999e9195c0f423207428435291ae6d313e0086ecc0
+'TQM.Permutation.fiber_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TQM.Permutation.uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Assignment.lean  sha256 9a1cd74fd3a61baa34d43b94fdaedf16c4e9a8c0be2d4835b762b1f78ccff536
+'TQM.splitSum_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TQM.assignment_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TQM.assignment_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TQM.fair_assignment' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Audit.lean  sha256 050b502b2a025632075fd13bfaf277f344bf5c2a7891434ce4ed3970bd01cb69
+'TQM.Audit.risk_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Plan.lean  sha256 8c05076abe7207d639615c9ef59dd8e0cf68e92bade63c3944d75477cd7ba1b0
+'TQM.Stages.makePlan_clean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TQM.Stages.checkedPlan_online' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TQM.Stages.makePlan_sorted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TQM.Stages.online_eq_hit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TQM.Stages.makePlan_online' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TQM.Stages.checkedPlan_fits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TQM.Stages.fits_delay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TQM.Stages.extend_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TQM.Stages.makePlan_fits' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+RolloutDP.lean  sha256 d1c85f5c8d6aa6b3ed93409619000f7335f63b6e8d12e2d465f54fc13f212820
+'TQM.RolloutDP.check_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Power.lean  sha256 b21e0af5675d0c979c4f690032f7eb362af565e1f4974e75045a88ce4876d193
+'TQM.Power.baseline_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TQM.Power.exact_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TQM.Power.baseline_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TQM.Power.power_comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Legacy.lean  sha256 8214d5a504768d105be7dfa1214ee0be26b8f15f0aec9afb2ad08b79d1dc9812
+'TQM.Legacy.ratio_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TQM.Legacy.risk_guard' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TQM.Legacy.guard_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TQM.Legacy.guarantees' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TQM.Legacy.checked_guarantees' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Dominance.lean  sha256 5cac1018a7597e563f191d40683f8bc293f7580f390e3c56568756fb22fedd37
+'TQM.Power.dominance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TQM.Power.fair_dominance' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Release.lean  sha256 556311b7c7a8acab0398dde5337d93f2272eca676b590de30c0094b4b70ad879
+'TQM.Release.pay_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TQM.Release.local_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TQM.Release.guard_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TQM.Release.calibrated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TQM.Release.guarantees' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Program.lean  sha256 de5df9f61504b297fac7134f3efb65a7af986a397282d06d69b635066569a902
+'TQM.Program.clean_new' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TQM.Program.clean_old' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TQM.Program.keep_passes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TQM.Program.power_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+BoundaryRisk.lean  sha256 fc40e9ba4c4b3d8cff1683c4cbfb9a85a5817da3df5b39b98133df1bfd3de22a
+'TQM.BoundaryRisk.boundary_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TQM.BoundaryRisk.unchanged_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TQM.BoundaryRisk.risk_le_assigned' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TQM.BoundaryRisk.boundary_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TQM.BoundaryRisk.unchanged_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+EndToEnd.lean  sha256 ab96fd31d93996273fbffbced4802761e5305974086bb95e68ffe90d9414d962
+'TQM.Final.approval_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TQM.Final.reporting' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TQM.Final.both_guarantees' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Capacity.lean  sha256 c682004f53c3995819a428bf72c1f9855285becddd2e1d14b7996ee372822692
+'TQM.Capacity.prefix_pass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TQM.Capacity.limited_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TQM.Capacity.both_limited' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Effort.lean  sha256 84f15e3ce7d5fa79121bc0683a7d49d105d6e00c38425e2e22dc73a072858dbb
+'TQM.Effort.same_decision' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TQM.Effort.same_probability' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TQM.Effort.both_fast' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Replay.lean  sha256 52ac89ea1c0439203b1850edb9f9dc9811ca9ddc24b67bcbeab89a4ebef0d910
+PASS rollout calibration N=400, schedule [81, 123, 152, 168, 176, 182, 185, 186, 187, 188, 190], unsafe look rejected, audit decisions checked
+
+PASS 17 proof modules, 71 axiom reports, 1 runtime replay

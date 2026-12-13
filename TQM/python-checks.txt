@@ -1,0 +1,20 @@
+test_every_small_joint_game (test_certify.TestEvidence.test_every_small_joint_game) ... ok
+test_exhaustive_caps_and_earliest (test_certify.TestEvidence.test_exhaustive_caps_and_earliest) ... ok
+test_fair_calibration (test_certify.TestEvidence.test_fair_calibration) ... ok
+test_oracle_and_example (test_certify.TestEvidence.test_oracle_and_example) ... ok
+test_planning_against_direct_sum (test_certify.TestEvidence.test_planning_against_direct_sum) ... ok
+test_reporting_guard (test_certify.TestEvidence.test_reporting_guard) ... ok
+test_sharp_witness (test_certify.TestEvidence.test_sharp_witness) ... ok
+test_validation (test_certify.TestEvidence.test_validation) ... ok
+test_all_short_paths (test_exact.ExactRuleTests.test_all_short_paths) ... ok
+test_fail_closed (test_exact.ExactRuleTests.test_fail_closed) ... ok
+test_grid_and_witness (test_exact.ExactRuleTests.test_grid_and_witness) ... ok
+test_lean_constants (test_exact.ExactRuleTests.test_lean_constants) ... ok
+test_prefixes_and_capacity (test_exact.ExactRuleTests.test_prefixes_and_capacity) ... ok
+test_small_grids_by_direct_count (test_exact.ExactRuleTests.test_small_grids_by_direct_count) ... ok
+test_thresholds_and_rejection (test_exact.ExactRuleTests.test_thresholds_and_rejection) ... ok
+
+----------------------------------------------------------------------
+Ran 15 tests in 39.385s
+
+OK
